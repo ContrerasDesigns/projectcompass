@@ -24,7 +24,7 @@
       #setupWizard h2 { font-size: 1.4rem; margin-bottom: 12px; color: var(--primary-dark); }
       .step-hint { color: #555; font-size: 0.95rem; margin-top: 0; margin-bottom: 16px; line-height: 1.4; }
       input[type="text"], input[type="tel"], input[type="email"], input[type="file"], select { width: 100%; padding: 14px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 1.1rem; margin-bottom: 10px; background: #fff; }
-      .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; margin-bottom: 16px; }
+      .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: start; margin-bottom: 16px; }
       .checkbox-label { background: #f4f7f6; padding: 11px; border-radius: 8px; border: 1px solid #e0e0e0; display: flex; align-items: center; gap: 9px; cursor: pointer; font-size: 0.95rem; line-height: 1.25; transition: opacity 0.3s; }
       .checkbox-label input { transform: scale(1.25); cursor: inherit; flex-shrink: 0; }
       .nav-buttons { display: flex; gap: 12px; margin-top: 20px; }
@@ -34,12 +34,18 @@
       .nav-buttons button.back-btn { background-color: #e0e0e0; color: #333; }
       .nav-buttons button.back-btn:hover:not(:disabled) { background-color: #ccc; }
 
+      .lang-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+      .lang-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px 18px; background: #f8f9fa; border: 1px solid #dce1e7; border-radius: 10px; cursor: pointer; font-size: 1.08rem; font-weight: 600; color: var(--primary-dark); transition: background-color 0.2s, border-color 0.2s, transform 0.1s; box-sizing: border-box; }
+      .lang-btn:hover { background-color: #eef4ff; border-color: var(--primary-blue); }
+      .lang-btn:active { transform: scale(0.99); }
+      .lang-sub { font-size: 0.85rem; font-weight: 400; color: #6c757d; }
+
       .step { display: none; animation: fadeIn 0.4s ease-in-out; position: relative; }
       .step.active { display: block; }
 
       .autocomplete-wrapper { position: relative; width: 100%; }
       .autocomplete-items { position: absolute; border: 1px solid #d4d4d4; border-top: none; z-index: 99; top: calc(100% - 10px); left: 0; right: 0; border-radius: 0 0 8px 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); background-color: #fff; }
-      .autocomplete-items div { padding: 12px; cursor: pointer; background-color: #fff; border-bottom: 1px solid #d4d4d4; font-size: 0.95rem; text-align: left; line-height: 1.4; }
+      .autocomplete-items div { padding: 12px; cursor: pointer; background-color: #fff; border-bottom: 1px solid #d4d4d4; font-size: 0.95rem; text-align: start; line-height: 1.4; }
       .autocomplete-items div:last-child { border-bottom: none; }
       .autocomplete-items div:hover { background-color: #e9e9e9; }
 
@@ -87,209 +93,242 @@
       <img src="ProjectCompassLogo.png" alt="Project Compass Logo" class="logo" onerror="this.style.display='none';">
 
       <form id="compassForm" onsubmit="return false;">
+        <!-- Language Picker (Apple-Style First Screen) -->
+        <div class="step active" id="step-lang" dir="ltr">
+          <h2>Select Setup Language</h2>
+          <p class="step-hint">Choose your preferred language to set up this tag.</p>
+          <div class="lang-list">
+            <button type="button" class="lang-btn" onclick="selectLanguage('en')">
+              <span>English</span><span class="lang-sub">United States</span>
+            </button>
+            <button type="button" class="lang-btn" onclick="selectLanguage('es')">
+              <span>Español</span><span class="lang-sub">Spanish</span>
+            </button>
+            <button type="button" class="lang-btn" onclick="selectLanguage('zh-Hans')">
+              <span>中文（简体）</span><span class="lang-sub">Chinese (Simplified)</span>
+            </button>
+            <button type="button" class="lang-btn" onclick="selectLanguage('zh-Hant')">
+              <span>中文（繁體）</span><span class="lang-sub">Chinese (Traditional)</span>
+            </button>
+            <button type="button" class="lang-btn" onclick="selectLanguage('vi')">
+              <span>Tiếng Việt</span><span class="lang-sub">Vietnamese</span>
+            </button>
+            <button type="button" class="lang-btn" onclick="selectLanguage('ar')">
+              <span>العربية</span><span class="lang-sub">Arabic</span>
+            </button>
+            <button type="button" class="lang-btn" onclick="selectLanguage('fr')">
+              <span>Français</span><span class="lang-sub">French</span>
+            </button>
+          </div>
+        </div>
+
         <!-- Step 0: Welcome -->
-        <div class="step active" id="step-0">
-          <h1>Let's get your Project Compass set up!</h1>
+        <div class="step" id="step-0">
+          <h1 data-i18n="welcomeTitle">Let's get your Project Compass set up!</h1>
           <p style="color: #555; margin-bottom: 20px;" id="tagIdDisplay">Tag ID: </p>
-          <button type="button" class="action-btn text-btn" style="display:block;" onclick="nextStep()">Continue</button>
+          <div class="nav-buttons">
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" onclick="nextStep()" data-i18n="continue">Continue</button>
+          </div>
         </div>
 
         <!-- Step 1: Preferred Name (Col C) -->
         <div class="step" id="step-1">
-          <h2>Preferred Name</h2>
-          <p class="step-hint">For privacy, use first name or nickname only.</p>
-          <input type="text" id="preferredName" required placeholder="e.g., Alex" oninput="validateStep(1)">
+          <h2 data-i18n="step1Title">Preferred Name</h2>
+          <p class="step-hint" data-i18n="step1Hint">For privacy, use first name or nickname only.</p>
+          <input type="text" id="preferredName" required placeholder="e.g., Alex" data-i18n-placeholder="step1Placeholder" oninput="validateStep(1)">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-1" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-1" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 2: Photo (Col D) -->
         <div class="step" id="step-2">
           <h2 id="label-photo">Photo (Upload)</h2>
-          <p class="step-hint">A clear headshot helps someone confirm this tag belongs to them.</p>
+          <p class="step-hint" data-i18n="step2Hint">A clear headshot helps someone confirm this tag belongs to them.</p>
           <input type="file" id="photoFile" accept="image/*" required onchange="validateStep(2)">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-2" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-2" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 3: Primary Language (Col E) -->
         <div class="step" id="step-3">
-          <h2>Primary Language</h2>
+          <h2 data-i18n="step3Title">Primary Language</h2>
           <select id="primaryLanguageSelect" onchange="handleLanguageChange()">
-            <option value="English" selected>English</option>
-            <option value="Spanish">Spanish</option>
-            <option value="English & Spanish">English &amp; Spanish</option>
-            <option value="Japanese">Japanese</option>
-            <option value="ASL / Sign Language">ASL / Sign Language</option>
-            <option value="French">French</option>
-            <option value="Mandarin">Mandarin</option>
-            <option value="Vietnamese">Vietnamese</option>
-            <option value="Other">Other...</option>
+            <option value="English" selected data-i18n="langOptEnglish">English</option>
+            <option value="Spanish" data-i18n="langOptSpanish">Spanish</option>
+            <option value="English & Spanish" data-i18n="langOptEnglishSpanish">English &amp; Spanish</option>
+            <option value="Mandarin" data-i18n="langOptMandarin">Mandarin</option>
+            <option value="Vietnamese" data-i18n="langOptVietnamese">Vietnamese</option>
+            <option value="Arabic" data-i18n="langOptArabic">Arabic</option>
+            <option value="French" data-i18n="langOptFrench">French</option>
+            <option value="Japanese" data-i18n="langOptJapanese">Japanese</option>
+            <option value="ASL / Sign Language" data-i18n="langOptASL">ASL / Sign Language</option>
+            <option value="Other" data-i18n="langOptOther">Other...</option>
           </select>
-          <input type="text" id="primaryLanguageOther" placeholder="Enter primary language..." style="display:none;" oninput="validateStep(3)">
+          <input type="text" id="primaryLanguageOther" placeholder="Enter primary language..." data-i18n-placeholder="step3OtherPlaceholder" style="display:none;" oninput="validateStep(3)">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-3" onclick="nextStep()">Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-3" onclick="nextStep()" data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 4: Approach & Communication (Col F) -->
         <div class="step" id="step-4">
-          <h2>Approach &amp; Communication</h2>
-          <p class="step-hint">Help a stranger know how to safely approach and talk to them.</p>
+          <h2 data-i18n="step4Title">Approach &amp; Communication</h2>
+          <p class="step-hint" data-i18n="step4Hint">Help a stranger know how to safely approach and talk to them.</p>
           <div class="checkbox-grid">
-            <label class="checkbox-label" id="label-approach-none"><input type="checkbox" name="approach" id="approach-none" value="No Special Notes" checked onchange="validateStep(4)"> No Special Notes</label>
-            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Non-Verbal / Limited Speech" onchange="handleOtherApproach()"> Non-Verbal / Limited Speech</label>
-            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="May Bolt / Wander" onchange="handleOtherApproach()"> May Bolt / Wander</label>
-            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Sensitive to Loud Noises" onchange="handleOtherApproach()"> Sensitive to Loud Noises</label>
-            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Do Not Touch / Startles Easily" onchange="handleOtherApproach()"> Do Not Touch / Startles Easily</label>
-            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Memory Loss / Easily Confused" onchange="handleOtherApproach()"> Memory Loss / Confused</label>
-            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Use Calm, Slow Voice" onchange="handleOtherApproach()"> Use Calm, Slow Voice</label>
-            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Hard of Hearing / Blind" onchange="handleOtherApproach()"> Deaf / Blind</label>
+            <label class="checkbox-label" id="label-approach-none"><input type="checkbox" name="approach" id="approach-none" value="No Special Notes" checked onchange="validateStep(4)"> <span data-i18n="appNone">No Special Notes</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Non-Verbal / Limited Speech" onchange="handleOtherApproach()"> <span data-i18n="appNonVerbal">Non-Verbal / Limited Speech</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="May Bolt / Wander" onchange="handleOtherApproach()"> <span data-i18n="appBolt">May Bolt / Wander</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Sensitive to Loud Noises" onchange="handleOtherApproach()"> <span data-i18n="appNoise">Sensitive to Loud Noises</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Do Not Touch / Startles Easily" onchange="handleOtherApproach()"> <span data-i18n="appTouch">Do Not Touch / Startles Easily</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Memory Loss / Easily Confused" onchange="handleOtherApproach()"> <span data-i18n="appMemory">Memory Loss / Confused</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Use Calm, Slow Voice" onchange="handleOtherApproach()"> <span data-i18n="appVoice">Use Calm, Slow Voice</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="approach" class="approach-other" value="Hard of Hearing / Blind" onchange="handleOtherApproach()"> <span data-i18n="appDeafBlind">Deaf / Blind</span></label>
           </div>
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-4" onclick="nextStep()">Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-4" onclick="nextStep()" data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 5: Calming Tip (Col G) -->
         <div class="step" id="step-5">
-          <h2>Calming Tip</h2>
-          <p class="step-hint">One short tip to help them stay calm while waiting (or enter "None").</p>
-          <input type="text" id="calmingTip" required placeholder="e.g., Likes talking about trains, offer water..." oninput="validateStep(5)">
+          <h2 data-i18n="step5Title">Calming Tip</h2>
+          <p class="step-hint" data-i18n="step5Hint">One short tip to help them stay calm while waiting (or enter "None").</p>
+          <input type="text" id="calmingTip" required placeholder="e.g., Likes talking about trains, offer water..." data-i18n-placeholder="step5Placeholder" oninput="validateStep(5)">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-5" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-5" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 6: Medical Conditions (Col H) -->
         <div class="step" id="step-6">
-          <h2>Medical Conditions</h2>
-          <p class="step-hint">Select all that apply, enter another condition, or choose None.</p>
+          <h2 data-i18n="step6Title">Medical Conditions</h2>
+          <p class="step-hint" data-i18n="step6Hint">Select all that apply, enter another condition, or choose None.</p>
           <div class="checkbox-grid">
-            <label class="checkbox-label"><input type="checkbox" name="medical" id="medical-none" value="None" onchange="handleMedicalNone()"> None</label>
-            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Autism" onchange="handleMedicalOther()"> Autism</label>
-            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Dementia / Alzheimer's" onchange="handleMedicalOther()"> Dementia / Alzheimer's</label>
-            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Down Syndrome" onchange="handleMedicalOther()"> Down Syndrome</label>
-            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Epilepsy / Seizures" onchange="handleMedicalOther()"> Epilepsy / Seizures</label>
-            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Diabetes" onchange="handleMedicalOther()"> Diabetes</label>
-            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Asthma" onchange="handleMedicalOther()"> Asthma</label>
-            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Heart Condition" onchange="handleMedicalOther()"> Heart Condition</label>
+            <label class="checkbox-label"><input type="checkbox" name="medical" id="medical-none" value="None" onchange="handleMedicalNone()"> <span data-i18n="medNone">None</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Autism" onchange="handleMedicalOther()"> <span data-i18n="medAutism">Autism</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Dementia / Alzheimer's" onchange="handleMedicalOther()"> <span data-i18n="medDementia">Dementia / Alzheimer's</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Down Syndrome" onchange="handleMedicalOther()"> <span data-i18n="medDown">Down Syndrome</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Epilepsy / Seizures" onchange="handleMedicalOther()"> <span data-i18n="medEpilepsy">Epilepsy / Seizures</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Diabetes" onchange="handleMedicalOther()"> <span data-i18n="medDiabetes">Diabetes</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Asthma" onchange="handleMedicalOther()"> <span data-i18n="medAsthma">Asthma</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="medical" class="medical-other" value="Heart Condition" onchange="handleMedicalOther()"> <span data-i18n="medHeart">Heart Condition</span></label>
           </div>
-          <input type="text" id="medicalOther" placeholder="Other condition(s)..." oninput="handleMedicalOther()">
+          <input type="text" id="medicalOther" placeholder="Other condition(s)..." data-i18n-placeholder="step6OtherPlaceholder" oninput="handleMedicalOther()">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-6" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-6" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 7: Allergies & Critical Meds (Col I) -->
         <div class="step" id="step-7">
-          <h2>Allergies &amp; Critical Meds</h2>
-          <p class="step-hint">Select or enter severe allergies/emergency meds, or choose None Known.</p>
+          <h2 data-i18n="step7Title">Allergies &amp; Critical Meds</h2>
+          <p class="step-hint" data-i18n="step7Hint">Select or enter severe allergies/emergency meds, or choose None Known.</p>
           <div class="checkbox-grid">
-            <label class="checkbox-label"><input type="checkbox" name="allergies" id="allergies-none" value="None Known" onchange="handleAllergiesNone()"> None Known</label>
-            <label class="checkbox-label"><input type="checkbox" name="allergies" class="allergies-other" value="Carries EpiPen" onchange="handleAllergiesOther()"> Carries EpiPen</label>
-            <label class="checkbox-label"><input type="checkbox" name="allergies" class="allergies-other" value="Carries Inhaler" onchange="handleAllergiesOther()"> Carries Inhaler</label>
-            <label class="checkbox-label"><input type="checkbox" name="allergies" class="allergies-other" value="Blood Thinners" onchange="handleAllergiesOther()"> Blood Thinners</label>
-            <label class="checkbox-label"><input type="checkbox" name="allergies" class="allergies-other" value="Insulin Dependent" onchange="handleAllergiesOther()"> Insulin Dependent</label>
-            <label class="checkbox-label"><input type="checkbox" name="allergies" class="allergies-other" value="Seizure Medication" onchange="handleAllergiesOther()"> Seizure Medication</label>
+            <label class="checkbox-label"><input type="checkbox" name="allergies" id="allergies-none" value="None Known" onchange="handleAllergiesNone()"> <span data-i18n="algNone">None Known</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="allergies" class="allergies-other" value="Carries EpiPen" onchange="handleAllergiesOther()"> <span data-i18n="algEpiPen">Carries EpiPen</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="allergies" class="allergies-other" value="Carries Inhaler" onchange="handleAllergiesOther()"> <span data-i18n="algInhaler">Carries Inhaler</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="allergies" class="allergies-other" value="Blood Thinners" onchange="handleAllergiesOther()"> <span data-i18n="algBlood">Blood Thinners</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="allergies" class="allergies-other" value="Insulin Dependent" onchange="handleAllergiesOther()"> <span data-i18n="algInsulin">Insulin Dependent</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="allergies" class="allergies-other" value="Seizure Medication" onchange="handleAllergiesOther()"> <span data-i18n="algSeizure">Seizure Medication</span></label>
           </div>
-          <input type="text" id="allergiesOther" placeholder="e.g., Severe peanut allergy, penicillin..." oninput="handleAllergiesOther()">
+          <input type="text" id="allergiesOther" placeholder="e.g., Severe peanut allergy, penicillin..." data-i18n-placeholder="step7OtherPlaceholder" oninput="handleAllergiesOther()">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-7" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-7" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 8: City/State (Col J) -->
         <div class="step" id="step-8">
-          <h2>City / State</h2>
-          <p class="step-hint">For safety, enter City &amp; State only—do not enter a street address.</p>
+          <h2 data-i18n="step8Title">City / State</h2>
+          <p class="step-hint" data-i18n="step8Hint">For safety, enter City &amp; State only—do not enter a street address.</p>
           <div class="autocomplete-wrapper">
-            <input type="text" id="cityState" required placeholder="Start typing your city..." autocomplete="off" oninput="validateStep(8)">
+            <input type="text" id="cityState" required placeholder="Start typing your city..." data-i18n-placeholder="step8Placeholder" autocomplete="off" oninput="validateStep(8)">
           </div>
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-8" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-8" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 9: Primary Contact Name (Col K) -->
         <div class="step" id="step-9">
-          <h2>Primary Caregiver Name</h2>
-          <p class="step-hint">Include relationship if helpful (e.g., Jane Doe - Mother).</p>
-          <input type="text" id="primaryContactName" required placeholder="e.g., Jane Doe (Mother)" oninput="validateStep(9)">
+          <h2 data-i18n="step9Title">Primary Caregiver Name</h2>
+          <p class="step-hint" data-i18n="step9Hint">Include relationship if helpful (e.g., Jane Doe - Mother).</p>
+          <input type="text" id="primaryContactName" required placeholder="e.g., Jane Doe (Mother)" data-i18n-placeholder="step9Placeholder" oninput="validateStep(9)">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-9" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-9" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 10: Primary Contact Phone (Col L - Double-Entry) -->
         <div class="step" id="step-10">
-          <h2>Primary Caregiver Phone</h2>
-          <input type="tel" id="primaryContactPhone" required placeholder="Enter phone number..." oninput="validateStep(10)">
-          <input type="tel" id="primaryContactPhone_confirm" required placeholder="Re-enter to confirm..." oninput="validateStep(10)" style="margin-top: 10px;">
+          <h2 data-i18n="step10Title">Primary Caregiver Phone</h2>
+          <input type="tel" id="primaryContactPhone" required placeholder="Enter phone number..." data-i18n-placeholder="phonePlaceholder" oninput="validateStep(10)">
+          <input type="tel" id="primaryContactPhone_confirm" required placeholder="Re-enter to confirm..." data-i18n-placeholder="confirmPlaceholder" oninput="validateStep(10)" style="margin-top: 10px;">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-10" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-10" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 11: Primary Contact Email (Col M - Double-Entry) -->
         <div class="step" id="step-11">
-          <h2>Primary Caregiver Email</h2>
-          <input type="email" id="primaryContactEmail" required placeholder="Enter email address..." oninput="validateStep(11)">
-          <input type="email" id="primaryContactEmail_confirm" required placeholder="Re-enter to confirm..." oninput="validateStep(11)" style="margin-top: 10px;">
+          <h2 data-i18n="step11Title">Primary Caregiver Email</h2>
+          <input type="email" id="primaryContactEmail" required placeholder="Enter email address..." data-i18n-placeholder="emailPlaceholder" oninput="validateStep(11)">
+          <input type="email" id="primaryContactEmail_confirm" required placeholder="Re-enter to confirm..." data-i18n-placeholder="confirmPlaceholder" oninput="validateStep(11)" style="margin-top: 10px;">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-11" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-11" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 12: Backup Contact Name (Col N) -->
         <div class="step" id="step-12">
-          <h2>Backup Caregiver Name</h2>
-          <p class="step-hint">A second contact if you can't answer right away.</p>
-          <input type="text" id="backupContactName" required placeholder="e.g., John Doe (Father)" oninput="validateStep(12)">
+          <h2 data-i18n="step12Title">Backup Caregiver Name</h2>
+          <p class="step-hint" data-i18n="step12Hint">A second contact if you can't answer right away.</p>
+          <input type="text" id="backupContactName" required placeholder="e.g., John Doe (Father)" data-i18n-placeholder="step12Placeholder" oninput="validateStep(12)">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-12" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-12" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 13: Backup Contact Phone (Col O - Double-Entry) -->
         <div class="step" id="step-13">
-          <h2>Backup Caregiver Phone</h2>
-          <input type="tel" id="backupContactPhone" required placeholder="Enter backup phone..." oninput="validateStep(13)">
-          <input type="tel" id="backupContactPhone_confirm" required placeholder="Re-enter to confirm..." oninput="validateStep(13)" style="margin-top: 10px;">
+          <h2 data-i18n="step13Title">Backup Caregiver Phone</h2>
+          <input type="tel" id="backupContactPhone" required placeholder="Enter backup phone..." data-i18n-placeholder="backupPhonePlaceholder" oninput="validateStep(13)">
+          <input type="tel" id="backupContactPhone_confirm" required placeholder="Re-enter to confirm..." data-i18n-placeholder="confirmPlaceholder" oninput="validateStep(13)" style="margin-top: 10px;">
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="btn-continue-13" onclick="nextStep()" disabled>Continue</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="btn-continue-13" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
           </div>
         </div>
 
         <!-- Step 14: Final Save & Activate -->
         <div class="step" id="step-14">
-          <h1>All Set!</h1>
-          <p style="margin-bottom: 24px; font-size: 1.1rem; color: #444;">You've completed all the steps. Click below to securely save and activate this Project Compass profile.</p>
+          <h1 data-i18n="step14Title">All Set!</h1>
+          <p style="margin-bottom: 24px; font-size: 1.1rem; color: #444;" data-i18n="step14Hint">You've completed all the steps. Click below to securely save and activate this Project Compass profile.</p>
           <div class="nav-buttons">
-            <button class="back-btn" type="button" onclick="prevStep()">Back</button>
-            <button type="button" id="submitBtn" onclick="submitForm()">Save Profile &amp; Activate</button>
+            <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
+            <button type="button" id="submitBtn" onclick="submitForm()" data-i18n="saveActivate">Save Profile &amp; Activate</button>
           </div>
         </div>
       </form>
     </div>
 
-    <!-- 2. ACTIVATED PROFILE FINDER UI -->
-    <div class="card" id="profileView" style="display:none;">
+    <!-- 2. ACTIVATED PROFILE FINDER UI (ALWAYS DEFAULT ENGLISH) -->
+    <div class="card" id="profileView" dir="ltr" style="display:none;">
       <h2 id="greetingTitle">Please help me reconnect with my caregiver.</h2>
       <img id="profilePhoto" class="profile-pic" alt="Profile Photo" onerror="this.style.display='none';" />
       <h3 id="preferredNameDisplay"></h3>
@@ -319,8 +358,8 @@
       </div>
     </div>
 
-    <!-- Location Request Modal -->
-    <div id="locationModal" class="modal-overlay">
+    <!-- Location Request Modal (ALWAYS DEFAULT ENGLISH) -->
+    <div id="locationModal" class="modal-overlay" dir="ltr">
       <div class="modal-card">
         <h3>Share Location?</h3>
         <p id="modalText">Please allow access to your location to help reunite this person with their caregiver.</p>
@@ -341,8 +380,590 @@
       let primaryEmailCache = "";
       let backupPhoneCache = "";
       let pendingAction = null;
-      let currentStep = 0;
+      let currentStep = -1; // -1 = Language Selection Screen
       const totalSteps = 14;
+      let selectedLang = 'en';
+
+      const TRANSLATIONS = {
+        en: {
+          dir: 'ltr',
+          defaultPrimaryLang: 'English',
+          back: 'Back',
+          continue: 'Continue',
+          tagIdLabel: 'Tag ID: ',
+          welcomeTitle: "Let's get your Project Compass set up!",
+          step1Title: 'Preferred Name',
+          step1Hint: 'For privacy, use first name or nickname only.',
+          step1Placeholder: 'e.g., Alex',
+          step2TitleTemplate: "{name}'s Photo (Upload)",
+          step2Hint: 'A clear headshot helps someone confirm this tag belongs to them.',
+          step3Title: 'Primary Language',
+          langOptEnglish: 'English',
+          langOptSpanish: 'Spanish',
+          langOptEnglishSpanish: 'English & Spanish',
+          langOptMandarin: 'Mandarin',
+          langOptVietnamese: 'Vietnamese',
+          langOptArabic: 'Arabic',
+          langOptFrench: 'French',
+          langOptJapanese: 'Japanese',
+          langOptASL: 'ASL / Sign Language',
+          langOptOther: 'Other...',
+          step3OtherPlaceholder: 'Enter primary language...',
+          step4Title: 'Approach & Communication',
+          step4Hint: 'Help a stranger know how to safely approach and talk to them.',
+          appNone: 'No Special Notes',
+          appNonVerbal: 'Non-Verbal / Limited Speech',
+          appBolt: 'May Bolt / Wander',
+          appNoise: 'Sensitive to Loud Noises',
+          appTouch: 'Do Not Touch / Startles Easily',
+          appMemory: 'Memory Loss / Confused',
+          appVoice: 'Use Calm, Slow Voice',
+          appDeafBlind: 'Deaf / Blind',
+          step5Title: 'Calming Tip',
+          step5Hint: 'One short tip to help them stay calm while waiting (or enter "None").',
+          step5Placeholder: 'e.g., Likes talking about trains, offer water...',
+          step6Title: 'Medical Conditions',
+          step6Hint: 'Select all that apply, enter another condition, or choose None.',
+          medNone: 'None',
+          medAutism: 'Autism',
+          medDementia: "Dementia / Alzheimer's",
+          medDown: 'Down Syndrome',
+          medEpilepsy: 'Epilepsy / Seizures',
+          medDiabetes: 'Diabetes',
+          medAsthma: 'Asthma',
+          medHeart: 'Heart Condition',
+          step6OtherPlaceholder: 'Other condition(s)...',
+          step7Title: 'Allergies & Critical Meds',
+          step7Hint: 'Select or enter severe allergies/emergency meds, or choose None Known.',
+          algNone: 'None Known',
+          algEpiPen: 'Carries EpiPen',
+          algInhaler: 'Carries Inhaler',
+          algBlood: 'Blood Thinners',
+          algInsulin: 'Insulin Dependent',
+          algSeizure: 'Seizure Medication',
+          step7OtherPlaceholder: 'e.g., Severe peanut allergy, penicillin...',
+          step8Title: 'City / State',
+          step8Hint: 'For safety, enter City & State only—do not enter a street address.',
+          step8Placeholder: 'Start typing your city...',
+          step9Title: 'Primary Caregiver Name',
+          step9Hint: 'Include relationship if helpful (e.g., Jane Doe - Mother).',
+          step9Placeholder: 'e.g., Jane Doe (Mother)',
+          step10Title: 'Primary Caregiver Phone',
+          phonePlaceholder: 'Enter phone number...',
+          confirmPlaceholder: 'Re-enter to confirm...',
+          step11Title: 'Primary Caregiver Email',
+          emailPlaceholder: 'Enter email address...',
+          step12Title: 'Backup Caregiver Name',
+          step12Hint: "A second contact if you can't answer right away.",
+          step12Placeholder: 'e.g., John Doe (Father)',
+          step13Title: 'Backup Caregiver Phone',
+          backupPhonePlaceholder: 'Enter backup phone...',
+          step14Title: 'All Set!',
+          step14Hint: "You've completed all the steps. Click below to securely save and activate this Project Compass profile.",
+          saveActivate: 'Save Profile & Activate',
+          savingProfile: 'Saving Profile...'
+        },
+        es: {
+          dir: 'ltr',
+          defaultPrimaryLang: 'Spanish',
+          back: 'Atrás',
+          continue: 'Continuar',
+          tagIdLabel: 'ID de etiqueta: ',
+          welcomeTitle: '¡Configuremos su Project Compass!',
+          step1Title: 'Nombre preferido',
+          step1Hint: 'Por privacidad, use solo el primer nombre o apodo.',
+          step1Placeholder: 'ej., Alex',
+          step2TitleTemplate: 'Foto de {name} (Subir)',
+          step2Hint: 'Una foto clara del rostro ayuda a confirmar que esta etiqueta le pertenece.',
+          step3Title: 'Idioma principal',
+          langOptEnglish: 'Inglés',
+          langOptSpanish: 'Español',
+          langOptEnglishSpanish: 'Inglés y Español',
+          langOptMandarin: 'Mandarín',
+          langOptVietnamese: 'Vietnamita',
+          langOptArabic: 'Árabe',
+          langOptFrench: 'Francés',
+          langOptJapanese: 'Japonés',
+          langOptASL: 'Lenguaje de señas (ASL)',
+          langOptOther: 'Otro...',
+          step3OtherPlaceholder: 'Ingrese el idioma principal...',
+          step4Title: 'Acercamiento y comunicación',
+          step4Hint: 'Ayude a un desconocido a saber cómo acercarse y hablarle de forma segura.',
+          appNone: 'Sin notas especiales',
+          appNonVerbal: 'No verbal / Habla limitada',
+          appBolt: 'Puede correr / Alejarse',
+          appNoise: 'Sensible a ruidos fuertes',
+          appTouch: 'No tocar / Se asusta fácilmente',
+          appMemory: 'Pérdida de memoria / Confusión',
+          appVoice: 'Usar voz calmada y lenta',
+          appDeafBlind: 'Sordo / Ciego',
+          step5Title: 'Consejo para calmarse',
+          step5Hint: 'Un consejo breve para ayudarle a mantener la calma mientras espera (o escriba "Ninguno").',
+          step5Placeholder: 'ej., Le gusta hablar de trenes, ofrecer agua...',
+          step6Title: 'Condiciones médicas',
+          step6Hint: 'Seleccione todas las que correspondan, escriba otra o elija Ninguna.',
+          medNone: 'Ninguna',
+          medAutism: 'Autismo',
+          medDementia: 'Demencia / Alzheimer',
+          medDown: 'Síndrome de Down',
+          medEpilepsy: 'Epilepsia / Convulsiones',
+          medDiabetes: 'Diabetes',
+          medAsthma: 'Asma',
+          medHeart: 'Condición cardíaca',
+          step6OtherPlaceholder: 'Otra(s) condición(es)...',
+          step7Title: 'Alergias y medicamentos críticos',
+          step7Hint: 'Seleccione o ingrese alergias graves/medicamentos de emergencia, o elija Ninguna conocida.',
+          algNone: 'Ninguna conocida',
+          algEpiPen: 'Lleva EpiPen',
+          algInhaler: 'Lleva inhalador',
+          algBlood: 'Anticoagulantes',
+          algInsulin: 'Dependiente de insulina',
+          algSeizure: 'Medicamento anticonvulsivo',
+          step7OtherPlaceholder: 'ej., Alergia grave al maní, penicilina...',
+          step8Title: 'Ciudad / Estado',
+          step8Hint: 'Por seguridad, ingrese solo Ciudad y Estado; no escriba una dirección exacta.',
+          step8Placeholder: 'Empiece a escribir su ciudad...',
+          step9Title: 'Nombre del cuidador principal',
+          step9Hint: 'Incluya el parentesco si ayuda (ej., Juana Pérez - Madre).',
+          step9Placeholder: 'ej., Juana Pérez (Madre)',
+          step10Title: 'Teléfono del cuidador principal',
+          phonePlaceholder: 'Ingrese número de teléfono...',
+          confirmPlaceholder: 'Vuelva a ingresarlo para confirmar...',
+          step11Title: 'Correo del cuidador principal',
+          emailPlaceholder: 'Ingrese correo electrónico...',
+          step12Title: 'Nombre del cuidador de respaldo',
+          step12Hint: 'Un segundo contacto por si no puede contestar de inmediato.',
+          step12Placeholder: 'ej., Juan Pérez (Padre)',
+          step13Title: 'Teléfono del cuidador de respaldo',
+          backupPhonePlaceholder: 'Ingrese teléfono de respaldo...',
+          step14Title: '¡Todo listo!',
+          step14Hint: 'Ha completado todos los pasos. Haga clic abajo para guardar y activar de forma segura este perfil de Project Compass.',
+          saveActivate: 'Guardar perfil y activar',
+          savingProfile: 'Guardando perfil...'
+        },
+        'zh-Hans': {
+          dir: 'ltr',
+          defaultPrimaryLang: 'Mandarin',
+          back: '返回',
+          continue: '继续',
+          tagIdLabel: '标签编号：',
+          welcomeTitle: '开始设置您的 Project Compass！',
+          step1Title: '常用姓名',
+          step1Hint: '为保护隐私，请仅填写名字或昵称。',
+          step1Placeholder: '例如：Alex',
+          step2TitleTemplate: '{name} 的照片（上传）',
+          step2Hint: '清晰的正面照有助于他人确认此标签属于佩戴者。',
+          step3Title: '主要语言',
+          langOptEnglish: '英语',
+          langOptSpanish: '西班牙语',
+          langOptEnglishSpanish: '英语和西班牙语',
+          langOptMandarin: '中文（普通话）',
+          langOptVietnamese: '越南语',
+          langOptArabic: '阿拉伯语',
+          langOptFrench: '法语',
+          langOptJapanese: '日语',
+          langOptASL: '美国手语 / 手语',
+          langOptOther: '其他...',
+          step3OtherPlaceholder: '请输入主要语言...',
+          step4Title: '接近与沟通方式',
+          step4Hint: '帮助陌生人了解如何安全地接近并与佩戴者交流。',
+          appNone: '无特殊说明',
+          appNonVerbal: '无语言能力 / 语言受限',
+          appBolt: '可能会跑开 / 走失',
+          appNoise: '对巨大声音敏感',
+          appTouch: '请勿触碰 / 易受惊吓',
+          appMemory: '记忆力减退 / 易困惑',
+          appVoice: '请用平静缓慢的语气说话',
+          appDeafBlind: '听力或视力障碍',
+          step5Title: '安抚提示',
+          step5Hint: '提供一条简短提示帮助佩戴者在等待时保持冷静（或填写“无”）。',
+          step5Placeholder: '例如：喜欢聊火车、可提供饮用水...',
+          step6Title: '健康状况',
+          step6Hint: '请选择所有适用项、输入其他状况，或选择“无”。',
+          medNone: '无',
+          medAutism: '自闭症',
+          medDementia: '痴呆症 / 阿尔茨海默病',
+          medDown: '唐氏综合征',
+          medEpilepsy: '癫痫 / 抽搐',
+          medDiabetes: '糖尿病',
+          medAsthma: '哮喘',
+          medHeart: '心脏疾病',
+          step6OtherPlaceholder: '其他健康状况...',
+          step7Title: '过敏史与重要药物',
+          step7Hint: '请选择或输入严重过敏源/急救药物，或选择“无已知情况”。',
+          algNone: '无已知情况',
+          algEpiPen: '随身携带肾上腺素笔',
+          algInhaler: '随身携带吸入器',
+          algBlood: '服用抗凝血药',
+          algInsulin: '依赖胰岛素',
+          algSeizure: '服用抗癫痫药物',
+          step7OtherPlaceholder: '例如：严重花生过敏、青霉素过敏...',
+          step8Title: '城市 / 州',
+          step8Hint: '为确保安全，请仅填写城市和州，切勿填写街道地址。',
+          step8Placeholder: '请输入所在城市...',
+          step9Title: '主要照护人姓名',
+          step9Hint: '可注明关系（例如：Jane Doe - 母亲）。',
+          step9Placeholder: '例如：Jane Doe（母亲）',
+          step10Title: '主要照护人电话',
+          phonePlaceholder: '请输入电话号码...',
+          confirmPlaceholder: '请再次输入以确认...',
+          step11Title: '主要照护人电子邮箱',
+          emailPlaceholder: '请输入电子邮箱地址...',
+          step12Title: '备用照护人姓名',
+          step12Hint: '当您无法及时接听时的第二联系人。',
+          step12Placeholder: '例如：John Doe（父亲）',
+          step13Title: '备用照护人电话',
+          backupPhonePlaceholder: '请输入备用电话号码...',
+          step14Title: '全部完成！',
+          step14Hint: '您已完成所有步骤。请点击下方按钮安全保存并激活此 Project Compass 档案。',
+          saveActivate: '保存档案并激活',
+          savingProfile: '正在保存档案...'
+        },
+        'zh-Hant': {
+          dir: 'ltr',
+          defaultPrimaryLang: 'Mandarin',
+          back: '返回',
+          continue: '繼續',
+          tagIdLabel: '標籤編號：',
+          welcomeTitle: '開始設定您的 Project Compass！',
+          step1Title: '常用姓名',
+          step1Hint: '為保護隱私，請僅填寫名字或暱稱。',
+          step1Placeholder: '例如：Alex',
+          step2TitleTemplate: '{name} 的照片（上傳）',
+          step2Hint: '清晰的正面照有助於他人確認此標籤屬於配戴者。',
+          step3Title: '主要語言',
+          langOptEnglish: '英語',
+          langOptSpanish: '西班牙語',
+          langOptEnglishSpanish: '英語與西班牙語',
+          langOptMandarin: '中文（國語／普通話）',
+          langOptVietnamese: '越南語',
+          langOptArabic: '阿拉伯語',
+          langOptFrench: '法語',
+          langOptJapanese: '日語',
+          langOptASL: '美國手語 / 手語',
+          langOptOther: '其他...',
+          step3OtherPlaceholder: '請輸入主要語言...',
+          step4Title: '接近與溝通方式',
+          step4Hint: '協助陌生人了解如何安全地接近並與配戴者交流。',
+          appNone: '無特殊說明',
+          appNonVerbal: '無語言能力 / 口語受限',
+          appBolt: '可能會跑開 / 走失',
+          appNoise: '對巨大聲響敏感',
+          appTouch: '請勿觸碰 / 易受驚嚇',
+          appMemory: '記憶力減退 / 易混亂',
+          appVoice: '請用平靜緩慢的語氣說話',
+          appDeafBlind: '聽力或視力障礙',
+          step5Title: '安撫提示',
+          step5Hint: '提供一條簡短提示協助配戴者在等待時保持冷靜（或填寫「無」）。',
+          step5Placeholder: '例如：喜歡聊火車、可提供飲用水...',
+          step6Title: '健康狀況',
+          step6Hint: '請選擇所有適用項目、輸入其他狀況，或選擇「無」。',
+          medNone: '無',
+          medAutism: '自閉症',
+          medDementia: '失智症 / 阿茲海默症',
+          medDown: '唐氏症',
+          medEpilepsy: '癲癇 / 抽搐',
+          medDiabetes: '糖尿病',
+          medAsthma: '氣喘',
+          medHeart: '心臟疾病',
+          step6OtherPlaceholder: '其他健康狀況...',
+          step7Title: '過敏史與重要藥物',
+          step7Hint: '請選擇或輸入嚴重過敏原／急救藥物，或選擇「無已知情況」。',
+          algNone: '無已知情況',
+          algEpiPen: '隨身攜帶腎上腺素筆',
+          algInhaler: '隨身攜帶吸入器',
+          algBlood: '服用抗凝血劑',
+          algInsulin: '依賴胰島素',
+          algSeizure: '服用抗癲癇藥物',
+          step7OtherPlaceholder: '例如：嚴重花生過敏、盤尼西林過敏...',
+          step8Title: '城市 / 州',
+          step8Hint: '為確保安全，請僅填寫城市與州，切勿填寫街道地址。',
+          step8Placeholder: '請輸入所在城市...',
+          step9Title: '主要照顧者姓名',
+          step9Hint: '可註明關係（例如：Jane Doe - 母親）。',
+          step9Placeholder: '例如：Jane Doe（母親）',
+          step10Title: '主要照顧者電話',
+          phonePlaceholder: '請輸入電話號碼...',
+          confirmPlaceholder: '請再次輸入以確認...',
+          step11Title: '主要照顧者電子郵件',
+          emailPlaceholder: '請輸入電子郵件地址...',
+          step12Title: '備用照顧者姓名',
+          step12Hint: '當您無法立即接聽時的第二聯絡人。',
+          step12Placeholder: '例如：John Doe（父親）',
+          step13Title: '備用照顧者電話',
+          backupPhonePlaceholder: '請輸入備用電話號碼...',
+          step14Title: '全部完成！',
+          step14Hint: '您已完成所有步驟。請點擊下方按鈕安全儲存並啟用此 Project Compass 檔案。',
+          saveActivate: '儲存檔案並啟用',
+          savingProfile: '正在儲存檔案...'
+        },
+        vi: {
+          dir: 'ltr',
+          defaultPrimaryLang: 'Vietnamese',
+          back: 'Quay lại',
+          continue: 'Tiếp tục',
+          tagIdLabel: 'Mã thẻ: ',
+          welcomeTitle: 'Hãy thiết lập Project Compass của bạn!',
+          step1Title: 'Tên thường gọi',
+          step1Hint: 'Để bảo mật, chỉ nhập tên hoặc biệt danh.',
+          step1Placeholder: 'VD: Alex',
+          step2TitleTemplate: 'Ảnh của {name} (Tải lên)',
+          step2Hint: 'Một ảnh chân dung rõ nét giúp người khác xác nhận thẻ này thuộc về họ.',
+          step3Title: 'Ngôn ngữ chính',
+          langOptEnglish: 'Tiếng Anh',
+          langOptSpanish: 'Tiếng Tây Ban Nha',
+          langOptEnglishSpanish: 'Tiếng Anh & Tây Ban Nha',
+          langOptMandarin: 'Tiếng Quan Thoại',
+          langOptVietnamese: 'Tiếng Việt',
+          langOptArabic: 'Tiếng Ả Rập',
+          langOptFrench: 'Tiếng Pháp',
+          langOptJapanese: 'Tiếng Nhật',
+          langOptASL: 'Ngôn ngữ ký hiệu (ASL)',
+          langOptOther: 'Khác...',
+          step3OtherPlaceholder: 'Nhập ngôn ngữ chính...',
+          step4Title: 'Cách tiếp cận & giao tiếp',
+          step4Hint: 'Giúp người lạ biết cách tiếp cận và trò chuyện an toàn.',
+          appNone: 'Không có lưu ý đặc biệt',
+          appNonVerbal: 'Không nói / Hạn chế lời nói',
+          appBolt: 'Có thể bỏ chạy / Đi lạc',
+          appNoise: 'Nhạy cảm với tiếng ồn lớn',
+          appTouch: 'Không chạm vào / Dễ giật mình',
+          appMemory: 'Mất trí nhớ / Dễ bối rối',
+          appVoice: 'Nói giọng nhẹ nhàng, chậm rãi',
+          appDeafBlind: 'Khiếm thính / Khiếm thị',
+          step5Title: 'Mẹo giúp bình tĩnh',
+          step5Hint: 'Một mẹo ngắn giúp họ giữ bình tĩnh trong lúc chờ đợi (hoặc nhập "Không").',
+          step5Placeholder: 'VD: Thích nói về tàu hỏa, mời uống nước...',
+          step6Title: 'Tình trạng sức khỏe',
+          step6Hint: 'Chọn tất cả mục phù hợp, nhập tình trạng khác hoặc chọn Không có.',
+          medNone: 'Không có',
+          medAutism: 'Tự kỷ',
+          medDementia: 'Sa sút trí tuệ / Alzheimer',
+          medDown: 'Hội chứng Down',
+          medEpilepsy: 'Động kinh / Co giật',
+          medDiabetes: 'Tiểu đường',
+          medAsthma: 'Hen suyễn',
+          medHeart: 'Bệnh tim mạch',
+          step6OtherPlaceholder: 'Tình trạng sức khỏe khác...',
+          step7Title: 'Dị ứng & thuốc thiết yếu',
+          step7Hint: 'Chọn hoặc nhập dị ứng nặng/thuốc cấp cứu, hoặc chọn Không rõ.',
+          algNone: 'Không rõ',
+          algEpiPen: 'Mang theo bút EpiPen',
+          algInhaler: 'Mang theo ống hít',
+          algBlood: 'Thuốc làm loãng máu',
+          algInsulin: 'Phụ thuộc Insulin',
+          algSeizure: 'Thuốc chống co giật',
+          step7OtherPlaceholder: 'VD: Dị ứng nặng với đậu phộng, penicillin...',
+          step8Title: 'Thành phố / Tiểu bang',
+          step8Hint: 'Để an toàn, chỉ nhập Thành phố & Tiểu bang—không nhập địa chỉ nhà.',
+          step8Placeholder: 'Bắt đầu nhập tên thành phố...',
+          step9Title: 'Tên người chăm sóc chính',
+          step9Hint: 'Kèm mối quan hệ nếu hữu ích (VD: Jane Doe - Mẹ).',
+          step9Placeholder: 'VD: Jane Doe (Mẹ)',
+          step10Title: 'Số điện thoại người chăm sóc chính',
+          phonePlaceholder: 'Nhập số điện thoại...',
+          confirmPlaceholder: 'Nhập lại để xác nhận...',
+          step11Title: 'Email người chăm sóc chính',
+          emailPlaceholder: 'Nhập địa chỉ email...',
+          step12Title: 'Tên người chăm sóc dự phòng',
+          step12Hint: 'Người liên hệ thứ hai nếu bạn không thể nghe máy ngay.',
+          step12Placeholder: 'VD: John Doe (Bố)',
+          step13Title: 'Số điện thoại người chăm sóc dự phòng',
+          backupPhonePlaceholder: 'Nhập số điện thoại dự phòng...',
+          step14Title: 'Hoàn tất!',
+          step14Hint: 'Bạn đã hoàn thành tất cả các bước. Nhấn bên dưới để lưu an toàn và kích hoạt hồ sơ Project Compass này.',
+          saveActivate: 'Lưu hồ sơ & Kích hoạt',
+          savingProfile: 'Đang lưu hồ sơ...'
+        },
+        ar: {
+          dir: 'rtl',
+          defaultPrimaryLang: 'Arabic',
+          back: 'رجوع',
+          continue: 'متابعة',
+          tagIdLabel: 'رقم البطاقة: ',
+          welcomeTitle: 'لنقم بإعداد بطاقة Project Compass الخاصة بك!',
+          step1Title: 'الاسم المفضل',
+          step1Hint: 'للخصوصية، استخدم الاسم الأول أو اللقب فقط.',
+          step1Placeholder: 'مثال: أليكس',
+          step2TitleTemplate: 'صورة {name} (رفع)',
+          step2Hint: 'تساعد الصورة الواضحة للوجه في التأكد من أن هذه البطاقة تخص حاملها.',
+          step3Title: 'اللغة الأساسية',
+          langOptEnglish: 'الإنجليزية',
+          langOptSpanish: 'الإسبانية',
+          langOptEnglishSpanish: 'الإنجليزية والإسبانية',
+          langOptMandarin: 'الصينية (الماندرين)',
+          langOptVietnamese: 'الفيتنامية',
+          langOptArabic: 'العربية',
+          langOptFrench: 'الفرنسية',
+          langOptJapanese: 'اليابانية',
+          langOptASL: 'لغة الإشارة',
+          langOptOther: 'أخرى...',
+          step3OtherPlaceholder: 'أدخل اللغة الأساسية...',
+          step4Title: 'طريقة الاقتراب والتواصل',
+          step4Hint: 'ساعد الشخص الغريب على معرفة كيفية الاقتراب والتحدث بأمان.',
+          appNone: 'لا توجد ملاحظات خاصة',
+          appNonVerbal: 'غير ناطق / كلام محدود',
+          appBolt: 'قد يركض أو يتجول بعيداً',
+          appNoise: 'حساس للأصوات العالية',
+          appTouch: 'لا تلمس / يفزع بسهولة',
+          appMemory: 'فقدان الذاكرة / ارتباك',
+          appVoice: 'استخدم صوتاً هادئاً وبطيئاً',
+          appDeafBlind: 'أصم / كفيف',
+          step5Title: 'نصيحة للتهدئة',
+          step5Hint: 'نصيحة قصيرة للمساعدة في الحفاظ على هدوئه أثناء الانتظار (أو اكتب "لا يوجد").',
+          step5Placeholder: 'مثال: يحب الحديث عن القطارات، قدّم له الماء...',
+          step6Title: 'الحالات الطبية',
+          step6Hint: 'اختر كل ما ينطبق، أو أدخل حالة أخرى، أو اختر لا يوجد.',
+          medNone: 'لا يوجد',
+          medAutism: 'التوحد',
+          medDementia: 'الخرف / الزهايمر',
+          medDown: 'متلازمة داون',
+          medEpilepsy: 'الصرع / النوبات',
+          medDiabetes: 'السكري',
+          medAsthma: 'الربو',
+          medHeart: 'حالة قلبية',
+          step6OtherPlaceholder: 'حالات طبية أخرى...',
+          step7Title: 'الحساسية والأدوية الحرجة',
+          step7Hint: 'اختر أو أدخل الحساسية الشديدة أو أدوية الطوارئ، أو اختر لا يوجد معروف.',
+          algNone: 'لا يوجد معروف',
+          algEpiPen: 'يحمل قلم EpiPen',
+          algInhaler: 'يحمل بخاخ الربو',
+          algBlood: 'أدوية مميعة للدم',
+          algInsulin: 'يعتمد على الأنسولين',
+          algSeizure: 'أدوية للصرع',
+          step7OtherPlaceholder: 'مثال: حساسية شديدة من الفول السوداني أو البنسلين...',
+          step8Title: 'المدينة / الولاية',
+          step8Hint: 'للسلامة، أدخل المدينة والولاية فقط—لا تدخل عنوان الشارع.',
+          step8Placeholder: 'ابدأ بكتابة اسم المدينة...',
+          step9Title: 'اسم مقدم الرعاية الأساسي',
+          step9Hint: 'أضف صلة القرابة إن أمكن (مثال: سارة - الأم).',
+          step9Placeholder: 'مثال: سارة (الأم)',
+          step10Title: 'هاتف مقدم الرعاية الأساسي',
+          phonePlaceholder: 'أدخل رقم الهاتف...',
+          confirmPlaceholder: 'أعد الإدخال للتأكيد...',
+          step11Title: 'البريد الإلكتروني لمقدم الرعاية الأساسي',
+          emailPlaceholder: 'أدخل البريد الإلكتروني...',
+          step12Title: 'اسم مقدم الرعاية الاحتياطي',
+          step12Hint: 'جهة اتصال ثانية في حال عدم قدرتك على الرد فوراً.',
+          step12Placeholder: 'مثال: أحمد (الأب)',
+          step13Title: 'هاتف مقدم الرعاية الاحتياطي',
+          backupPhonePlaceholder: 'أدخل رقم الهاتف الاحتياطي...',
+          step14Title: 'كل شيء جاهز!',
+          step14Hint: 'لقد أكملت جميع الخطوات. انقر أدناه لحفظ وتفعيل ملف Project Compass بأمان.',
+          saveActivate: 'حفظ الملف وتفعيله',
+          savingProfile: 'جارٍ حفظ الملف...'
+        },
+        fr: {
+          dir: 'ltr',
+          defaultPrimaryLang: 'French',
+          back: 'Retour',
+          continue: 'Continuer',
+          tagIdLabel: 'ID de balise : ',
+          welcomeTitle: 'Configurons votre Project Compass !',
+          step1Title: 'Prénom ou surnom',
+          step1Hint: 'Pour votre confidentialité, utilisez uniquement un prénom ou un surnom.',
+          step1Placeholder: 'ex., Alex',
+          step2TitleTemplate: 'Photo de {name} (Téléverser)',
+          step2Hint: 'Un portrait clair aide à confirmer que cette balise lui appartient.',
+          step3Title: 'Langue principale',
+          langOptEnglish: 'Anglais',
+          langOptSpanish: 'Espagnol',
+          langOptEnglishSpanish: 'Anglais et Espagnol',
+          langOptMandarin: 'Mandarin',
+          langOptVietnamese: 'Vietnamien',
+          langOptArabic: 'Arabe',
+          langOptFrench: 'Français',
+          langOptJapanese: 'Japonais',
+          langOptASL: 'Langue des signes (ASL)',
+          langOptOther: 'Autre...',
+          step3OtherPlaceholder: 'Entrez la langue principale...',
+          step4Title: 'Approche et communication',
+          step4Hint: 'Aidez un inconnu à savoir comment l’approcher et lui parler en toute sécurité.',
+          appNone: 'Aucune note particulière',
+          appNonVerbal: 'Non verbal / Parole limitée',
+          appBolt: 'Peut s’enfuir / S’éloigner',
+          appNoise: 'Sensible aux bruits forts',
+          appTouch: 'Ne pas toucher / Sursaute facilement',
+          appMemory: 'Perte de mémoire / Confus',
+          appVoice: 'Utiliser une voix calme et lente',
+          appDeafBlind: 'Sourd / Aveugle',
+          step5Title: 'Conseil pour apaiser',
+          step5Hint: 'Un court conseil pour l’aider à rester calme en attendant (ou tapez « Aucun »).',
+          step5Placeholder: 'ex., Aime parler de trains, proposer de l’eau...',
+          step6Title: 'Conditions médicales',
+          step6Hint: 'Sélectionnez tout ce qui s’applique, ajoutez une autre condition ou choisissez Aucune.',
+          medNone: 'Aucune',
+          medAutism: 'Autisme',
+          medDementia: 'Démence / Alzheimer',
+          medDown: 'Trisomie 21',
+          medEpilepsy: 'Épilepsie / Convulsions',
+          medDiabetes: 'Diabète',
+          medAsthma: 'Asthme',
+          medHeart: 'Problème cardiaque',
+          step6OtherPlaceholder: 'Autre(s) condition(s)...',
+          step7Title: 'Allergies et médicaments critiques',
+          step7Hint: 'Sélectionnez ou saisissez les allergies graves/médicaments d’urgence, ou choisissez Aucune connue.',
+          algNone: 'Aucune connue',
+          algEpiPen: 'Porte un EpiPen',
+          algInhaler: 'Porte un inhalateur',
+          algBlood: 'Anticoagulants',
+          algInsulin: 'Insulino-dépendant',
+          algSeizure: 'Médicament antiépileptique',
+          step7OtherPlaceholder: 'ex., Allergie sévère aux arachides, pénicilline...',
+          step8Title: 'Ville / État',
+          step8Hint: 'Pour votre sécurité, indiquez uniquement la ville et l’État—pas d’adresse postale.',
+          step8Placeholder: 'Commencez à taper votre ville...',
+          step9Title: 'Nom de l’aidant principal',
+          step9Hint: 'Indiquez le lien de parenté si utile (ex., Jeanne Dupont - Mère).',
+          step9Placeholder: 'ex., Jeanne Dupont (Mère)',
+          step10Title: 'Téléphone de l’aidant principal',
+          phonePlaceholder: 'Entrez le numéro de téléphone...',
+          confirmPlaceholder: 'Saisissez à nouveau pour confirmer...',
+          step11Title: 'E-mail de l’aidant principal',
+          emailPlaceholder: 'Entrez l’adresse e-mail...',
+          step12Title: 'Nom de l’aidant de secours',
+          step12Hint: 'Un deuxième contact si vous ne pouvez pas répondre immédiatement.',
+          step12Placeholder: 'ex., Jean Dupont (Père)',
+          step13Title: 'Téléphone de l’aidant de secours',
+          backupPhonePlaceholder: 'Entrez le téléphone de secours...',
+          step14Title: 'Tout est prêt !',
+          step14Hint: 'Vous avez terminé toutes les étapes. Cliquez ci-dessous pour enregistrer et activer ce profil Project Compass en toute sécurité.',
+          saveActivate: 'Enregistrer et activer le profil',
+          savingProfile: 'Enregistrement du profil...'
+        }
+      };
+
+      function applyLanguage(langCode) {
+        selectedLang = TRANSLATIONS[langCode] ? langCode : 'en';
+        const dict = TRANSLATIONS[selectedLang];
+        const wizard = document.getElementById('setupWizard');
+        wizard.setAttribute('dir', dict.dir);
+
+        wizard.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        wizard.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) el.placeholder = dict[key];
+        });
+
+        document.getElementById('tagIdDisplay').textContent = dict.tagIdLabel + (activeTagId || '');
+
+        // Pre-select matching primary language on Step 3
+        const langSelect = document.getElementById('primaryLanguageSelect');
+        if (dict.defaultPrimaryLang) {
+          langSelect.value = dict.defaultPrimaryLang;
+          handleLanguageChange();
+        }
+      }
+
+      function selectLanguage(langCode) {
+        applyLanguage(langCode);
+        currentStep = 0;
+        showStep(0);
+      }
 
       async function apiRequest(payload) {
         payload.tagId = activeTagId;
@@ -367,8 +988,9 @@
           if (statusResult.success) {
             if (statusResult.isEmpty) {
               document.getElementById('loadingSpinner').style.display = 'none';
-              document.getElementById('tagIdDisplay').innerText = "Tag ID: " + activeTagId;
+              document.getElementById('tagIdDisplay').textContent = "Tag ID: " + activeTagId;
               document.getElementById('setupWizard').style.display = 'block';
+              showStep(-1);
             } else {
               loadAndShowProfile();
             }
@@ -491,12 +1113,18 @@
       function showStep(stepIndex) {
         closeAllLists();
         document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+        if (stepIndex === -1) {
+          document.getElementById('setupWizard').setAttribute('dir', 'ltr');
+          document.getElementById('step-lang').classList.add('active');
+          return;
+        }
+        document.getElementById('setupWizard').setAttribute('dir', TRANSLATIONS[selectedLang].dir);
         document.getElementById('step-' + stepIndex).classList.add('active');
         validateStep(stepIndex);
       }
 
       function prevStep() {
-        if (currentStep > 0) {
+        if (currentStep > -1) {
           currentStep--;
           showStep(currentStep);
         }
@@ -505,7 +1133,8 @@
       function nextStep() {
         if (currentStep === 1) {
           const name = document.getElementById('preferredName').value.trim();
-          document.getElementById('label-photo').innerText = name + "'s Photo (Upload)";
+          const template = TRANSLATIONS[selectedLang].step2TitleTemplate;
+          document.getElementById('label-photo').textContent = template.replace('{name}', name);
         }
         if (currentStep < totalSteps) {
           currentStep++;
@@ -603,8 +1232,9 @@
       });
 
       async function submitForm() {
+        const dict = TRANSLATIONS[selectedLang];
         const btn = document.getElementById('submitBtn');
-        btn.innerText = 'Saving Profile...';
+        btn.textContent = dict.savingProfile;
         btn.disabled = true;
 
         try {
@@ -641,17 +1271,17 @@
             setTimeout(loadAndShowProfile, 1500);
           } else {
             alert('Error saving data: ' + result.error);
-            btn.innerText = 'Save Profile & Activate';
+            btn.textContent = dict.saveActivate;
             btn.disabled = false;
           }
         } catch (error) {
           alert('Transmission error.');
-          btn.innerText = 'Save Profile & Activate';
+          btn.textContent = dict.saveActivate;
           btn.disabled = false;
         }
       }
 
-      // --- 2. ACTIVATED PROFILE LOGIC ---
+      // --- 2. ACTIVATED PROFILE LOGIC (ALWAYS DEFAULT ENGLISH) ---
       async function loadAndShowProfile() {
         try {
           const result = await apiRequest({ action: 'getProfile' });
