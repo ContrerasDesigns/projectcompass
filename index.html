@@ -37,6 +37,12 @@
       .step { display: none; animation: fadeIn 0.4s ease-in-out; position: relative; }
       .step.active { display: block; }
 
+      .autocomplete-wrapper { position: relative; width: 100%; }
+      .autocomplete-items { position: absolute; border: 1px solid #d4d4d4; border-top: none; z-index: 99; top: calc(100% - 10px); left: 0; right: 0; border-radius: 0 0 8px 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); background-color: #fff; }
+      .autocomplete-items div { padding: 12px; cursor: pointer; background-color: #fff; border-bottom: 1px solid #d4d4d4; font-size: 0.95rem; text-align: left; line-height: 1.4; }
+      .autocomplete-items div:last-child { border-bottom: none; }
+      .autocomplete-items div:hover { background-color: #e9e9e9; }
+
       .profile-pic { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 5px solid var(--primary-blue); margin: 0 auto 20px; display: none; background-color: #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
       #profileView h2 { color: #333; margin-top: 0; margin-bottom: 20px; line-height: 1.3; font-size: 1.7rem; font-weight: 700; }
       #profileView h3 { color: #000000; font-weight: 900; text-transform: uppercase; margin-top: 0; margin-bottom: 20px; font-size: 2rem; letter-spacing: 1px; display: none; }
@@ -206,7 +212,9 @@
         <div class="step" id="step-8">
           <h2>City / State</h2>
           <p class="step-hint">For safety, enter City &amp; State only—do not enter a street address.</p>
-          <input type="text" id="cityState" required placeholder="e.g., Brownsville, TX" oninput="validateStep(8)">
+          <div class="autocomplete-wrapper">
+            <input type="text" id="cityState" required placeholder="Start typing your city..." autocomplete="off" oninput="validateStep(8)">
+          </div>
           <div class="nav-buttons">
             <button class="back-btn" type="button" onclick="prevStep()">Back</button>
             <button type="button" id="btn-continue-8" onclick="nextStep()" disabled>Continue</button>
@@ -481,6 +489,7 @@
       }
 
       function showStep(stepIndex) {
+        closeAllLists();
         document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
         document.getElementById('step-' + stepIndex).classList.add('active');
         validateStep(stepIndex);
@@ -526,6 +535,72 @@
           reader.onerror = error => reject(error);
         });
       }
+
+      // City / State Autocomplete (OpenStreetMap Nominatim)
+      const cityStateInput = document.getElementById('cityState');
+      let cityTimeout = null;
+
+      cityStateInput.addEventListener('input', function() {
+        clearTimeout(cityTimeout);
+        const val = this.value.trim();
+        closeAllLists();
+        if (val.length < 2) return;
+
+        cityTimeout = setTimeout(async () => {
+          try {
+            const response = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(val)}&format=json&addressdetails=1&featureType=settlement&limit=8&countrycodes=us`);
+            const data = await response.json();
+            if (!data || data.length === 0) return;
+
+            const seen = new Set();
+            const matches = [];
+            data.forEach(item => {
+              const addr = item.address || {};
+              const city = addr.city || addr.town || addr.village || addr.hamlet || addr.municipality || "";
+              const state = addr.state || "";
+              if (city && state) {
+                const formatted = `${city}, ${state}`;
+                if (!seen.has(formatted)) {
+                  seen.add(formatted);
+                  matches.push(formatted);
+                }
+              }
+            });
+
+            if (matches.length > 0) {
+              closeAllLists();
+              const list = document.createElement("DIV");
+              list.setAttribute("id", "cityState-autocomplete-list");
+              list.setAttribute("class", "autocomplete-items");
+              cityStateInput.parentNode.appendChild(list);
+
+              matches.slice(0, 5).forEach(label => {
+                const div = document.createElement("DIV");
+                div.textContent = label;
+                div.addEventListener("click", function() {
+                  cityStateInput.value = label;
+                  validateStep(8);
+                  closeAllLists();
+                });
+                list.appendChild(div);
+              });
+            }
+          } catch (error) {}
+        }, 500);
+      });
+
+      function closeAllLists(elmnt) {
+        const items = document.getElementsByClassName("autocomplete-items");
+        for (let i = items.length - 1; i >= 0; i--) {
+          if (elmnt !== items[i] && elmnt !== cityStateInput) {
+            items[i].parentNode.removeChild(items[i]);
+          }
+        }
+      }
+
+      document.addEventListener("click", function(e) {
+        closeAllLists(e.target);
+      });
 
       async function submitForm() {
         const btn = document.getElementById('submitBtn');
