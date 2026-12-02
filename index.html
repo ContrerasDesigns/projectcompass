@@ -23,7 +23,7 @@
       #setupWizard h1 { color: var(--primary-dark); margin-bottom: 24px; font-size: 1.8rem; }
       #setupWizard h2 { font-size: 1.4rem; margin-bottom: 12px; color: var(--primary-dark); }
       .step-hint { color: #555; font-size: 0.95rem; margin-top: 0; margin-bottom: 16px; line-height: 1.4; }
-      input[type="text"], input[type="tel"], input[type="email"], input[type="file"], select { width: 100%; padding: 14px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 1.1rem; margin-bottom: 10px; background: #fff; }
+      input[type="text"], input[type="tel"], input[type="email"], select { width: 100%; padding: 14px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 1.1rem; margin-bottom: 10px; background: #fff; }
       .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: start; margin-bottom: 16px; }
       .checkbox-label { background: #f4f7f6; padding: 11px; border-radius: 8px; border: 1px solid #e0e0e0; display: flex; align-items: center; gap: 9px; cursor: pointer; font-size: 0.95rem; line-height: 1.25; transition: opacity 0.3s; }
       .checkbox-label input { transform: scale(1.25); cursor: inherit; flex-shrink: 0; }
@@ -39,6 +39,14 @@
       .lang-btn:hover { background-color: #eef4ff; border-color: var(--primary-blue); }
       .lang-btn:active { transform: scale(0.99); }
       .lang-sub { font-size: 0.85rem; font-weight: 400; color: #6c757d; }
+
+      /* Mobile-Friendly Photo Upload & Preview */
+      .photo-upload-area { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 10px; }
+      .photo-preview { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-blue); box-shadow: 0 4px 12px rgba(0,0,0,0.12); display: none; background-color: #f4f7f6; }
+      .photo-upload-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px 20px; background-color: #eef5ff; color: var(--primary-dark); border: 2px dashed var(--primary-blue); border-radius: 10px; font-size: 1.08rem; font-weight: 700; cursor: pointer; box-sizing: border-box; transition: background-color 0.2s, transform 0.1s; }
+      .photo-upload-btn:hover { background-color: #dcebff; }
+      .photo-upload-btn:active { transform: scale(0.98); }
+      .photo-upload-btn.has-photo { background-color: #f4f7f6; border: 1px solid #ccc; font-size: 1rem; padding: 12px 18px; }
 
       .step { display: none; animation: fadeIn 0.4s ease-in-out; position: relative; }
       .step.active { display: block; }
@@ -140,8 +148,8 @@
 
         <!-- Step 1: Preferred Name (Col C) -->
         <div class="step" id="step-1">
-          <h2 data-i18n="step1Title">Preferred Name</h2>
-          <p class="step-hint" data-i18n="step1Hint">For privacy, use first name or nickname only.</p>
+          <h2 data-i18n="step1Title">Who is this tag for?</h2>
+          <p class="step-hint" data-i18n="step1Hint">Enter their first name or nickname only for privacy.</p>
           <input type="text" id="preferredName" required placeholder="e.g., Alex" data-i18n-placeholder="step1Placeholder" oninput="validateStep(1)">
           <div class="nav-buttons">
             <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
@@ -153,7 +161,14 @@
         <div class="step" id="step-2">
           <h2 id="label-photo">Photo (Upload)</h2>
           <p class="step-hint" data-i18n="step2Hint">A clear headshot helps someone confirm this tag belongs to them.</p>
-          <input type="file" id="photoFile" accept="image/*" required onchange="validateStep(2)">
+          <div class="photo-upload-area">
+            <img id="photoPreview" class="photo-preview" alt="Selected Photo Preview">
+            <input type="file" id="photoFile" accept="image/*" required style="display:none;" onchange="handlePhotoSelect(event)">
+            <label for="photoFile" id="photoUploadBtn" class="photo-upload-btn">
+              <span aria-hidden="true">📷</span>
+              <span id="photoUploadText">Choose or Take a Photo</span>
+            </label>
+          </div>
           <div class="nav-buttons">
             <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
             <button type="button" id="btn-continue-2" onclick="nextStep()" disabled data-i18n="continue">Continue</button>
@@ -162,7 +177,8 @@
 
         <!-- Step 3: Primary Language (Col E) -->
         <div class="step" id="step-3">
-          <h2 data-i18n="step3Title">Primary Language</h2>
+          <h2 id="label-primary-lang">What is their primary language?</h2>
+          <p class="step-hint" data-i18n="step3Hint">Select the language they speak so someone helping them knows how to communicate.</p>
           <select id="primaryLanguageSelect" onchange="handleLanguageChange()">
             <option value="English" selected data-i18n="langOptEnglish">English</option>
             <option value="Spanish" data-i18n="langOptSpanish">Spanish</option>
@@ -399,12 +415,15 @@
           continue: 'Continue',
           tagIdLabel: 'Tag ID: ',
           welcomeTitle: "Let's get your Project Compass set up!",
-          step1Title: 'Preferred Name',
-          step1Hint: 'For privacy, use first name or nickname only.',
+          step1Title: 'Who is this tag for?',
+          step1Hint: 'Enter their first name or nickname only for privacy.',
           step1Placeholder: 'e.g., Alex',
-          step2TitleTemplate: "{name}'s Photo (Upload)",
+          step2TitleTemplate: "{name}'s Photo",
           step2Hint: 'A clear headshot helps someone confirm this tag belongs to them.',
-          step3Title: 'Primary Language',
+          uploadPhotoBtn: 'Choose or Take a Photo',
+          changePhotoBtn: 'Change Photo',
+          step3TitleTemplate: "What is {name}'s primary language?",
+          step3Hint: 'Select the language they speak so someone helping them knows how to communicate.',
           langOptEnglish: 'English',
           langOptSpanish: 'Spanish',
           langOptEnglishSpanish: 'English & Spanish',
@@ -478,12 +497,15 @@
           continue: 'Continuar',
           tagIdLabel: 'ID de etiqueta: ',
           welcomeTitle: '¡Configuremos su Project Compass!',
-          step1Title: 'Nombre preferido',
-          step1Hint: 'Por privacidad, use solo el primer nombre o apodo.',
+          step1Title: '¿Para quién es esta etiqueta?',
+          step1Hint: 'Por privacidad, ingrese solo su primer nombre o apodo.',
           step1Placeholder: 'ej., Alex',
-          step2TitleTemplate: 'Foto de {name} (Subir)',
+          step2TitleTemplate: 'Foto de {name}',
           step2Hint: 'Una foto clara del rostro ayuda a confirmar que esta etiqueta le pertenece.',
-          step3Title: 'Idioma principal',
+          uploadPhotoBtn: 'Elegir o tomar una foto',
+          changePhotoBtn: 'Cambiar foto',
+          step3TitleTemplate: '¿Cuál es el idioma principal de {name}?',
+          step3Hint: 'Seleccione el idioma que habla para que quien le ayude sepa cómo comunicarse.',
           langOptEnglish: 'Inglés',
           langOptSpanish: 'Español',
           langOptEnglishSpanish: 'Inglés y Español',
@@ -557,12 +579,15 @@
           continue: '继续',
           tagIdLabel: '标签编号：',
           welcomeTitle: '开始设置您的 Project Compass！',
-          step1Title: '常用姓名',
-          step1Hint: '为保护隐私，请仅填写名字或昵称。',
+          step1Title: '此标签是为谁设置的？',
+          step1Hint: '为保护隐私，请仅填写他们的名字或昵称。',
           step1Placeholder: '例如：Alex',
-          step2TitleTemplate: '{name} 的照片（上传）',
+          step2TitleTemplate: '{name} 的照片',
           step2Hint: '清晰的正面照有助于他人确认此标签属于佩戴者。',
-          step3Title: '主要语言',
+          uploadPhotoBtn: '选择或拍摄照片',
+          changePhotoBtn: '更换照片',
+          step3TitleTemplate: '{name} 的主要语言是什么？',
+          step3Hint: '请选择他们使用的语言，以便施助者知道如何沟通。',
           langOptEnglish: '英语',
           langOptSpanish: '西班牙语',
           langOptEnglishSpanish: '英语和西班牙语',
@@ -636,12 +661,15 @@
           continue: '繼續',
           tagIdLabel: '標籤編號：',
           welcomeTitle: '開始設定您的 Project Compass！',
-          step1Title: '常用姓名',
-          step1Hint: '為保護隱私，請僅填寫名字或暱稱。',
+          step1Title: '此標籤是為誰設定的？',
+          step1Hint: '為保護隱私，請僅填寫他們的名字或暱稱。',
           step1Placeholder: '例如：Alex',
-          step2TitleTemplate: '{name} 的照片（上傳）',
+          step2TitleTemplate: '{name} 的照片',
           step2Hint: '清晰的正面照有助於他人確認此標籤屬於配戴者。',
-          step3Title: '主要語言',
+          uploadPhotoBtn: '選擇或拍攝照片',
+          changePhotoBtn: '更換照片',
+          step3TitleTemplate: '{name} 的主要語言是什麼？',
+          step3Hint: '請選擇他們使用的語言，以便協助者知道如何溝通。',
           langOptEnglish: '英語',
           langOptSpanish: '西班牙語',
           langOptEnglishSpanish: '英語與西班牙語',
@@ -715,12 +743,15 @@
           continue: 'Tiếp tục',
           tagIdLabel: 'Mã thẻ: ',
           welcomeTitle: 'Hãy thiết lập Project Compass của bạn!',
-          step1Title: 'Tên thường gọi',
-          step1Hint: 'Để bảo mật, chỉ nhập tên hoặc biệt danh.',
+          step1Title: 'Thẻ này dành cho ai?',
+          step1Hint: 'Để bảo mật, chỉ nhập tên hoặc biệt danh của họ.',
           step1Placeholder: 'VD: Alex',
-          step2TitleTemplate: 'Ảnh của {name} (Tải lên)',
+          step2TitleTemplate: 'Ảnh của {name}',
           step2Hint: 'Một ảnh chân dung rõ nét giúp người khác xác nhận thẻ này thuộc về họ.',
-          step3Title: 'Ngôn ngữ chính',
+          uploadPhotoBtn: 'Chọn hoặc chụp ảnh',
+          changePhotoBtn: 'Đổi ảnh',
+          step3TitleTemplate: 'Ngôn ngữ chính của {name} là gì?',
+          step3Hint: 'Chọn ngôn ngữ họ sử dụng để người giúp đỡ biết cách giao tiếp.',
           langOptEnglish: 'Tiếng Anh',
           langOptSpanish: 'Tiếng Tây Ban Nha',
           langOptEnglishSpanish: 'Tiếng Anh & Tây Ban Nha',
@@ -794,12 +825,15 @@
           continue: 'متابعة',
           tagIdLabel: 'رقم البطاقة: ',
           welcomeTitle: 'لنقم بإعداد بطاقة Project Compass الخاصة بك!',
-          step1Title: 'الاسم المفضل',
-          step1Hint: 'للخصوصية، استخدم الاسم الأول أو اللقب فقط.',
+          step1Title: 'لمن تقوم بإعداد هذه البطاقة؟',
+          step1Hint: 'للخصوصية، أدخل الاسم الأول أو اللقب فقط للشخص الذي سيرتدي البطاقة.',
           step1Placeholder: 'مثال: أليكس',
-          step2TitleTemplate: 'صورة {name} (رفع)',
+          step2TitleTemplate: 'صورة {name}',
           step2Hint: 'تساعد الصورة الواضحة للوجه في التأكد من أن هذه البطاقة تخص حاملها.',
-          step3Title: 'اللغة الأساسية',
+          uploadPhotoBtn: 'اختر صورة أو التقطها',
+          changePhotoBtn: 'تغيير الصورة',
+          step3TitleTemplate: 'ما هي اللغة الأساسية لـ {name}؟',
+          step3Hint: 'اختر اللغة التي يتحدث بها ليعرف من يساعده كيفية التواصل معه.',
           langOptEnglish: 'الإنجليزية',
           langOptSpanish: 'الإسبانية',
           langOptEnglishSpanish: 'الإنجليزية والإسبانية',
@@ -873,12 +907,15 @@
           continue: 'Continuer',
           tagIdLabel: 'ID de balise : ',
           welcomeTitle: 'Configurons votre Project Compass !',
-          step1Title: 'Prénom ou surnom',
-          step1Hint: 'Pour votre confidentialité, utilisez uniquement un prénom ou un surnom.',
+          step1Title: 'Pour qui configurez-vous cette balise ?',
+          step1Hint: 'Pour leur confidentialité, entrez uniquement leur prénom ou surnom.',
           step1Placeholder: 'ex., Alex',
-          step2TitleTemplate: 'Photo de {name} (Téléverser)',
+          step2TitleTemplate: 'Photo de {name}',
           step2Hint: 'Un portrait clair aide à confirmer que cette balise lui appartient.',
-          step3Title: 'Langue principale',
+          uploadPhotoBtn: 'Choisir ou prendre une photo',
+          changePhotoBtn: 'Changer la photo',
+          step3TitleTemplate: 'Quelle est la langue principale de {name} ?',
+          step3Hint: 'Sélectionnez la langue qu’il/elle parle pour aider la personne qui lui porte secours.',
           langOptEnglish: 'Anglais',
           langOptSpanish: 'Espagnol',
           langOptEnglishSpanish: 'Anglais et Espagnol',
@@ -952,12 +989,15 @@
           continue: '次へ',
           tagIdLabel: 'タグID：',
           welcomeTitle: 'Project Compass の初期設定を始めましょう！',
-          step1Title: '呼び名（ファーストネーム）',
-          step1Hint: 'プライバシー保護のため、下の名前またはニックネームのみ入力してください。',
+          step1Title: 'このタグはどなたのためのものですか？',
+          step1Hint: 'プライバシー保護のため、ご本人の下の名前またはニックネームのみ入力してください。',
           step1Placeholder: '例：Alex',
-          step2TitleTemplate: '{name} の写真（アップロード）',
+          step2TitleTemplate: '{name} の写真',
           step2Hint: '顔がはっきり写った写真があると、本人のタグであることを確認しやすくなります。',
-          step3Title: '主な使用言語',
+          uploadPhotoBtn: '写真を選ぶ・撮影する',
+          changePhotoBtn: '写真を変更する',
+          step3TitleTemplate: '{name} の主な使用言語は何ですか？',
+          step3Hint: '助ける人がコミュニケーションを取れるよう、ご本人が話す言語を選んでください。',
           langOptEnglish: '英語',
           langOptSpanish: 'スペイン語',
           langOptEnglishSpanish: '英語・スペイン語',
@@ -1031,12 +1071,15 @@
           continue: 'Продолжить',
           tagIdLabel: 'ID метки: ',
           welcomeTitle: 'Давайте настроим ваш Project Compass!',
-          step1Title: 'Имя или прозвище',
-          step1Hint: 'Для конфиденциальности укажите только имя или прозвище.',
+          step1Title: 'Для кого вы настраиваете эту метку?',
+          step1Hint: 'Для конфиденциальности укажите только их имя или прозвище.',
           step1Placeholder: 'напр., Алекс',
-          step2TitleTemplate: 'Фото: {name} (Загрузить)',
+          step2TitleTemplate: 'Фото: {name}',
           step2Hint: 'Чёткое фото лица поможет подтвердить, что эта метка принадлежит именно этому человеку.',
-          step3Title: 'Основной язык',
+          uploadPhotoBtn: 'Выбрать или сделать фото',
+          changePhotoBtn: 'Изменить фото',
+          step3TitleTemplate: 'Какой основной язык у {name}?',
+          step3Hint: 'Выберите язык, на котором говорит этот человек, чтобы помощник знал, как с ним общаться.',
           langOptEnglish: 'Английский',
           langOptSpanish: 'Испанский',
           langOptEnglishSpanish: 'Английский и испанский',
@@ -1105,6 +1148,17 @@
         }
       };
 
+      function updateDynamicLabels() {
+        const dict = TRANSLATIONS[selectedLang];
+        const name = document.getElementById('preferredName').value.trim() || '...';
+
+        document.getElementById('label-photo').textContent = dict.step2TitleTemplate.replace('{name}', name);
+        document.getElementById('label-primary-lang').textContent = dict.step3TitleTemplate.replace('{name}', name);
+
+        const hasPhoto = document.getElementById('photoFile').files.length > 0;
+        document.getElementById('photoUploadText').textContent = hasPhoto ? dict.changePhotoBtn : dict.uploadPhotoBtn;
+      }
+
       function applyLanguage(langCode) {
         selectedLang = TRANSLATIONS[langCode] ? langCode : 'en';
         const dict = TRANSLATIONS[selectedLang];
@@ -1129,12 +1183,37 @@
           langSelect.value = dict.defaultPrimaryLang;
           handleLanguageChange();
         }
+
+        updateDynamicLabels();
       }
 
       function selectLanguage(langCode) {
         applyLanguage(langCode);
         currentStep = 0;
         showStep(0);
+      }
+
+      function handlePhotoSelect(event) {
+        const fileInput = event.target;
+        const preview = document.getElementById('photoPreview');
+        const uploadBtn = document.getElementById('photoUploadBtn');
+
+        if (fileInput.files && fileInput.files[0]) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+          };
+          reader.readAsDataURL(fileInput.files[0]);
+          uploadBtn.classList.add('has-photo');
+        } else {
+          preview.src = '';
+          preview.style.display = 'none';
+          uploadBtn.classList.remove('has-photo');
+        }
+
+        updateDynamicLabels();
+        validateStep(2);
       }
 
       async function apiRequest(payload) {
@@ -1304,9 +1383,7 @@
 
       function nextStep() {
         if (currentStep === 1) {
-          const name = document.getElementById('preferredName').value.trim();
-          const template = TRANSLATIONS[selectedLang].step2TitleTemplate;
-          document.getElementById('label-photo').textContent = template.replace('{name}', name);
+          updateDynamicLabels();
         }
         if (currentStep < totalSteps) {
           currentStep++;
