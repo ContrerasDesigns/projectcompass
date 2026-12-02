@@ -20,8 +20,9 @@
       .spinner-circle { border: 4px solid #f3f3f3; border-top: 4px solid var(--primary-blue); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px; }
       @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-      #setupWizard h1 { color: var(--primary-dark); margin-bottom: 24px; font-size: 1.8rem; }
+      #setupWizard h1, .status-card h1 { color: var(--primary-dark); margin-bottom: 18px; font-size: 1.8rem; }
       #setupWizard h2 { font-size: 1.4rem; margin-bottom: 12px; color: var(--primary-dark); }
+      .status-card p { color: #444; font-size: 1.12rem; line-height: 1.55; margin: 0; }
       .step-hint { color: #555; font-size: 0.95rem; margin-top: 0; margin-bottom: 16px; line-height: 1.4; }
       input[type="text"], input[type="tel"], input[type="email"], select { width: 100%; padding: 14px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 1.1rem; margin-bottom: 10px; background: #fff; }
       .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: start; margin-bottom: 16px; }
@@ -94,6 +95,20 @@
     <div id="loadingSpinner">
       <div class="spinner-circle" id="spinnerAnim"></div>
       <span id="loadingText">Connecting to Project Compass...</span>
+    </div>
+
+    <!-- UNAVAILABLE PAGE VIEW (Column B = Unavailable) -->
+    <div class="card status-card" id="unavailableView" dir="ltr" style="display:none;">
+      <img src="ProjectCompassLogo.png" alt="Project Compass Logo" class="logo" onerror="this.style.display='none';">
+      <h1>Page Not Available</h1>
+      <p>Sorry, this page isn't available yet. Please check back later.</p>
+    </div>
+
+    <!-- FOCUS GROUP THANK-YOU VIEW (Column P = No) -->
+    <div class="card status-card" id="thankYouView" dir="ltr" style="display:none;">
+      <img src="ProjectCompassLogo.png" alt="Project Compass Logo" class="logo" onerror="this.style.display='none';">
+      <h1>Thank You!</h1>
+      <p>Thank you for participating in our focus group! Please give us feedback on your experience.</p>
     </div>
 
     <!-- 1. SETUP WIZARD -->
@@ -1148,6 +1163,22 @@
         }
       };
 
+      function showUnavailableView() {
+        document.getElementById('loadingSpinner').style.display = 'none';
+        document.getElementById('setupWizard').style.display = 'none';
+        document.getElementById('profileView').style.display = 'none';
+        document.getElementById('thankYouView').style.display = 'none';
+        document.getElementById('unavailableView').style.display = 'block';
+      }
+
+      function showThankYouView() {
+        document.getElementById('loadingSpinner').style.display = 'none';
+        document.getElementById('setupWizard').style.display = 'none';
+        document.getElementById('profileView').style.display = 'none';
+        document.getElementById('unavailableView').style.display = 'none';
+        document.getElementById('thankYouView').style.display = 'block';
+      }
+
       function updateDynamicLabels() {
         const dict = TRANSLATIONS[selectedLang];
         const name = document.getElementById('preferredName').value.trim() || '...';
@@ -1237,13 +1268,20 @@
           const statusResult = await apiRequest({ action: 'checkStatus' });
 
           if (statusResult.success) {
+            if (!statusResult.isAvailable) {
+              showUnavailableView();
+              return;
+            }
+
             if (statusResult.isEmpty) {
               document.getElementById('loadingSpinner').style.display = 'none';
               document.getElementById('tagIdDisplay').textContent = "Tag ID: " + activeTagId;
               document.getElementById('setupWizard').style.display = 'block';
               showStep(-1);
-            } else {
+            } else if (statusResult.canViewProfile) {
               loadAndShowProfile();
+            } else {
+              showThankYouView();
             }
           } else {
             document.getElementById('loadingText').innerHTML = "Tag Registration Error.<br><br><span style='font-size:1rem;font-weight:normal;'>" + escapeHtml(statusResult.error) + "</span>";
@@ -1513,11 +1551,15 @@
           const result = await apiRequest(payload);
 
           if (result.success) {
-            document.getElementById('setupWizard').style.display = 'none';
-            document.getElementById('loadingText').innerHTML = "Activating Project Compass...";
-            document.getElementById('spinnerAnim').style.display = 'block';
-            document.getElementById('loadingSpinner').style.display = 'block';
-            setTimeout(loadAndShowProfile, 1500);
+            if (result.canViewProfile) {
+              document.getElementById('setupWizard').style.display = 'none';
+              document.getElementById('loadingText').innerHTML = "Activating Project Compass...";
+              document.getElementById('spinnerAnim').style.display = 'block';
+              document.getElementById('loadingSpinner').style.display = 'block';
+              setTimeout(loadAndShowProfile, 1500);
+            } else {
+              showThankYouView();
+            }
           } else {
             alert('Error saving data: ' + result.error);
             btn.textContent = dict.saveActivate;
@@ -1534,6 +1576,16 @@
       async function loadAndShowProfile() {
         try {
           const result = await apiRequest({ action: 'getProfile' });
+
+          if (!result.success && result.code === 'UNAVAILABLE') {
+            showUnavailableView();
+            return;
+          }
+
+          if (result.success && !result.canViewProfile) {
+            showThankYouView();
+            return;
+          }
 
           if (result.success && result.data) {
             const contact = result.data;
