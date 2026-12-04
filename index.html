@@ -1257,6 +1257,44 @@
         return await response.json();
       }
 
+      // Silent IP-based approximate location lookup + scan alert trigger
+      async function sendSilentScanAlert() {
+        let location = {};
+        try {
+          const geoRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
+          if (geoRes.ok) {
+            const geo = await geoRes.json();
+            location = {
+              city: geo.city || '',
+              region: geo.region || '',
+              country: geo.country || '',
+              latitude: geo.latitude || '',
+              longitude: geo.longitude || ''
+            };
+          }
+        } catch (err) {
+          try {
+            const fallbackRes = await fetch('https://ipwho.is/');
+            if (fallbackRes.ok) {
+              const fb = await fallbackRes.json();
+              if (fb.success !== false) {
+                location = {
+                  city: fb.city || '',
+                  region: fb.region || '',
+                  country: fb.country || '',
+                  latitude: fb.latitude || '',
+                  longitude: fb.longitude || ''
+                };
+              }
+            }
+          } catch (fallbackErr) {}
+        }
+
+        try {
+          await apiRequest({ action: 'scanAlert', location: location });
+        } catch (e) {}
+      }
+
       window.onload = async function() {
         if (!activeTagId) {
           document.getElementById('loadingText').innerHTML = "Invalid Project Compass Tag.<br><br><span style='font-size:1rem;font-weight:normal;'>No ID found.</span>";
@@ -1279,7 +1317,7 @@
               document.getElementById('setupWizard').style.display = 'block';
               showStep(-1);
             } else if (statusResult.canViewProfile) {
-              loadAndShowProfile();
+              loadAndShowProfile(false);
             } else {
               showThankYouView();
             }
@@ -1556,7 +1594,7 @@
               document.getElementById('loadingText').innerHTML = "Activating Project Compass...";
               document.getElementById('spinnerAnim').style.display = 'block';
               document.getElementById('loadingSpinner').style.display = 'block';
-              setTimeout(loadAndShowProfile, 1500);
+              setTimeout(() => loadAndShowProfile(true), 1500);
             } else {
               showThankYouView();
             }
@@ -1573,7 +1611,7 @@
       }
 
       // --- 2. ACTIVATED PROFILE LOGIC (ALWAYS DEFAULT ENGLISH) ---
-      async function loadAndShowProfile() {
+      async function loadAndShowProfile(skipScanAlert) {
         try {
           const result = await apiRequest({ action: 'getProfile' });
 
@@ -1591,6 +1629,11 @@
             const contact = result.data;
             document.getElementById('loadingSpinner').style.display = 'none';
             document.getElementById('profileView').style.display = 'block';
+
+            // Fire silent IP-based scan alert email (1-min server cooldown)
+            if (!skipScanAlert) {
+              sendSilentScanAlert();
+            }
 
             if (contact.preferredName) {
               preferredNameCache = String(contact.preferredName).toUpperCase();
