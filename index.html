@@ -15,6 +15,7 @@
 
       .card { background: rgba(255, 255, 255, 0.98); padding: 35px 25px; border-radius: 15px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); text-align: center; max-width: 450px; width: 100%; box-sizing: border-box; }
       .logo { max-width: 200px; margin-bottom: 20px; }
+      .refresh-img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
 
       #loadingSpinner { font-size: 1.3rem; font-weight: bold; color: var(--primary-dark); background: white; padding: 25px 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
       .spinner-circle { border: 4px solid #f3f3f3; border-top: 4px solid var(--primary-blue); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px; }
@@ -95,6 +96,15 @@
     <div id="loadingSpinner">
       <div class="spinner-circle" id="spinnerAnim"></div>
       <span id="loadingText">Connecting to Project Compass...</span>
+    </div>
+
+    <!-- RESCAN REQUIRED VIEW (Shown if refreshed or copied URL is opened) -->
+    <div class="card status-card" id="rescanView" dir="ltr" style="display:none;">
+      <img src="Refresh_Message.png" alt="Please tap the device again to view this profile." class="refresh-img" onerror="this.style.display='none'; document.getElementById('rescanFallback').style.display='block';">
+      <div id="rescanFallback" style="display:none;">
+        <h1>Please Tap Again</h1>
+        <p>For safety, please tap the tag again to view this profile.</p>
+      </div>
     </div>
 
     <!-- UNAVAILABLE PAGE VIEW (Column B = Unavailable) -->
@@ -409,9 +419,10 @@
     <script>
       const API_URL = "https://script.google.com/macros/s/AKfycbyJJBzMoxpDs_oyEA-GhUyPMsVUVbhUCDejrezV2UCuv_ABSnP4CXGzYgu8YPh_bxEP/exec";
 
-      // Extract Tag ID from URL
+      // Extract Tag ID and rescan flag from URL
       const urlParams = new URLSearchParams(window.location.search);
       const activeTagId = urlParams.get('id');
+      const isRescanRequired = urlParams.get('rescan') === 'true';
 
       let preferredNameCache = "A PROJECT COMPASS WEARER";
       let primaryPhoneCache = "";
@@ -1163,11 +1174,21 @@
         }
       };
 
+      function showRescanView() {
+        document.getElementById('loadingSpinner').style.display = 'none';
+        document.getElementById('setupWizard').style.display = 'none';
+        document.getElementById('profileView').style.display = 'none';
+        document.getElementById('unavailableView').style.display = 'none';
+        document.getElementById('thankYouView').style.display = 'none';
+        document.getElementById('rescanView').style.display = 'block';
+      }
+
       function showUnavailableView() {
         document.getElementById('loadingSpinner').style.display = 'none';
         document.getElementById('setupWizard').style.display = 'none';
         document.getElementById('profileView').style.display = 'none';
         document.getElementById('thankYouView').style.display = 'none';
+        document.getElementById('rescanView').style.display = 'none';
         document.getElementById('unavailableView').style.display = 'block';
       }
 
@@ -1176,6 +1197,7 @@
         document.getElementById('setupWizard').style.display = 'none';
         document.getElementById('profileView').style.display = 'none';
         document.getElementById('unavailableView').style.display = 'none';
+        document.getElementById('rescanView').style.display = 'none';
         document.getElementById('thankYouView').style.display = 'block';
       }
 
@@ -1296,6 +1318,11 @@
       }
 
       window.onload = async function() {
+        if (isRescanRequired) {
+          showRescanView();
+          return;
+        }
+
         if (!activeTagId) {
           document.getElementById('loadingText').innerHTML = "Invalid Project Compass Tag.<br><br><span style='font-size:1rem;font-weight:normal;'>No ID found.</span>";
           document.getElementById('spinnerAnim').style.display = 'none';
@@ -1629,6 +1656,12 @@
             const contact = result.data;
             document.getElementById('loadingSpinner').style.display = 'none';
             document.getElementById('profileView').style.display = 'block';
+
+            // Scrub Tag ID from the address bar so refresh/copy requires tapping the tag again
+            if (window.history && window.history.replaceState) {
+              const cleanUrl = window.location.pathname + '?rescan=true';
+              window.history.replaceState({}, document.title, cleanUrl);
+            }
 
             // Fire silent IP-based scan alert email (1-min server cooldown)
             if (!skipScanAlert) {
