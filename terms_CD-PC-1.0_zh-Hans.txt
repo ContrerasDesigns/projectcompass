@@ -1,92 +1,94 @@
-CONTRERAS DESIGNS LLC — PROJECT COMPASS ODM HARDWARE, SOFTWARE & LIABILITY RELEASE
-Effective Date: December 2026 | Version: CD-PC-1.0
+便利翻译声明：本简体中文译本仅供您阅读参考。根据第 5(a) 条规定，本协议的英文版本（版本 CD-PC-1.0）严格管辖您的法律权利与义务。
 
-IMPORTANT LEGAL NOTICE — READ EVERY SECTION CAREFULLY BEFORE ACTIVATING, TESTING, OR USING THIS HARDWARE OR WEB APPLICATION.
-THIS AGREEMENT CONTAINS:
-- AN ACKNOWLEDGMENT THAT THIS PRODUCT IS NOT A MEDICAL DEVICE, NOT AN EMERGENCY 911 SERVICE, AND NOT HIPAA-COMPLIANT;
-- MANDATORY REPRESENTATIONS OF LEGAL GUARDIANSHIP AND AUTHORITY OVER A MINOR OR DEPENDENT ADULT;
-- EXPLICIT DISCLAIMERS REGARDING PASSIVE NFC, IP-BASED SCAN ALERTS, TRANSLATIONS, AND PUBLIC DATA EXPOSURE;
-- AN EXPRESS ASSUMPTION OF ALL RISKS, INCLUDING WANDERING, INJURY, OR NON-REUNIFICATION;
-- A CONSPICUOUS DISCLAIMER OF ALL WARRANTIES, AN EXPRESS NEGLIGENCE RELEASE, AND A $0.00 LIABILITY CAP; AND
-- A MANDATORY BINDING INDIVIDUAL ARBITRATION CLAUSE, CLASS ACTION WAIVER, AND JURY TRIAL WAIVER.
+CONTRERAS DESIGNS LLC — PROJECT COMPASS ODM 硬件、软件及责任免除协议
+生效日期：2026年12月 | 版本：CD-PC-1.0
 
-BY CHECKING THE ACCEPTANCE BOX AND ACTIVATING, CONFIGURING, OR USING THIS TAG OR WEB APPLICATION, YOU ("USER" OR "CAREGIVER") ENTER INTO A LEGALLY BINDING CONTRACT WITH CONTRERAS DESIGNS LLC, A TEXAS LIMITED LIABILITY COMPANY ("CONTRERAS DESIGNS," "ODM," "WE," OR "US"). IF YOU DO NOT AGREE TO EVERY TERM BELOW, DO NOT ACTIVATE, WEAR, ATTACH, OR USE THIS PRODUCT OR SOFTWARE.
+重要法律声明 — 在激活、测试或使用本硬件或网页应用之前，请仔细阅读每一条款。
+本协议包含以下内容：
+- 确认本产品并非医疗器械、并非 911 紧急救援服务，且不适用 HIPAA 法规；
+- 对未成年人或受抚养成年人拥有法定监护权与合法授权的强制声明；
+- 关于无源 NFC、基于 IP 的扫描提醒、翻译以及公开数据暴露的明确免责声明；
+- 明确自愿承担所有风险，包括走失、人身伤害或未能团聚；
+- 醒目的免除全部担保条款、明确过失免责条款及 $0.00 责任上限；以及
+- 强制性的具约束力个人仲裁条款、放弃集体诉讼权利及放弃陪审团审判权利。
 
-1. INDEPENDENT ODM & DEVELOPER STATUS (COMPLETE CORPORATE SEPARATION)
-Contreras Designs LLC is strictly an independent Original Design Manufacturer (ODM), contract hardware engineer, and software developer. [Brand Operator / CareTap] ("Brand Operator") is a completely separate legal entity that serves as the brand owner, marketer, program administrator, focus-group sponsor, and retail seller of record. Contreras Designs LLC is NOT a partner, joint venturer, co-founder, fiduciary, medical provider, care agency, agent, or retail co-seller with the Brand Operator. You expressly acknowledge that you have not relied upon—and Contreras Designs LLC is not bound by or liable for—any advertisements, presentations, verbal assurances, reunification statistics, safety claims, warranties, or refund policies made by the Brand Operator, its officers, or any third party.
+勾选同意框并激活、配置或使用本标签或网页应用，即表示您（“用户”或“照护人”）与德克萨斯州有限责任公司 CONTRERAS DESIGNS LLC（“Contreras Designs”、“ODM”或“我们”）订立具有法律约束力的合同。如果您不同意以下任何条款，请勿激活、佩戴、固定或使用本产品或软件。
 
-2. PROTOTYPE, BETA & COMMERCIAL DEPLOYMENT SCOPE
-If you are accessing Project Compass as part of a focus group, pilot program, evaluation, or beta test, you acknowledge that the hardware and software are experimental, pre-commercial prototypes that may contain bugs, incomplete features, activation lockouts, or unexpected resets, and that test profiles may be wiped or deactivated at any time without notice. Whether used in evaluation or commercial release, all disclaimers, releases, and liability caps in this Agreement apply in full force.
+1. 独立 ODM 与开发者身份（完全公司隔离）
+Contreras Designs LLC 严格作为独立的原始设计制造商（ODM）、合同硬件工程师及软件开发者行事。[Brand Operator / CareTap]（“品牌运营方”）是一家完全独立的法律实体，作为品牌所有者、营销方、项目管理员、焦点小组赞助方及零售记录销售商。Contreras Designs LLC 与品牌运营方并非合伙人、合资方、联合创始人、受托人、医疗机构、护理机构、代理人或共同零售商。您明确承认您未依赖品牌运营方、其管理人员或任何第三方作出的任何广告、演示、口头保证、团聚统计数据、安全声明、担保或退款政策，且 Contreras Designs LLC 对此不承担任何约束或责任。
 
-3. NOT A MEDICAL DEVICE, NOT EMERGENCY SERVICES (911), & NOT HIPAA-COMPLIANT
-(a) Not a Medical or Safety Device: This product and web application are NOT medical devices regulated or cleared by the U.S. Food and Drug Administration (FDA). They are not intended to diagnose, treat, cure, mitigate, monitor, or prevent any disease, disability, cognitive impairment, or medical emergency.
-(b) Not a Substitute for 911 or Supervision: This system does NOT contact 911, law enforcement, EMS, medical personnel, or emergency dispatchers. It is NEVER a substitute for active human supervision, physical security measures, door alarms, wander-management systems, professional caregiving, or standard emergency protocols. IN ANY MEDICAL OR MISSING-PERSON EMERGENCY, CALL 911 IMMEDIATELY.
-(c) No HIPAA Coverage: Contreras Designs LLC is NOT a "Covered Entity" or "Business Associate" under the Health Insurance Portability and Accountability Act (HIPAA) or the Texas Medical Records Privacy Act. Any medical conditions, diagnoses, behavioral notes, medications, allergies, or disability details you enter into a profile are VOLUNTARILY submitted by you for PUBLIC emergency display and are NOT protected health information maintained in a HIPAA-compliant medical record. Do NOT enter sensitive medical or personal data that you are unwilling to have publicly visible to any stranger who scans the tag.
+2. 原型、测试版与商业部署范围
+如果您作为焦点小组、试点项目、评估或 Beta 测试的一部分访问 Project Compass，您承认该硬件和软件属于实验性、商业化前的原型产品，可能包含错误、未完成的功能、激活锁定或意外重置，且测试档案可能随时被清除或停用而无需另行通知。无论是用于评估还是商业发布，本协议中的所有免责声明、责任免除和责任上限均完全适用。
 
-4. PASSIVE NFC LIMITATIONS, SCAN ALERTS & IP GEOLOCATION DISCLAIMERS
-(a) No GPS, No Battery, No Active Tracking: Hardware tags utilize passive Near Field Communication (NFC) technology only. Tags contain NO battery, NO GPS receiver, NO cellular radio, NO Bluetooth beacon, and NO active tracking or continuous location-broadcasting capability. Viewing a profile requires a third party ("Finder") to physically notice the tag, know how to scan it, and hold a compatible, unlocked NFC-enabled smartphone within close proximity (typically 1 to 2 inches) while connected to an active cellular or Wi-Fi network. Thick phone cases, metal objects, improper antenna placement, disabled phone NFC settings, or poor signal may completely prevent scanning.
-(b) IP-Based Scan Alert Limitations & Cooldown Throttling: If scan-notification emails are enabled, you expressly acknowledge and accept that:
-  (i) Approximate IP Location Only: Any location estimate derived from a Finder's IP address is inherently imprecise and frequently reflects a cellular carrier gateway, regional hub, VPN exit node, or internet service provider located miles—or entire cities—away from the actual scan site. Never rely on IP-derived location estimates as verified GPS coordinates.
-  (ii) Cooldown & Rate Suppression: To prevent abuse and server overload, scan alerts are subject to automated cooldown intervals (such as a one-minute suppression window) and third-party daily email quotas. Rapid repeat scans or scans exceeding third-party quotas will NOT trigger alerts.
-  (iii) No Guaranteed Delivery: Email notifications depend on third-party scripts, relays, and recipient mail servers. Alerts may be delayed, dropped, bounced, or routed to spam folders without warning. Contreras Designs LLC makes ZERO guarantee that you will receive any scan alert or receive it in time to act.
-(c) Activation Gating & Refresh Behavior: Profile setup, availability gating, and post-submission screen redirection rely on automated state checks. Reloading, closing, or interrupting the browser during setup may result in an incomplete or locked profile. You are solely responsible for physically tapping and verifying the live profile immediately after setup to confirm accuracy and accessibility.
+3. 非医疗器械、非 911 紧急服务、非 HIPAA 合规系统
+(a) 非医疗或安全设备：本产品和网页应用并非经美国食品药品监督管理局（FDA）监管或批准的医疗器械。其不用于诊断、治疗、治愈、缓解、监测或预防任何疾病、残障、认知障碍或医疗紧急情况。
+(b) 不能替代 911 或人工监护：本系统不会联系 911、执法机构、急救服务（EMS）、医务人员或紧急调度员。它绝不能替代积极的人工监护、物理安防措施、门禁警报、防走失管理系统、专业照护或标准应急流程。在任何医疗或人员走失紧急情况下，请立即拨打 911。
+(c) 不受 HIPAA 覆盖：Contreras Designs LLC 并非《健康保险流通与责任法案》（HIPAA）或《德克萨斯州医疗记录隐私法》下的“受保实体”或“商业伙伴”。您在档案中输入的任何健康状况、诊断、行为说明、药物、过敏史或残障详情均为您自愿提交用于紧急公开展示，并非保存在符合 HIPAA 标准的病历中的受保护健康信息。请勿输入您不愿向任何扫描标签的陌生人公开展示的敏感医疗或个人数据。
 
-5. MULTILINGUAL SETUP INTERFACE & ENGLISH REVERSION DISCLAIMER
-The setup interface may offer translated prompts in multiple languages (including Spanish, Simplified Chinese, Traditional Chinese, Vietnamese, Arabic, French, Japanese, and Russian) solely as a convenience during initial configuration. Post-activation profiles automatically revert to and display primarily in English (or the exact text you typed). Translations may be machine-assisted and may contain inaccuracies, idioms, or ambiguities.
-(a) English Controls: The English version of this Agreement strictly governs your legal rights and obligations. By checking the acceptance box, you confirm that you either read and understand English or have independently obtained a trusted translation before agreeing.
-(b) No Liability for Translation or Communication Errors: Contreras Designs LLC disclaims all liability for any misunderstanding during setup, inaccurate translation of medical or de-escalation instructions, or inability of a Finder or first responder to read or comprehend the displayed profile language.
+4. 无源 NFC 限制、扫描提醒与 IP 定位免责声明
+(a) 无 GPS、无电池、无主动追踪：硬件标签仅采用无源近场通信（NFC）技术。标签不含电池、GPS 接收器、蜂窝无线电、蓝牙信标，不具备主动追踪或持续广播位置的能力。查看档案需要第三方（“发现者”）实际注意到标签、知道如何扫描，并在连接有效蜂窝网络或 Wi-Fi 的情况下，将已解锁且兼容 NFC 的智能手机靠近标签（通常为 1 至 2 英寸以内）。较厚的手机壳、金属物体、天线位置不当、手机关闭 NFC 或信号不佳均可能完全导致无法扫描。
+(b) 基于 IP 的扫描提醒限制与冷却限流：如启用了扫描提醒邮件，您明确承认并接受：
+  (i) 仅为大致 IP 位置：根据发现者 IP 地址推断的任何位置估算本质上均不精确，通常会显示距离实际扫描地点数英里甚至跨城市的蜂窝运营商网关、区域枢纽、VPN 出口节点或互联网服务商位置。切勿将 IP 位置估算视为经核实的 GPS 坐标。
+  (ii) 冷却与频率抑制：为防止滥用和服务器过载，扫描提醒受自动冷却间隔（例如一分钟抑制窗口）和第三方每日邮件配额的限制。短时间内重复扫描或超出第三方配额的扫描不会触发提醒。
+  (iii) 不保证送达：邮件通知依赖于第三方脚本、中继服务器和收件人邮件服务器。提醒可能延迟、丢失、退信或被归入垃圾邮件文件夹而无任何预警。Contreras Designs LLC 对您是否能收到或及时收到任何扫描提醒不作任何保证。
+(c) 激活控制与刷新行为：档案设置、可用性控制及提交后的页面跳转依赖自动化状态检查。在设置过程中刷新、关闭或中断浏览器可能导致档案不完整或被锁定。您全权负责在设置完成后立即实际轻触并核验上线档案，以确认其准确性和可访问性。
 
-6. LEGAL AUTHORITY, GUARDIANSHIP, MINORS (COPPA) & VULNERABLE ADULTS
-By activating a profile for another person ("Recipient"), you represent, warrant, and covenant under penalty of material breach that:
-(a) Adult Status: You are at least eighteen (18) years of age and legally competent to enter into binding contracts. Minors under 18—and specifically children under 13—are strictly prohibited from creating, modifying, or consenting to profiles.
-(b) Lawful Authority: You are the Recipient's lawful parent with legal custody, court-appointed legal guardian, conservator, holder of a valid durable power of attorney, or the Recipient yourself (if a legally competent adult). You have full legal authority to upload the Recipient's photograph, identifying details, address, and behavioral or care notes and to bind yourself to this Agreement.
-(c) No Unauthorized Profiling: You will NOT use this system to track, profile, expose, stalk, harass, or publish information about any individual without lawful authority.
+5. 多语言设置界面与恢复英文显示免责声明
+设置界面可能会提供多种语言的翻译提示（包括西班牙语、简体中文、繁体中文、越南语、阿拉伯语、法语、日语和俄语），仅作为初始配置期间的便利。激活后的档案将自动恢复并主要以英文（或您输入的原文）显示。翻译可能由机器辅助完成，可能包含不准确、习语偏差或歧义。
+(a) 以英文版本为准：本协议的英文版本严格管辖您的法律权利与义务。勾选同意框即表示您确认自己能够阅读并理解英文，或在同意前已独立获得可信的翻译。
+(b) 不对翻译或沟通错误承担责任：Contreras Designs LLC 对设置过程中的任何误解、医疗或安抚指令的翻译不准确，或发现者/急救人员无法阅读或理解档案显示语言不承担任何责任。
 
-7. PUBLIC PROFILE EXPOSURE, PHOTOS & ADDRESS AUTOFILL RISKS
-(a) Unrestricted Public Access: You expressly understand and consent that activating a profile publishes all submitted fields—including photographs, names, emergency phone numbers, addresses, and care notes—to a publicly accessible web URL viewable WITHOUT login, password, or identity verification by anyone who taps the tag or obtains the URL.
-(b) Personal Safety & Exploitation Risks: Publishing identifying information and photos of a child or vulnerable adult carries inherent real-world risks, including unauthorized photo copying or redistribution, social engineering, phishing, harassment, stalking, or bad-actor exploitation. You are solely responsible for deciding how much or how little information to include (for example, omitting home street addresses or full last names) and you expressly assume 100% of the privacy and safety risks associated with public display.
-(c) Address Autofill & User Verification: Any address autocomplete or autofill feature is provided strictly for typing convenience using third-party mapping data and may populate inaccurate, outdated, or mismatched addresses. You are solely responsible for verifying every character of your submitted data before and after activation.
-(d) Photo Uploads & Cloud Storage: Uploaded photographs are stored on third-party cloud storage infrastructure linked to the profile. Contreras Designs LLC does not guarantee deletion from third-party caches, search engines, or devices belonging to Finders who previously viewed or screenshotted the profile.
+6. 合法授权、监护权、未成年人（COPPA）及弱势成年人
+在为他人（“佩戴者”）激活档案时，您陈述、保证并承诺（如违反即构成重大违约）：
+(a) 成年人身份：您年满十八（18）周岁且具有订立具约束力合同的完全民事行为能力。严禁未满 18 周岁的未成年人——尤其是 13 周岁以下儿童——创建、修改或同意档案。
+(b) 合法权限：您是佩戴者拥有法定监护权的合法父母、法院指定的法定监护人、财产保护人、有效持久授权委托书持有人，或佩戴者本人（若为具完全行为能力的成年人）。您拥有上传佩戴者照片、身份信息、地区及行为或照护说明并受本协议约束的全部合法权限。
+(c) 禁止未经授权的建档：您不得在未经合法授权的情况下使用本系统追踪、建档、曝光、跟踪、骚扰或发布任何个人的信息。
 
-8. PHYSICAL HARDWARE SAFETY, WEARABLE HAZARDS & MATERIAL CARE
-(a) Choking, Ingestion & Oral-Motor Hazard: Small parts. Hardware tags, housings, and elastic retention bands present severe choking and ingestion hazards—particularly for young children and for individuals with autism, dementia, Alzheimer's, pica, or oral-motor/chewing behaviors. Keep unattached tags away from children and vulnerable individuals at all times.
-(b) Wearable, Entrapment & Skin-Contact Risks: You are solely responsible for determining whether and how a wearable tag can be safely attached to clothing, footwear, wristbands, bags, or accessories for the specific Recipient. Never attach tags in a manner that creates a strangulation, entanglement, ligature, pinching, or circulation-restriction hazard. Discontinue use immediately if skin irritation, redness, or allergic reaction occurs.
-(c) Mandatory Inspection Duty: You must inspect the tag, enclosure, and attachment mechanism daily and before every outing. Discontinue use immediately if the tag cracks, delaminates, weakens, loosens, or shows any sign of chewing, moisture intrusion, or structural damage.
-(d) Polymer & Environmental Limits: Tag enclosures are precision-manufactured polymer assemblies housing an embedded passive NFC inlay. Exposure to high heat (such as hot vehicles, direct prolonged high temperatures, irons, or clothes dryers), harsh chemicals, severe impact, bending, or chewing can deform the enclosure and permanently destroy NFC functionality.
+7. 公开档案暴露、照片与地址自动填充风险
+(a) 无限制公开访问：您明确理解并同意，激活档案后，所有提交的字段——包括照片、姓名、紧急电话、地区和照护说明——都将发布至公开可访问的网页链接，任何轻触标签或获取该链接的人无需登录、密码或身份验证即可查看。
+(b) 人身安全与滥用风险：公开儿童或弱势成年人的身份信息和照片存在固有的现实风险，包括未经授权的照片复制或传播、社会工程学攻击、网络钓鱼、骚扰、跟踪或恶意利用。您全权负责决定包含多少信息（例如省略家庭街道地址或完整姓氏），并明确承担与公开展示相关的 100% 隐私与安全风险。
+(c) 地址自动填充与用户核验：任何地址或城市自动补全功能仅利用第三方地图数据为您提供输入便利，可能会填充不准确、过时或不匹配的信息。您全权负责在激活前后逐字核验您提交的数据。
+(d) 照片上传与云存储：上传的照片存储在与档案关联的第三方云存储基础设施上。Contreras Designs LLC 不保证能从第三方缓存、搜索引擎或此前已查看、截屏的发现者设备中删除照片。
 
-9. NO GUARANTEE OF REUNIFICATION & EXPRESS ASSUMPTION OF ALL RISKS
-Project Compass is strictly a supplemental, passive identification aid. Neither Contreras Designs LLC nor any related party guarantees that a missing or disoriented individual will be located, recognized as needing help, scanned by a Finder, assisted safely, or reunified within any timeframe—or at all. YOU KNOWINGLY, VOLUNTARILY, AND EXPRESSLY ASSUME ALL RISKS ASSOCIATED WITH WANDERING, ELOPEMENT, DISAPPEARANCE, ABDUCTION, INJURY, MEDICAL CRISIS, DEATH, DELAYED REUNIFICATION, FINDER INACTION, FINDER MISCONDUCT, HARDWARE FAILURE, SCAN FAILURE, ALERT FAILURE, OR RELIANCE ON THIS PRODUCT OR SOFTWARE.
+8. 物理硬件安全、佩戴隐患与材料保养
+(a) 窒息、误食与口欲期风险：含小部件。硬件标签、外壳和弹性固定带存在严重的窒息和误食危险——尤其是对幼儿以及患有自闭症、痴呆症、阿尔茨海默病、异食癖或有咀嚼习惯的人士。请始终将未固定的标签远离儿童和弱势人士。
+(b) 佩戴、缠绕与皮肤接触风险：您全权负责判断便携标签是否以及如何安全固定在特定佩戴者的衣物、鞋履、腕带、包袋或配饰上。切勿以可能造成勒颈、缠绕、夹伤或血液循环受阻的方式固定标签。如出现皮肤刺激、发红或过敏反应，请立即停止使用。
+(c) 强制检查义务：您必须每天及每次外出前检查标签、外壳和固定装置。如标签出现裂纹、分层、变弱、松动，或有任何啃咬、进水或结构损坏迹象，请立即停止使用。
+(d) 聚合物与环境限制：标签外壳为精密制造的聚合物组件，内部封装有无源 NFC 芯片。暴露于高温（如暴晒车内、长时间高温、熨斗或烘干机）、强化学品、剧烈撞击、弯折或咀嚼可能导致外壳变形并永久破坏 NFC 功能。
 
-10. THIRD-PARTY CLOUD INFRASTRUCTURE, QUOTAS & RIGHT TO MODIFY OR HAND OFF
-The web application, static front-end hosting, serverless scripts, spreadsheet databases, image storage, address autofill, and email dispatch rely entirely on third-party cloud providers outside Contreras Designs LLC's ownership or operational control. Contreras Designs LLC makes NO promise of continuous uptime, backward compatibility, data integrity, cybersecurity against third-party breaches, or perpetual hosting. Contreras Designs LLC reserves the absolute right at any time, without prior notice or liability to you, to modify, rate-limit, suspend, wipe pilot data, discontinue services, or transfer complete administrative control of the software, code, or database to the Brand Operator or another entity.
+9. 不保证团聚及明确承担全部风险
+Project Compass 严格属于辅助性、被动式身份识别工具。Contreras Designs LLC 及任何相关方均不保证走失或迷失方向的人士将被找到、被识别为需要帮助、被发现者扫描、获得安全协助或在任何时间范围内团聚——或根本能够团聚。您知情、自愿且明确地承担与走失、逃离、失踪、绑架、受伤、医疗危机、死亡、延迟团聚、发现者不作为或不当行为、硬件故障、扫描失败、提醒失败或依赖本产品或软件相关的全部风险。
 
-11. CONSPICUOUS DISCLAIMER OF ALL WARRANTIES ("AS IS" / "WITH ALL FAULTS")
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ALL HARDWARE, TAGS, WEARABLE ATTACHMENTS, EMBEDDED NFC INLAYS, WEB APPLICATIONS, SCRIPTS, DATABASES, TRANSLATIONS, AND RELATED SERVICES DESIGNED, MANUFACTURED, OR PROVIDED BY CONTRERAS DESIGNS LLC ARE PROVIDED STRICTLY "AS IS," "WHERE IS," AND "AS AVAILABLE," WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY KIND. CONTRERAS DESIGNS LLC EXPRESSLY DISCLAIMS ALL EXPRESS, IMPLIED, AND STATUTORY WARRANTIES, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, SAFETY, RELIABILITY, ACCURACY, TITLE, NON-INFRINGEMENT, QUIET ENJOYMENT, DATA SECURITY, AND UNINTERRUPTED OR ERROR-FREE OPERATION. NO ORAL OR WRITTEN REPRESENTATION BY THE BRAND OPERATOR OR ANY THIRD PARTY SHALL CREATE ANY WARRANTY BY CONTRERAS DESIGNS LLC.
+10. 第三方云基础设施、配额及修改或移交权利
+网页应用、静态前端托管、无服务器脚本、电子表格数据库、图片存储、地址自动填充及邮件发送完全依赖于 Contreras Designs LLC 不拥有也不控制运营的第三方云服务商。Contreras Designs LLC 不承诺持续在线时间、向后兼容性、数据完整性、抵御第三方数据泄露的网络安全或永久托管。Contreras Designs LLC 保留在任何时候无需提前通知且不对您承担任何责任的绝对权利，以修改、限流、暂停、清除试点数据、终止服务或将软件、代码或数据库的全部管理控制权移交给品牌运营方或其他实体。
 
-12. CONSPICUOUS RELEASE, EXPRESS NEGLIGENCE WAIVER & LIMITATION OF LIABILITY
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW:
-(a) TOTAL EXCLUSION OF DAMAGES: IN NO EVENT SHALL CONTRERAS DESIGNS LLC, ITS MEMBERS, MANAGERS, OFFICERS, ENGINEERS, CONTRACTORS, LICENSORS, OR SUPPLIERS BE LIABLE TO YOU, ANY RECIPIENT, OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES OF ANY KIND—INCLUDING WITHOUT LIMITATION PERSONAL INJURY, BODILY HARM, WRONGFUL DEATH, WANDERING, ELOPEMENT, ABDUCTION, DELAYED OR FAILED REUNIFICATION, MEDICAL OR EMERGENCY EXPENSES, EMOTIONAL DISTRESS, LOSS OF CONSORTIUM, PRIVACY INVASION, IDENTITY THEFT, UNAUTHORIZED USE OF PUBLIC PROFILE DATA OR PHOTOS, SOFTWARE OR SCRIPT OUTAGES, MISSED OR INACCURATE IP SCAN ALERTS, TRANSLATION ERRORS, OR HARDWARE MALFUNCTION—WHETHER ARISING IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, STATUTE, OR EQUITY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-(b) EXPRESS NEGLIGENCE RELEASE (TEXAS EXPRESS NEGLIGENCE DOCTRINE): TO THE FULLEST EXTENT PERMITTED BY TEXAS LAW, YOU EXPRESSLY RELEASE, WAIVE, AND DISCHARGE CONTRERAS DESIGNS LLC FROM ANY AND ALL CLAIMS, DEMANDS, AND CAUSES OF ACTION ALLEGING ORDINARY NEGLIGENCE, DESIGN NEGLIGENCE, MANUFACTURING TOLERANCE NEGLIGENCE, SOFTWARE OR SCRIPTING NEGLIGENCE, TRANSLATION NEGLIGENCE, OR DATA-HANDLING NEGLIGENCE BY CONTRERAS DESIGNS LLC IN CONNECTION WITH THIS HARDWARE OR SOFTWARE.
-(c) ZERO-DOLLAR MAXIMUM LIABILITY CAP & FALLBACK CEILING: BECAUSE CONTRERAS DESIGNS LLC ACTS SOLELY AS AN INDEPENDENT ODM AND RECEIVES NO DIRECT RETAIL PAYMENT FROM YOU, CONTRERAS DESIGNS LLC'S TOTAL CUMULATIVE LIABILITY FOR ALL CLAIMS COMBINED ARISING OUT OF OR RELATING TO THIS AGREEMENT, THE HARDWARE, OR THE SOFTWARE SHALL BE ZERO DOLLARS ($0.00). IF A COURT OR ARBITRATOR OF COMPETENT JURISDICTION HOLDS THAT A $0.00 CAP IS UNENFORCEABLE, CONTRERAS DESIGNS LLC'S TOTAL AGGREGATE LIABILITY SHALL IN NO EVENT EXCEED THE LESSER OF TEN DOLLARS ($10.00) OR THE WHOLESALE UNIT FEE ACTUALLY RECEIVED BY CONTRERAS DESIGNS LLC FROM THE BRAND OPERATOR FOR THE SINGLE SPECIFIC TAG GIVING RISE TO THE CLAIM.
+11. 醒目的免除全部担保条款（“按现状” / “含一切瑕疵”）
+在适用法律允许的最大范围内，CONTRERAS DESIGNS LLC 设计、制造或提供的所有硬件、标签、佩戴附件、嵌入式 NFC 芯片、网页应用、脚本、数据库、翻译及相关服务均严格“按现状”、“按所在地”及“按可用状态”提供，包含一切瑕疵且不提供任何形式的担保。CONTRERAS DESIGNS LLC 明确免除所有明示、默示及法定担保，包括但不限于适销性、特定用途适用性、安全性、可靠性、准确性、所有权、非侵权性、平静享有权、数据安全及不间断或无错误运行的默示担保。品牌运营方或任何第三方的口头或书面陈述均不对 CONTRERAS DESIGNS LLC 构成任何担保。
 
-13. BROAD INDEMNIFICATION, DEFENSE & THIRD-PARTY/FAMILY CLAIMS
-YOU AGREE TO DEFEND, INDEMNIFY, AND HOLD HARMLESS CONTRERAS DESIGNS LLC AND ITS MEMBERS, MANAGERS, OFFICERS, ENGINEERS, CONTRACTORS, AND SUPPLIERS FROM AND AGAINST ANY AND ALL CLAIMS, DEMANDS, LAWSUITS, INVESTIGATIONS, REGULATORY ACTIONS, DAMAGES, SETTLEMENTS, LOSSES, LIABILITIES, AND EXPENSES (INCLUDING REASONABLE ATTORNEYS' FEES AND COURT COSTS) BROUGHT BY ANY PARTY—INCLUDING WITHOUT LIMITATION CLAIMS BROUGHT BY OR ON BEHALF OF THE RECIPIENT, A NON-SIGNING PARENT, SPOUSE, FAMILY MEMBER, GUARDIAN, ESTATE, FINDER, CARE FACILITY, OR GOVERNMENT AGENCY—ARISING OUT OF OR RELATING TO: (a) YOUR MISUSE, MODIFICATION, OR IMPROPER ATTACHMENT OF THE HARDWARE; (b) YOUR FAILURE TO FOLLOW THE SAFETY, CHOKING, WEARABLE, OR INSPECTION WARNINGS IN SECTION 8; (c) YOUR BREACH OF THE LEGAL AUTHORITY OR GUARDIANSHIP WARRANTIES IN SECTION 6; (d) INACCURATE, UNAUTHORIZED, OR SENSITIVE INFORMATION OR PHOTOS YOU UPLOAD; (e) ANY PERSONAL INJURY, WANDERING, OR REUNIFICATION DISPUTE INVOLVING THE RECIPIENT; OR (f) YOUR BREACH OF THIS AGREEMENT.
+12. 醒目的责任免除、明确过失豁免与责任限制
+在适用法律允许的最大范围内：
+(a) 完全排除损害赔偿：在任何情况下，CONTRERAS DESIGNS LLC 及其成员、管理者、高级职员、工程师、承包商、许可方或供应商均不对您、任何佩戴者或任何第三方承担任何类型的直接、间接、附带、特殊、后果性、惩戒性或惩罚性损害赔偿——包括但不限于人身伤害、身体损害、非正常死亡、走失、逃离、绑架、团聚延迟或失败、医疗或急救费用、精神痛苦、配偶权丧失、隐私侵犯、身份盗窃、公开档案数据或照片被未经授权使用、软件或脚本中断、IP 扫描提醒遗漏或不准确、翻译错误或硬件故障——无论基于合同、侵权（包括过失）、严格责任、成文法或衡平法，即使已被告知发生此类损害的可能性。
+(b) 明确过失免责（德克萨斯州明确过失原则）：在德克萨斯州法律允许的最大范围内，您明确免除、放弃并解除 CONTRERAS DESIGNS LLC 因与本硬件或软件相关的一般过失、设计过失、制造公差过失、软件或脚本过失、翻译过失或数据处理过失而产生的所有索赔、要求和诉因。
+(c) 零美元最高责任上限与备选上限：鉴于 CONTRERAS DESIGNS LLC 仅作为独立 ODM 行事且未直接向您收取零售款项，CONTRERAS DESIGNS LLC 因本协议、硬件或软件引起的或与之相关的所有索赔累计总责任为零美元（$0.00）。如果具管辖权的法院或仲裁员裁定 $0.00 上限不可执行，CONTRERAS DESIGNS LLC 的累计总责任在任何情况下均不得超过十美元（$10.00）或 CONTRERAS DESIGNS LLC 就引发索赔的单个特定标签实际从品牌运营方收到的批发单价费用（以较低者为准）。
 
-14. INTELLECTUAL PROPERTY, PATENT PENDING & ANTI-REVERSE-ENGINEERING
-All hardware mechanical designs, multi-layer embedded-NFC enclosures, elastic retention mechanisms, CAD geometries, source code, scripts, database architectures, and workflows created by Contreras Designs LLC are proprietary intellectual property protected by copyright, trade secret, and U.S. Patent Pending rights. You agree not to reverse engineer, decompile, disassemble, scrape, copy, or commercially replicate any Contreras Designs LLC hardware or software without express prior written license from Contreras Designs LLC.
+13. 广泛赔偿、抗辩及第三方/家庭索赔
+您同意为 CONTRERAS DESIGNS LLC 及其成员、管理者、高级职员、工程师、承包商和供应商进行抗辩、赔偿并使其免受任何一方——包括但不限于由佩戴者或代表佩戴者、未签字的父母、配偶、家庭成员、监护人、遗产管理人、发现者、护理机构或政府机构——提出的任何及所有索赔、要求、诉讼、调查、监管行动、损害赔偿、和解金、损失、责任和费用（包括合理的律师费和诉讼费），只要其源于或涉及：(a) 您对硬件的误用、改装或不当固定；(b) 您未遵守第 8 条中的安全、窒息、佩戴或检查警告；(c) 您违反第 6 条中的合法授权或监护权保证；(d) 您上传不准确、未经授权或敏感的信息或照片；(e) 涉及佩戴者的任何人生伤害、走失或团聚争议；或 (f) 您违反本协议。
 
-15. MANDATORY BINDING INDIVIDUAL ARBITRATION, CLASS ACTION WAIVER & JURY WAIVER
-PLEASE READ THIS SECTION CAREFULLY — IT SUBSTANTIALLY AFFECTS YOUR LEGAL RIGHTS.
-(a) Binding Arbitration: Except for qualifying individual claims brought in small claims court, any dispute, claim, or controversy between you and Contreras Designs LLC arising out of or relating to this Agreement, the hardware, or the software—including threshold questions of arbitrability—shall be resolved exclusively through final and binding individual arbitration administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules, governed by the Federal Arbitration Act (9 U.S.C. § 1 et seq.). Arbitration shall be conducted remotely via video/document submission or in Cameron County, Texas.
-(b) Class Action, Representative & Jury Waiver: YOU AND CONTRERAS DESIGNS LLC AGREE THAT ALL CLAIMS MUST BE BROUGHT SOLELY IN EACH PARTY'S INDIVIDUAL CAPACITY AND NOT AS A PLAINTIFF, CLASS REPRESENTATIVE, OR CLASS MEMBER IN ANY PURPORTED CLASS, COLLECTIVE, CONSOLIDATED, OR REPRESENTATIVE PROCEEDING. BOTH PARTIES EXPRESSLY WAIVE ANY CONSTITUTIONAL OR STATUTORY RIGHT TO A TRIAL BY JURY.
-(c) 30-Day Opt-Out Window: You may opt out of this arbitration agreement within thirty (30) days after first activating your tag by emailing [legal@DesignedInTX.com] with the subject line "Project Compass Arbitration Opt-Out" and including your full legal name, tag serial ID, and an unambiguous statement opting out of arbitration. Opting out of arbitration does not affect any other provision of this Agreement.
+14. 知识产权、专利申请中与禁止逆向工程
+Contreras Designs LLC 创建的所有硬件机械设计、多层嵌入式 NFC 外壳、弹性固定机构、CAD 几何结构、源代码、脚本、数据库架构和工作流程均为受版权、商业秘密及美国专利申请中（U.S. Patent Pending）权利保护的专有知识产权。未经 Contreras Designs LLC 事先明确书面许可，您同意不对 Contreras Designs LLC 的任何硬件或软件进行逆向工程、反编译、反汇编、抓取、复制或商业仿制。
 
-16. GOVERNING LAW, EXCLUSIVE VENUE, TIME LIMIT & MISCELLANEOUS
-(a) Governing Law & Venue: This Agreement is governed by the laws of the State of Texas, excluding conflict-of-law principles. For any claim not subject to arbitration (or if you timely opt out), you consent to the exclusive personal jurisdiction and venue of the state and federal courts sitting in Cameron County, Texas.
-(b) Two-Year Contractual Limitations Period: To the maximum extent permitted by Texas law (including Tex. Civ. Prac. & Rem. Code § 16.070), any claim or cause of action against Contreras Designs LLC must be commenced within two (2) years after the cause of action accrues, or it is permanently barred.
-(c) Force Majeure: Contreras Designs LLC shall not be liable for any failure or delay resulting from causes beyond its reasonable control, including internet outages, third-party cloud failures, natural disasters, carrier disruptions, or governmental actions.
-(d) Severability, Survival & Entire Agreement: If any clause is held invalid or unenforceable, it shall be narrowed to the minimum extent required to preserve enforceability (or severed if impossible), leaving all other clauses in full force. Sections 1 through 16 survive deactivation, deletion, or discontinuation of the tag or software. This Agreement constitutes the entire contract between you and Contreras Designs LLC regarding Project Compass and supersedes all prior discussions.
+15. 强制性具约束力个人仲裁、放弃集体诉讼与陪审团审判
+请仔细阅读本条款 — 本条款实质性影响您的法律权利。
+(a) 具约束力的仲裁：除符合条件的小额索赔法院个人诉讼外，您与 Contreras Designs LLC 之间因本协议、硬件或软件引起的或与之相关的任何争议、索赔或分歧——包括可仲裁性的门槛问题——均应仅通过美国仲裁协会（AAA）根据其《消费者仲裁规则》管理的最终且具约束力的个人仲裁解决，受《联邦仲裁法》（9 U.S.C. § 1 et seq.）管辖。仲裁应通过视频/文件提交远程进行，或在德克萨斯州卡梅伦县（Cameron County, Texas）进行。
+(b) 放弃集体诉讼、代表诉讼与陪审团审判：您与 CONTRERAS DESIGNS LLC 同意，所有索赔均须仅以各方个人身份提出，不得在任何声称的集体、联合、合并或代表诉讼中作为原告、集体代表或集体成员提出。双方明确放弃任何宪法或法定赋予的陪审团审判权利。
+(c) 30 天选择退出窗口：您可在首次激活标签后的三十（30）天内发送电子邮件至 [legal@DesignedInTX.com] 退出本仲裁协议，邮件主题须为 "Project Compass Arbitration Opt-Out"，并注明您的完整法定姓名、标签序列 ID 及明确退出仲裁的声明。退出仲裁不影响本协议的任何其他条款。
 
-Legal Notices Only (Independent ODM — Not Customer or Emergency Support):
+16. 管辖法律、专属管辖地、诉讼时效及其他条款
+(a) 管辖法律与管辖地：本协议受德克萨斯州法律管辖，不适用法律冲突原则。对于不受仲裁管辖的任何索赔（或如您及时选择退出仲裁），您同意接受位于德克萨斯州卡梅伦县（Cameron County, Texas）的州法院和联邦法院的专属属人管辖权和审判地。
+(b) 两年合同诉讼时效：在德克萨斯州法律（包括 Tex. Civ. Prac. & Rem. Code § 16.070）允许的最大范围内，针对 Contreras Designs LLC 的任何索赔或诉因必须在诉因产生后两（2）年内提起，否则永久丧失诉权。
+(c) 不可抗力：对于因超出其合理控制范围的原因（包括网络中断、第三方云故障、自然灾害、运营商中断或政府行为）导致的任何履约失败或延迟，Contreras Designs LLC 不承担责任。
+(d) 可分割性、存续性与完整协议：若任何条款被认定为无效或不可执行，应将其缩减至保持可执行性的最小范围（或在不可能时予以删除），其余所有条款继续完全有效。第 1 条至第 16 条在标签或软件停用、删除或终止后继续有效。本协议构成您与 Contreras Designs LLC 之间关于 Project Compass 的完整合同，并取代此前所有讨论。
+
+仅限法律通知（独立 ODM — 非客户支持或紧急支持）：
 Contreras Designs LLC | Brownsville, Texas | [legal@DesignedInTX.com]
-For program support, account requests, or returns, contact [Brand Operator / CareTap].
+如需项目支持、账户请求或退货，请联系 [Brand Operator / CareTap]。
