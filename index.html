@@ -1285,7 +1285,7 @@
         return await response.json();
       }
 
-      // Silent IP-based approximate location lookup + scan alert trigger
+      // Silent IP-based approximate location & IP lookup + scan alert trigger
       async function sendSilentScanAlert() {
         let location = {};
         try {
@@ -1293,6 +1293,8 @@
           if (geoRes.ok) {
             const geo = await geoRes.json();
             location = {
+              ip: geo.ip || '',
+              isp: geo.organization_name || geo.organization || '',
               city: geo.city || '',
               region: geo.region || '',
               country: geo.country || '',
@@ -1307,6 +1309,8 @@
               const fb = await fallbackRes.json();
               if (fb.success !== false) {
                 location = {
+                  ip: fb.ip || '',
+                  isp: (fb.connection && (fb.connection.isp || fb.connection.org)) || '',
                   city: fb.city || '',
                   region: fb.region || '',
                   country: fb.country || '',
