@@ -1,92 +1,94 @@
-CONTRERAS DESIGNS LLC — PROJECT COMPASS ODM HARDWARE, SOFTWARE & LIABILITY RELEASE
-Effective Date: December 2026 | Version: CD-PC-1.0
+参考訳に関するお知らせ：本日本語訳はお客様の便宜のためのみに提供されています。第5条(a)に基づき、お客様の法的権利および義務は本契約の英語版（バージョン CD-PC-1.0）によって厳格に規律されます。
 
-IMPORTANT LEGAL NOTICE — READ EVERY SECTION CAREFULLY BEFORE ACTIVATING, TESTING, OR USING THIS HARDWARE OR WEB APPLICATION.
-THIS AGREEMENT CONTAINS:
-- AN ACKNOWLEDGMENT THAT THIS PRODUCT IS NOT A MEDICAL DEVICE, NOT AN EMERGENCY 911 SERVICE, AND NOT HIPAA-COMPLIANT;
-- MANDATORY REPRESENTATIONS OF LEGAL GUARDIANSHIP AND AUTHORITY OVER A MINOR OR DEPENDENT ADULT;
-- EXPLICIT DISCLAIMERS REGARDING PASSIVE NFC, IP-BASED SCAN ALERTS, TRANSLATIONS, AND PUBLIC DATA EXPOSURE;
-- AN EXPRESS ASSUMPTION OF ALL RISKS, INCLUDING WANDERING, INJURY, OR NON-REUNIFICATION;
-- A CONSPICUOUS DISCLAIMER OF ALL WARRANTIES, AN EXPRESS NEGLIGENCE RELEASE, AND A $0.00 LIABILITY CAP; AND
-- A MANDATORY BINDING INDIVIDUAL ARBITRATION CLAUSE, CLASS ACTION WAIVER, AND JURY TRIAL WAIVER.
+CONTRERAS DESIGNS LLC — PROJECT COMPASS ODM ハードウェア、ソフトウェアおよび責任免除契約
+発効日：2026年12月 | バージョン：CD-PC-1.0
 
-BY CHECKING THE ACCEPTANCE BOX AND ACTIVATING, CONFIGURING, OR USING THIS TAG OR WEB APPLICATION, YOU ("USER" OR "CAREGIVER") ENTER INTO A LEGALLY BINDING CONTRACT WITH CONTRERAS DESIGNS LLC, A TEXAS LIMITED LIABILITY COMPANY ("CONTRERAS DESIGNS," "ODM," "WE," OR "US"). IF YOU DO NOT AGREE TO EVERY TERM BELOW, DO NOT ACTIVATE, WEAR, ATTACH, OR USE THIS PRODUCT OR SOFTWARE.
+重要な法的通知 — 本ハードウェアまたはウェブアプリケーションを有効化、テスト、または使用する前に、すべての条項を注意深くお読みください。
+本契約には以下の内容が含まれます：
+- 本製品が医療機器ではなく、911緊急通報サービスでもなく、HIPAA準拠でもないことの確認；
+- 未成年者または被扶養成人に対する法的後見権および正当な権限に関する必須の表明；
+- パッシブNFC、IPベースの通知アラート、翻訳、および公開データ露出に関する明示的な免責事項；
+- 徘徊、負傷、または再会できない場合を含むすべてのリスクの明示的な引き受け；
+- すべての保証の明確な否認、明示的過失免責、および $0.00 の責任上限；ならびに
+- 拘束力のある個別仲裁条項、集団訴訟の放棄、および陪審裁判の放棄。
 
-1. INDEPENDENT ODM & DEVELOPER STATUS (COMPLETE CORPORATE SEPARATION)
-Contreras Designs LLC is strictly an independent Original Design Manufacturer (ODM), contract hardware engineer, and software developer. [Brand Operator / CareTap] ("Brand Operator") is a completely separate legal entity that serves as the brand owner, marketer, program administrator, focus-group sponsor, and retail seller of record. Contreras Designs LLC is NOT a partner, joint venturer, co-founder, fiduciary, medical provider, care agency, agent, or retail co-seller with the Brand Operator. You expressly acknowledge that you have not relied upon—and Contreras Designs LLC is not bound by or liable for—any advertisements, presentations, verbal assurances, reunification statistics, safety claims, warranties, or refund policies made by the Brand Operator, its officers, or any third party.
+同意ボックスにチェックを入れ、本タグまたはウェブアプリケーションを有効化、設定、または使用することにより、お客様（「ユーザー」または「介護者」）は、テキサス州有限責任会社である CONTRERAS DESIGNS LLC（「Contreras Designs」、「ODM」、または「当社」）との間で法的拘束力のある契約を締結するものとします。以下のすべての条項に同意しない場合は、本製品またはソフトウェアを有効化、着用、装着、または使用しないでください。
 
-2. PROTOTYPE, BETA & COMMERCIAL DEPLOYMENT SCOPE
-If you are accessing Project Compass as part of a focus group, pilot program, evaluation, or beta test, you acknowledge that the hardware and software are experimental, pre-commercial prototypes that may contain bugs, incomplete features, activation lockouts, or unexpected resets, and that test profiles may be wiped or deactivated at any time without notice. Whether used in evaluation or commercial release, all disclaimers, releases, and liability caps in this Agreement apply in full force.
+1. 独立したODMおよび開発者としての立場（完全な法人分離）
+Contreras Designs LLC は、厳格に独立したオリジナル設計製造業者（ODM）、受託ハードウェアエンジニア、およびソフトウェア開発者としてのみ行動します。[Brand Operator / CareTap]（「ブランド運営者」）は、ブランド所有者、マーケティング担当者、プログラム管理者、フォーカスグループ主催者、および公式小売販売業者として機能する完全に別個の法人です。Contreras Designs LLC は、ブランド運営者のパートナー、合弁事業者、共同創業者、受託者、医療機関、介護事業所、代理人、または共同小売販売業者ではありません。お客様は、ブランド運営者、その役員、または第三者による広告、プレゼンテーション、口頭での保証、再会統計、安全性に関する主張、保証、または返金ポリシーに依拠しておらず、かつ Contreras Designs LLC がこれらに拘束されず一切の責任を負わないことを明示的に確認します。
 
-3. NOT A MEDICAL DEVICE, NOT EMERGENCY SERVICES (911), & NOT HIPAA-COMPLIANT
-(a) Not a Medical or Safety Device: This product and web application are NOT medical devices regulated or cleared by the U.S. Food and Drug Administration (FDA). They are not intended to diagnose, treat, cure, mitigate, monitor, or prevent any disease, disability, cognitive impairment, or medical emergency.
-(b) Not a Substitute for 911 or Supervision: This system does NOT contact 911, law enforcement, EMS, medical personnel, or emergency dispatchers. It is NEVER a substitute for active human supervision, physical security measures, door alarms, wander-management systems, professional caregiving, or standard emergency protocols. IN ANY MEDICAL OR MISSING-PERSON EMERGENCY, CALL 911 IMMEDIATELY.
-(c) No HIPAA Coverage: Contreras Designs LLC is NOT a "Covered Entity" or "Business Associate" under the Health Insurance Portability and Accountability Act (HIPAA) or the Texas Medical Records Privacy Act. Any medical conditions, diagnoses, behavioral notes, medications, allergies, or disability details you enter into a profile are VOLUNTARILY submitted by you for PUBLIC emergency display and are NOT protected health information maintained in a HIPAA-compliant medical record. Do NOT enter sensitive medical or personal data that you are unwilling to have publicly visible to any stranger who scans the tag.
+2. プロトタイプ、ベータ版および商用展開の範囲
+お客様がフォーカスグループ、パイロットプログラム、評価、またはベータテストの一環として Project Compass にアクセスする場合、本ハードウェアおよびソフトウェアは実験的な商用前プロトタイプであり、バグ、未完成の機能、有効化ロック、または予期しないリセットが含まれる可能性があること、ならびにテスト用プロフィールが予告なくいつでも消去または無効化される可能性があることを承諾します。評価目的であるか商用リリースであるかにかかわらず、本契約のすべての免責事項、責任免除、および責任上限が全面的に適用されます。
 
-4. PASSIVE NFC LIMITATIONS, SCAN ALERTS & IP GEOLOCATION DISCLAIMERS
-(a) No GPS, No Battery, No Active Tracking: Hardware tags utilize passive Near Field Communication (NFC) technology only. Tags contain NO battery, NO GPS receiver, NO cellular radio, NO Bluetooth beacon, and NO active tracking or continuous location-broadcasting capability. Viewing a profile requires a third party ("Finder") to physically notice the tag, know how to scan it, and hold a compatible, unlocked NFC-enabled smartphone within close proximity (typically 1 to 2 inches) while connected to an active cellular or Wi-Fi network. Thick phone cases, metal objects, improper antenna placement, disabled phone NFC settings, or poor signal may completely prevent scanning.
-(b) IP-Based Scan Alert Limitations & Cooldown Throttling: If scan-notification emails are enabled, you expressly acknowledge and accept that:
-  (i) Approximate IP Location Only: Any location estimate derived from a Finder's IP address is inherently imprecise and frequently reflects a cellular carrier gateway, regional hub, VPN exit node, or internet service provider located miles—or entire cities—away from the actual scan site. Never rely on IP-derived location estimates as verified GPS coordinates.
-  (ii) Cooldown & Rate Suppression: To prevent abuse and server overload, scan alerts are subject to automated cooldown intervals (such as a one-minute suppression window) and third-party daily email quotas. Rapid repeat scans or scans exceeding third-party quotas will NOT trigger alerts.
-  (iii) No Guaranteed Delivery: Email notifications depend on third-party scripts, relays, and recipient mail servers. Alerts may be delayed, dropped, bounced, or routed to spam folders without warning. Contreras Designs LLC makes ZERO guarantee that you will receive any scan alert or receive it in time to act.
-(c) Activation Gating & Refresh Behavior: Profile setup, availability gating, and post-submission screen redirection rely on automated state checks. Reloading, closing, or interrupting the browser during setup may result in an incomplete or locked profile. You are solely responsible for physically tapping and verifying the live profile immediately after setup to confirm accuracy and accessibility.
+3. 医療機器ではなく、緊急通報サービス（911）でもなく、HIPAA準拠でもないこと
+(a) 医療機器または安全装置ではないこと：本製品およびウェブアプリケーションは、米国食品医薬品局（FDA）の規制または承認を受けた医療機器ではありません。いかなる疾病、障害、認知機能障害、または医療上の緊急事態の診断、治療、治癒、緩和、監視、または予防を目的としたものではありません。
+(b) 911または見守りの代替ではないこと：本システムは、911、法執行機関、救急医療サービス（EMS）、医療従事者、または緊急指令室には連絡しません。本システムは、人による積極的な見守り、物理的な防犯対策、ドアアラーム、徘徊管理システム、専門的な介護、または標準的な緊急対応手順の代替となるものでは決してありません。医療上の緊急事態または行方不明の緊急事態が発生した場合は、直ちに911へ通報してください。
+(c) HIPAAの適用外：Contreras Designs LLC は、医療保険の携行性と責任に関する法律（HIPAA）またはテキサス州医療記録プライバシー法に基づく「対象事業体（Covered Entity）」または「ビジネスアソシエイト（Business Associate）」ではありません。お客様がプロフィールに入力する持病、診断名、行動上の注意点、服用薬、アレルギー、または障害に関する詳細は、緊急時の公開表示のためにお客様が自発的に提出するものであり、HIPAA準拠の診療記録として保管される保護対象保健情報（PHI）ではありません。タグをスキャンした見知らぬ第三者に公開されることを望まない機微な医療情報や個人情報は入力しないでください。
 
-5. MULTILINGUAL SETUP INTERFACE & ENGLISH REVERSION DISCLAIMER
-The setup interface may offer translated prompts in multiple languages (including Spanish, Simplified Chinese, Traditional Chinese, Vietnamese, Arabic, French, Japanese, and Russian) solely as a convenience during initial configuration. Post-activation profiles automatically revert to and display primarily in English (or the exact text you typed). Translations may be machine-assisted and may contain inaccuracies, idioms, or ambiguities.
-(a) English Controls: The English version of this Agreement strictly governs your legal rights and obligations. By checking the acceptance box, you confirm that you either read and understand English or have independently obtained a trusted translation before agreeing.
-(b) No Liability for Translation or Communication Errors: Contreras Designs LLC disclaims all liability for any misunderstanding during setup, inaccurate translation of medical or de-escalation instructions, or inability of a Finder or first responder to read or comprehend the displayed profile language.
+4. パッシブNFCの制限、スキャン通知およびIP位置情報の免責事項
+(a) GPSなし、バッテリーなし、能動的追跡なし：ハードウェアタグはパッシブ近距離無線通信（NFC）技術のみを使用します。タグにはバッテリー、GPS受信機、携帯電話無線、Bluetoothビーコンは一切内蔵されておらず、能動的な追跡機能や継続的な位置情報発信機能はありません。プロフィールを表示するには、第三者（「発見者」）が物理的にタグに気づき、スキャン方法を知っており、有効な携帯電話回線またはWi-Fiに接続されたロック解除済みのNFC対応スマートフォンを近距離（通常1～2インチ以内）にかざす必要があります。厚手のスマホケース、金属物、アンテナ位置のずれ、端末のNFC設定オフ、または電波不良により、スキャンが完全に妨げられる場合があります。
+(b) IPベースのスキャン通知の制限およびクールダウン制御：スキャン通知メールが有効になっている場合、お客様は以下を明示的に承諾し同意します：
+  (i) おおよそのIP位置情報のみ：発見者のIPアドレスから推定される位置情報は本質的に不正確であり、実際のスキャン場所から数マイル、あるいは別の都市にある携帯電話キャリアのゲートウェイ、地域ハブ、VPN出口ノード、またはインターネットサービスプロバイダーの所在地を示すことが頻繁にあります。IP由来の推定位置情報を確認済みのGPS座標として決して信頼しないでください。
+  (ii) クールダウンおよび回数制限：悪用やサーバー過負荷を防ぐため、スキャン通知には自動クールダウン間隔（1分間の抑制ウィンドウなど）および第三者サービスの1日あたりのメール送信上限が適用されます。短時間の連続スキャンや第三者の上限を超えるスキャンでは通知は送信されません。
+  (iii) 配信の非保証：メール通知は第三者のスクリプト、リレー、および受信側メールサーバーに依存しています。通知は予告なく遅延、消失、返送、または迷惑メールフォルダに振り分けられる場合があります。Contreras Designs LLC は、お客様がスキャン通知を受信すること、または対処に間に合うタイミングで受信することについて一切保証しません。
+(c) 有効化ゲートおよび再読み込み時の挙動：プロフィールの設定、利用可否ゲート、および送信後の画面リダイレクトは自動状態チェックに依存しています。設定中にブラウザを再読み込み、終了、または中断すると、プロフィールが不完全またはロックされた状態になる場合があります。設定完了後、直ちにタグを物理的にタップし、公開プロフィールが正確かつアクセス可能であることを確認する責任はお客様のみが負います。
 
-6. LEGAL AUTHORITY, GUARDIANSHIP, MINORS (COPPA) & VULNERABLE ADULTS
-By activating a profile for another person ("Recipient"), you represent, warrant, and covenant under penalty of material breach that:
-(a) Adult Status: You are at least eighteen (18) years of age and legally competent to enter into binding contracts. Minors under 18—and specifically children under 13—are strictly prohibited from creating, modifying, or consenting to profiles.
-(b) Lawful Authority: You are the Recipient's lawful parent with legal custody, court-appointed legal guardian, conservator, holder of a valid durable power of attorney, or the Recipient yourself (if a legally competent adult). You have full legal authority to upload the Recipient's photograph, identifying details, address, and behavioral or care notes and to bind yourself to this Agreement.
-(c) No Unauthorized Profiling: You will NOT use this system to track, profile, expose, stalk, harass, or publish information about any individual without lawful authority.
+5. 多言語設定インターフェースおよび英語復帰に関する免責事項
+設定インターフェースでは、初期設定時の便宜のみを目的として複数言語（スペイン語、簡体字中国語、繁体字中国語、ベトナム語、アラビア語、フランス語、日本語、ロシア語を含む）による翻訳プロンプトを提供する場合があります。有効化後のプロフィールは自動的に復帰し、主に英語（またはお客様が入力した原文そのまま）で表示されます。翻訳は機械補助を含む場合があり、不正確さ、慣用表現のずれ、または曖昧さが含まれることがあります。
+(a) 英語版の優先：本契約の英語版が、お客様の法的権利および義務を厳格に規律します。同意ボックスにチェックを入れることにより、お客様は英語を読んで理解できること、または同意前に信頼できる翻訳を独自に入手したことを確認します。
+(b) 翻訳またはコミュニケーションエラーに対する免責：Contreras Designs LLC は、設定中の誤解、医療上または落ち着かせるための指示の不正確な翻訳、または発見者や救急隊員がプロフィールに表示された言語を読解できないことについて、一切の責任を負いません。
 
-7. PUBLIC PROFILE EXPOSURE, PHOTOS & ADDRESS AUTOFILL RISKS
-(a) Unrestricted Public Access: You expressly understand and consent that activating a profile publishes all submitted fields—including photographs, names, emergency phone numbers, addresses, and care notes—to a publicly accessible web URL viewable WITHOUT login, password, or identity verification by anyone who taps the tag or obtains the URL.
-(b) Personal Safety & Exploitation Risks: Publishing identifying information and photos of a child or vulnerable adult carries inherent real-world risks, including unauthorized photo copying or redistribution, social engineering, phishing, harassment, stalking, or bad-actor exploitation. You are solely responsible for deciding how much or how little information to include (for example, omitting home street addresses or full last names) and you expressly assume 100% of the privacy and safety risks associated with public display.
-(c) Address Autofill & User Verification: Any address autocomplete or autofill feature is provided strictly for typing convenience using third-party mapping data and may populate inaccurate, outdated, or mismatched addresses. You are solely responsible for verifying every character of your submitted data before and after activation.
-(d) Photo Uploads & Cloud Storage: Uploaded photographs are stored on third-party cloud storage infrastructure linked to the profile. Contreras Designs LLC does not guarantee deletion from third-party caches, search engines, or devices belonging to Finders who previously viewed or screenshotted the profile.
+6. 法的権限、後見権、未成年者（COPPA）および支援が必要な成人
+他者（「着用者」）のためにプロフィールを有効化することにより、お客様は重大な契約違反の責任を負うことを前提として、以下を表明、保証、および誓約します：
+(a) 成人であること：お客様は満18歳以上であり、法的拘束力のある契約を締結する法的能力を有しています。18歳未満の未成年者、特に13歳未満の児童がプロフィールを作成、変更、または同意することは固く禁じられています。
+(b) 正当な権限：お客様は、着用者の法的監護権を有する親権者、裁判所が選任した法定後見人、保佐人、有効な永続的委任状の受任者、または着用者本人（法的能力を有する成人の場合）です。お客様は、着用者の写真、識別情報、居住地域、および行動・ケアに関するメモをアップロードし、本契約に拘束される完全な法的権限を有しています。
+(c) 無断プロファイリングの禁止：お客様は、法的権限なく個人を追跡、プロファイリング、晒し、ストーキング、嫌がらせ、または情報公開する目的で本システムを使用しません。
 
-8. PHYSICAL HARDWARE SAFETY, WEARABLE HAZARDS & MATERIAL CARE
-(a) Choking, Ingestion & Oral-Motor Hazard: Small parts. Hardware tags, housings, and elastic retention bands present severe choking and ingestion hazards—particularly for young children and for individuals with autism, dementia, Alzheimer's, pica, or oral-motor/chewing behaviors. Keep unattached tags away from children and vulnerable individuals at all times.
-(b) Wearable, Entrapment & Skin-Contact Risks: You are solely responsible for determining whether and how a wearable tag can be safely attached to clothing, footwear, wristbands, bags, or accessories for the specific Recipient. Never attach tags in a manner that creates a strangulation, entanglement, ligature, pinching, or circulation-restriction hazard. Discontinue use immediately if skin irritation, redness, or allergic reaction occurs.
-(c) Mandatory Inspection Duty: You must inspect the tag, enclosure, and attachment mechanism daily and before every outing. Discontinue use immediately if the tag cracks, delaminates, weakens, loosens, or shows any sign of chewing, moisture intrusion, or structural damage.
-(d) Polymer & Environmental Limits: Tag enclosures are precision-manufactured polymer assemblies housing an embedded passive NFC inlay. Exposure to high heat (such as hot vehicles, direct prolonged high temperatures, irons, or clothes dryers), harsh chemicals, severe impact, bending, or chewing can deform the enclosure and permanently destroy NFC functionality.
+7. 公開プロフィールの露出、写真および住所自動補完のリスク
+(a) 無制限の公開アクセス：お客様は、プロフィールを有効化することにより、提出されたすべての項目（写真、氏名、緊急連絡先電話番号、地域、ケアに関するメモを含む）が公開ウェブURLに掲載され、ログイン、パスワード、または本人確認なしで、タグをタップするかURLを入手した誰でも閲覧可能になることを明確に理解し同意します。
+(b) 身体的安全および悪用のリスク：児童や支援が必要な成人の識別情報や写真を公開することには、写真の無断複製・再配布、ソーシャルエンジニアリング、フィッシング、嫌がらせ、ストーキング、悪意ある第三者による悪用などの現実的なリスクが伴います。どの程度の情報を掲載するか（例：自宅の番地やフルネームを省くなど）を決定する責任はお客様のみにあり、公開表示に伴うプライバシーおよび安全上のリスクを100%明示的に引き受けます。
+(c) 住所自動補完とユーザーによる確認：住所または都市名の自動補完機能は、第三者の地図データを用いて入力の便宜を図るためのみに提供されており、不正確、古い、または一致しない情報を入力する可能性があります。有効化の前後において、提出データのすべての文字を確認する責任はお客様のみが負います。
+(d) 写真のアップロードおよびクラウドストレージ：アップロードされた写真は、プロフィールにリンクされた第三者のクラウドストレージ基盤に保存されます。Contreras Designs LLC は、第三者のキャッシュ、検索エンジン、または過去にプロフィールを閲覧もしくはスクリーンショット保存した発見者の端末からの削除を保証しません。
 
-9. NO GUARANTEE OF REUNIFICATION & EXPRESS ASSUMPTION OF ALL RISKS
-Project Compass is strictly a supplemental, passive identification aid. Neither Contreras Designs LLC nor any related party guarantees that a missing or disoriented individual will be located, recognized as needing help, scanned by a Finder, assisted safely, or reunified within any timeframe—or at all. YOU KNOWINGLY, VOLUNTARILY, AND EXPRESSLY ASSUME ALL RISKS ASSOCIATED WITH WANDERING, ELOPEMENT, DISAPPEARANCE, ABDUCTION, INJURY, MEDICAL CRISIS, DEATH, DELAYED REUNIFICATION, FINDER INACTION, FINDER MISCONDUCT, HARDWARE FAILURE, SCAN FAILURE, ALERT FAILURE, OR RELIANCE ON THIS PRODUCT OR SOFTWARE.
+8. 物理的ハードウェアの安全性、装着時の危険および素材の取り扱い
+(a) 窒息、誤飲および口腔行動の危険：小さな部品を含みます。ハードウェアタグ、筐体、およびゴム製保持バンドは、特に乳幼児や、自閉症、認知症、アルツハイマー病、異食症、または物を噛む習慣のある方にとって重大な窒息および誤飲の危険を伴います。装着していないタグは常に児童や支援が必要な方の手の届かない場所に保管してください。
+(b) 装着、絡まりおよび皮膚接触のリスク：特定の着用者に対し、衣類、履物、リストバンド、バッグ、またはアクセサリーへタグを安全に取り付けられるかどうか、およびその取り付け方法を判断する責任はお客様のみが負います。絞扼、絡まり、締め付け、挟み込み、または血流阻害の危険を生じる方法でタグを取り付けないでください。皮膚の刺激、発赤、またはアレルギー反応が生じた場合は直ちに使用を中止してください。
+(c) 日常点検の義務：お客様は毎日および外出前に、タグ、筐体、および取り付け機構を点検する必要があります。ひび割れ、剥離、劣化、緩み、噛み跡、浸水、または構造的損傷の兆候が認められた場合は、直ちに使用を中止してください。
+(d) ポリマーおよび環境上の制限：タグの筐体は、パッシブNFCインレイを内蔵した精密成形ポリマー部品です。高温（炎天下の車内、長時間の高温環境、アイロン、衣類乾燥機など）、強力な化学薬品、強い衝撃、曲げ、または咀嚼にさらされると、筐体が変形しNFC機能が永久に失われる可能性があります。
 
-10. THIRD-PARTY CLOUD INFRASTRUCTURE, QUOTAS & RIGHT TO MODIFY OR HAND OFF
-The web application, static front-end hosting, serverless scripts, spreadsheet databases, image storage, address autofill, and email dispatch rely entirely on third-party cloud providers outside Contreras Designs LLC's ownership or operational control. Contreras Designs LLC makes NO promise of continuous uptime, backward compatibility, data integrity, cybersecurity against third-party breaches, or perpetual hosting. Contreras Designs LLC reserves the absolute right at any time, without prior notice or liability to you, to modify, rate-limit, suspend, wipe pilot data, discontinue services, or transfer complete administrative control of the software, code, or database to the Brand Operator or another entity.
+9. 再会の非保証およびすべてのリスクの明示的引き受け
+Project Compass は、厳格に補助的かつ受動的な身元確認支援ツールです。Contreras Designs LLC およびいかなる関係者も、行方不明または見当識を失った方が発見されること、支援が必要であると認識されること、発見者によってスキャンされること、安全に保護されること、または特定の時間内（あるいはそもそも）に再会できることを保証しません。お客様は、徘徊、飛び出し、行方不明、誘拐、負傷、医療危機、死亡、再会の遅延、発見者の不作為または不正行為、ハードウェア故障、スキャン失敗、通知失敗、または本製品もしくはソフトウェアへの依拠に関連するすべてのリスクを、認識のうえ自発的かつ明示的に引き受けます。
 
-11. CONSPICUOUS DISCLAIMER OF ALL WARRANTIES ("AS IS" / "WITH ALL FAULTS")
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ALL HARDWARE, TAGS, WEARABLE ATTACHMENTS, EMBEDDED NFC INLAYS, WEB APPLICATIONS, SCRIPTS, DATABASES, TRANSLATIONS, AND RELATED SERVICES DESIGNED, MANUFACTURED, OR PROVIDED BY CONTRERAS DESIGNS LLC ARE PROVIDED STRICTLY "AS IS," "WHERE IS," AND "AS AVAILABLE," WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY KIND. CONTRERAS DESIGNS LLC EXPRESSLY DISCLAIMS ALL EXPRESS, IMPLIED, AND STATUTORY WARRANTIES, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, SAFETY, RELIABILITY, ACCURACY, TITLE, NON-INFRINGEMENT, QUIET ENJOYMENT, DATA SECURITY, AND UNINTERRUPTED OR ERROR-FREE OPERATION. NO ORAL OR WRITTEN REPRESENTATION BY THE BRAND OPERATOR OR ANY THIRD PARTY SHALL CREATE ANY WARRANTY BY CONTRERAS DESIGNS LLC.
+10. 第三者クラウド基盤、利用上限および変更・移管の権利
+本ウェブアプリケーション、静的フロントエンドホスティング、サーバーレススクリプト、スプレッドシートデータベース、画像ストレージ、住所自動補完、およびメール配信は、すべて Contreras Designs LLC の所有または運営管理下にない第三者クラウドプロバイダーに全面的に依存しています。Contreras Designs LLC は、継続的な稼働時間、後方互換性、データの完全性、第三者からの情報漏洩に対するサイバーセキュリティ、または永続的なホスティングを一切約束しません。Contreras Designs LLC は、事前通知なくかつお客様に対して一切の責任を負うことなく、いつでもサービスの変更、レート制限、一時停止、パイロットデータの消去、サービス終了、またはソフトウェア、コード、もしくはデータベースの完全な管理権限をブランド運営者または他の事業体へ移管する絶対的権利を留保します。
 
-12. CONSPICUOUS RELEASE, EXPRESS NEGLIGENCE WAIVER & LIMITATION OF LIABILITY
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW:
-(a) TOTAL EXCLUSION OF DAMAGES: IN NO EVENT SHALL CONTRERAS DESIGNS LLC, ITS MEMBERS, MANAGERS, OFFICERS, ENGINEERS, CONTRACTORS, LICENSORS, OR SUPPLIERS BE LIABLE TO YOU, ANY RECIPIENT, OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES OF ANY KIND—INCLUDING WITHOUT LIMITATION PERSONAL INJURY, BODILY HARM, WRONGFUL DEATH, WANDERING, ELOPEMENT, ABDUCTION, DELAYED OR FAILED REUNIFICATION, MEDICAL OR EMERGENCY EXPENSES, EMOTIONAL DISTRESS, LOSS OF CONSORTIUM, PRIVACY INVASION, IDENTITY THEFT, UNAUTHORIZED USE OF PUBLIC PROFILE DATA OR PHOTOS, SOFTWARE OR SCRIPT OUTAGES, MISSED OR INACCURATE IP SCAN ALERTS, TRANSLATION ERRORS, OR HARDWARE MALFUNCTION—WHETHER ARISING IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, STATUTE, OR EQUITY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-(b) EXPRESS NEGLIGENCE RELEASE (TEXAS EXPRESS NEGLIGENCE DOCTRINE): TO THE FULLEST EXTENT PERMITTED BY TEXAS LAW, YOU EXPRESSLY RELEASE, WAIVE, AND DISCHARGE CONTRERAS DESIGNS LLC FROM ANY AND ALL CLAIMS, DEMANDS, AND CAUSES OF ACTION ALLEGING ORDINARY NEGLIGENCE, DESIGN NEGLIGENCE, MANUFACTURING TOLERANCE NEGLIGENCE, SOFTWARE OR SCRIPTING NEGLIGENCE, TRANSLATION NEGLIGENCE, OR DATA-HANDLING NEGLIGENCE BY CONTRERAS DESIGNS LLC IN CONNECTION WITH THIS HARDWARE OR SOFTWARE.
-(c) ZERO-DOLLAR MAXIMUM LIABILITY CAP & FALLBACK CEILING: BECAUSE CONTRERAS DESIGNS LLC ACTS SOLELY AS AN INDEPENDENT ODM AND RECEIVES NO DIRECT RETAIL PAYMENT FROM YOU, CONTRERAS DESIGNS LLC'S TOTAL CUMULATIVE LIABILITY FOR ALL CLAIMS COMBINED ARISING OUT OF OR RELATING TO THIS AGREEMENT, THE HARDWARE, OR THE SOFTWARE SHALL BE ZERO DOLLARS ($0.00). IF A COURT OR ARBITRATOR OF COMPETENT JURISDICTION HOLDS THAT A $0.00 CAP IS UNENFORCEABLE, CONTRERAS DESIGNS LLC'S TOTAL AGGREGATE LIABILITY SHALL IN NO EVENT EXCEED THE LESSER OF TEN DOLLARS ($10.00) OR THE WHOLESALE UNIT FEE ACTUALLY RECEIVED BY CONTRERAS DESIGNS LLC FROM THE BRAND OPERATOR FOR THE SINGLE SPECIFIC TAG GIVING RISE TO THE CLAIM.
+11. すべての保証の明確な否認（「現状有姿」／「あらゆる瑕疵を含む」）
+適用法により許容される最大限の範囲において、CONTRERAS DESIGNS LLC が設計、製造、または提供するすべてのハードウェア、タグ、装着具、内蔵NFCインレイ、ウェブアプリケーション、スクリプト、データベース、翻訳、および関連サービスは、厳格に「現状有姿（AS IS）」、「現状の場所（WHERE IS）」、および「提供可能な範囲（AS AVAILABLE）」で、あらゆる瑕疵を含み、いかなる種類の保証もなく提供されます。CONTRERAS DESIGNS LLC は、商品性、特定目的適合性、安全性、信頼性、正確性、権原、非侵害、平穏享有、データセキュリティ、および中断またはエラーのない動作に関する黙示的保証を含むがこれらに限定されない、すべての明示的、黙示的、および法定の保証を明示的に否認します。ブランド運営者または第三者による口頭または書面のいかなる表明も、CONTRERAS DESIGNS LLC に対する保証を生じさせるものではありません。
 
-13. BROAD INDEMNIFICATION, DEFENSE & THIRD-PARTY/FAMILY CLAIMS
-YOU AGREE TO DEFEND, INDEMNIFY, AND HOLD HARMLESS CONTRERAS DESIGNS LLC AND ITS MEMBERS, MANAGERS, OFFICERS, ENGINEERS, CONTRACTORS, AND SUPPLIERS FROM AND AGAINST ANY AND ALL CLAIMS, DEMANDS, LAWSUITS, INVESTIGATIONS, REGULATORY ACTIONS, DAMAGES, SETTLEMENTS, LOSSES, LIABILITIES, AND EXPENSES (INCLUDING REASONABLE ATTORNEYS' FEES AND COURT COSTS) BROUGHT BY ANY PARTY—INCLUDING WITHOUT LIMITATION CLAIMS BROUGHT BY OR ON BEHALF OF THE RECIPIENT, A NON-SIGNING PARENT, SPOUSE, FAMILY MEMBER, GUARDIAN, ESTATE, FINDER, CARE FACILITY, OR GOVERNMENT AGENCY—ARISING OUT OF OR RELATING TO: (a) YOUR MISUSE, MODIFICATION, OR IMPROPER ATTACHMENT OF THE HARDWARE; (b) YOUR FAILURE TO FOLLOW THE SAFETY, CHOKING, WEARABLE, OR INSPECTION WARNINGS IN SECTION 8; (c) YOUR BREACH OF THE LEGAL AUTHORITY OR GUARDIANSHIP WARRANTIES IN SECTION 6; (d) INACCURATE, UNAUTHORIZED, OR SENSITIVE INFORMATION OR PHOTOS YOU UPLOAD; (e) ANY PERSONAL INJURY, WANDERING, OR REUNIFICATION DISPUTE INVOLVING THE RECIPIENT; OR (f) YOUR BREACH OF THIS AGREEMENT.
+12. 明確な責任免除、明示的過失免責および責任の制限
+適用法により許容される最大限の範囲において：
+(a) 損害賠償の全面免除：いかなる場合においても、CONTRERAS DESIGNS LLC ならびにその社員、管理者、役員、エンジニア、請負業者、ライセンサー、またはサプライヤーは、契約、不法行為（過失を含む）、厳格責任、制定法、または衡平法のいずれに基づくかにかかわらず、また当該損害の可能性を知らされていた場合であっても、お客様、着用者、または第三者に対し、人身傷害、身体的損害、不法死亡、徘徊、飛び出し、誘拐、再会の遅延または失敗、医療・緊急費用、精神的苦痛、配偶者権の喪失、プライバシー侵害、個人情報の盗用、公開プロフィールデータまたは写真の無断使用、ソフトウェアまたはスクリプトの停止、IPスキャン通知の未達または不正確さ、翻訳エラー、あるいはハードウェアの不具合を含むがこれらに限定されない、いかなる直接的、間接的、付随的、特別、結果的、懲罰的、または制裁的損害についても一切責任を負いません。
+(b) 明示的過失免責（テキサス州明示的過失法理）：テキサス州法により許容される最大限の範囲において、お客様は、本ハードウェアまたはソフトウェアに関連する CONTRERAS DESIGNS LLC の通常過失、設計上の過失、製造公差上の過失、ソフトウェアまたはスクリプト上の過失、翻訳上の過失、またはデータ処理上の過失を主張する一切の請求、要求、および訴因から CONTRERAS DESIGNS LLC を明示的に免除、放棄、および解放します。
+(c) 0ドルの上限責任および代替上限：CONTRERAS DESIGNS LLC は独立したODMとしてのみ行動し、お客様から直接の小売代金を受領していないため、本契約、本ハードウェア、または本ソフトウェアに起因または関連するすべての請求を合算した CONTRERAS DESIGNS LLC の総累積責任は、ゼロドル（$0.00）とします。管轄権を有する裁判所または仲裁人が $0.00 の上限を執行不能と判断した場合であっても、CONTRERAS DESIGNS LLC の総累積責任はいかなる場合も、10ドル（$10.00）または請求の原因となった特定のタグ1個につき CONTRERAS DESIGNS LLC がブランド運営者から実際に受領した卸売単価のいずれか低い金額を超えないものとします。
 
-14. INTELLECTUAL PROPERTY, PATENT PENDING & ANTI-REVERSE-ENGINEERING
-All hardware mechanical designs, multi-layer embedded-NFC enclosures, elastic retention mechanisms, CAD geometries, source code, scripts, database architectures, and workflows created by Contreras Designs LLC are proprietary intellectual property protected by copyright, trade secret, and U.S. Patent Pending rights. You agree not to reverse engineer, decompile, disassemble, scrape, copy, or commercially replicate any Contreras Designs LLC hardware or software without express prior written license from Contreras Designs LLC.
+13. 広範な補償、防御および第三者・家族からの請求
+お客様は、着用者本人またはその代理人、署名していない親権者、配偶者、家族、後見人、遺産財団、発見者、介護施設、または政府機関によるものを含むがこれらに限定されない、いかなる当事者から提起された一切の請求、要求、訴訟、調査、規制措置、損害賠償、和解金、損失、責任、および費用（合理的な弁護士費用および裁判費用を含む）であって、以下に起因または関連するものについて、CONTRERAS DESIGNS LLC ならびにその社員、管理者、役員、エンジニア、請負業者、およびサプライヤーを防御し、補償し、免責することに同意します：(a) お客様によるハードウェアの誤用、改造、または不適切な取り付け；(b) 第8条に定める安全、窒息、装着、または点検に関する警告の不遵守；(c) 第6条に定める法的権限または後見権の保証違反；(d) お客様がアップロードした不正確、無許可、または機微な情報もしくは写真；(e) 着用者に関わる人身傷害、徘徊、または再会に関する紛争；または (f) お客様による本契約違反。
 
-15. MANDATORY BINDING INDIVIDUAL ARBITRATION, CLASS ACTION WAIVER & JURY WAIVER
-PLEASE READ THIS SECTION CAREFULLY — IT SUBSTANTIALLY AFFECTS YOUR LEGAL RIGHTS.
-(a) Binding Arbitration: Except for qualifying individual claims brought in small claims court, any dispute, claim, or controversy between you and Contreras Designs LLC arising out of or relating to this Agreement, the hardware, or the software—including threshold questions of arbitrability—shall be resolved exclusively through final and binding individual arbitration administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules, governed by the Federal Arbitration Act (9 U.S.C. § 1 et seq.). Arbitration shall be conducted remotely via video/document submission or in Cameron County, Texas.
-(b) Class Action, Representative & Jury Waiver: YOU AND CONTRERAS DESIGNS LLC AGREE THAT ALL CLAIMS MUST BE BROUGHT SOLELY IN EACH PARTY'S INDIVIDUAL CAPACITY AND NOT AS A PLAINTIFF, CLASS REPRESENTATIVE, OR CLASS MEMBER IN ANY PURPORTED CLASS, COLLECTIVE, CONSOLIDATED, OR REPRESENTATIVE PROCEEDING. BOTH PARTIES EXPRESSLY WAIVE ANY CONSTITUTIONAL OR STATUTORY RIGHT TO A TRIAL BY JURY.
-(c) 30-Day Opt-Out Window: You may opt out of this arbitration agreement within thirty (30) days after first activating your tag by emailing [legal@DesignedInTX.com] with the subject line "Project Compass Arbitration Opt-Out" and including your full legal name, tag serial ID, and an unambiguous statement opting out of arbitration. Opting out of arbitration does not affect any other provision of this Agreement.
+14. 知的財産権、特許出願中およびリバースエンジニアリングの禁止
+Contreras Designs LLC が作成したすべてのハードウェア機械設計、多層埋め込みNFC筐体、弾性保持機構、CADジオメトリ、ソースコード、スクリプト、データベース構造、およびワークフローは、著作権、営業秘密、および米国特許出願中（U.S. Patent Pending）の権利により保護された専有の知的財産です。お客様は、Contreras Designs LLC の事前の明示的な書面による許諾なく、Contreras Designs LLC のハードウェアまたはソフトウェアのリバースエンジニアリング、逆コンパイル、逆アセンブル、スクレイピング、複製、または商業的模倣を行わないことに同意します。
 
-16. GOVERNING LAW, EXCLUSIVE VENUE, TIME LIMIT & MISCELLANEOUS
-(a) Governing Law & Venue: This Agreement is governed by the laws of the State of Texas, excluding conflict-of-law principles. For any claim not subject to arbitration (or if you timely opt out), you consent to the exclusive personal jurisdiction and venue of the state and federal courts sitting in Cameron County, Texas.
-(b) Two-Year Contractual Limitations Period: To the maximum extent permitted by Texas law (including Tex. Civ. Prac. & Rem. Code § 16.070), any claim or cause of action against Contreras Designs LLC must be commenced within two (2) years after the cause of action accrues, or it is permanently barred.
-(c) Force Majeure: Contreras Designs LLC shall not be liable for any failure or delay resulting from causes beyond its reasonable control, including internet outages, third-party cloud failures, natural disasters, carrier disruptions, or governmental actions.
-(d) Severability, Survival & Entire Agreement: If any clause is held invalid or unenforceable, it shall be narrowed to the minimum extent required to preserve enforceability (or severed if impossible), leaving all other clauses in full force. Sections 1 through 16 survive deactivation, deletion, or discontinuation of the tag or software. This Agreement constitutes the entire contract between you and Contreras Designs LLC regarding Project Compass and supersedes all prior discussions.
+15. 拘束力のある個別仲裁、集団訴訟の放棄および陪審裁判の放棄
+本条項を注意深くお読みください — お客様の法的権利に重大な影響を及ぼします。
+(a) 拘束力のある仲裁：少額裁判所に提起される適格な個別請求を除き、本契約、本ハードウェア、または本ソフトウェアに起因または関連するお客様と Contreras Designs LLC との間のあらゆる紛争、請求、または論争（仲裁可能性の前提問題を含む）は、連邦仲裁法（9 U.S.C. § 1 et seq.）に準拠し、米国仲裁協会（AAA）の消費者仲裁規則に基づき管理される最終的かつ拘束力のある個別仲裁のみによって解決されます。仲裁は、ビデオ／書面提出によるリモート方式、またはテキサス州キャメロン郡（Cameron County, Texas）にて実施されます。
+(b) 集団訴訟、代表訴訟および陪審裁判の放棄：お客様および CONTRERAS DESIGNS LLC は、すべての請求を各当事者の個人としての資格のみにおいて提起するものとし、集団訴訟、集合訴訟、併合訴訟、または代表訴訟の原告、クラス代表、またはクラス構成員として提起しないことに同意します。両当事者は、憲法上または制定法上の陪審裁判を受ける権利を明示的に放棄します。
+(c) 30日間のオプトアウト期間：お客様は、タグを最初に有効化してから30日以内に、件名を「Project Compass Arbitration Opt-Out」とし、お客様の法定フルネーム、タグのシリアルID、および仲裁から離脱する旨の明確な意思表示を記載したメールを [legal@DesignedInTX.com] 宛に送信することにより、本仲裁合意から離脱（オプトアウト）することができます。仲裁からの離脱は、本契約の他の条項に影響を与えません。
 
-Legal Notices Only (Independent ODM — Not Customer or Emergency Support):
+16. 準拠法、専属管轄、出訴期限および雑則
+(a) 準拠法および管轄：本契約は、法の抵触に関する原則を除き、テキサス州法に準拠します。仲裁の対象とならない請求（または期限内にオプトアウトした場合）については、テキサス州キャメロン郡（Cameron County, Texas）に所在する州裁判所および連邦裁判所の専属的対人管轄権および裁判籍に同意するものとします。
+(b) 2年間の契約上の出訴期限：テキサス州法（Tex. Civ. Prac. & Rem. Code § 16.070 を含む）で許容される最大限の範囲において、Contreras Designs LLC に対するいかなる請求または訴因も、訴因発生から2年以内に提起されなければならず、これを過ぎた場合は永久に消滅します。
+(c) 不可抗力：Contreras Designs LLC は、インターネット障害、第三者クラウド障害、天災、通信事業者の障害、または政府措置など、合理的な支配を超える事由による不履行または遅延について一切責任を負いません。
+(d) 分離可能性、存続性および完全合意：いずれかの条項が無効または執行不能と判断された場合、当該条項は執行可能性を維持するために必要な最小限の範囲に縮小され（不可能な場合は分離され）、他のすべての条項は完全に有効のまま存続します。第1条から第16条は、タグまたはソフトウェアの無効化、削除、または提供終了後も存続します。本契約は Project Compass に関するお客様と Contreras Designs LLC との間の完全な合意を構成し、事前のすべての協議に優先します。
+
+法的通知専用（独立ODM — カスタマーサポートや緊急窓口ではありません）：
 Contreras Designs LLC | Brownsville, Texas | [legal@DesignedInTX.com]
-For program support, account requests, or returns, contact [Brand Operator / CareTap].
+プログラムサポート、アカウントに関するご要望、または返品については、[Brand Operator / CareTap] までお問い合わせください。
