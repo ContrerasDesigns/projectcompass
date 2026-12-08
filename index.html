@@ -50,6 +50,25 @@
       .photo-upload-btn:active { transform: scale(0.98); }
       .photo-upload-btn.has-photo { background-color: #f4f7f6; border: 1px solid #ccc; font-size: 1rem; padding: 12px 18px; }
 
+      /* Clickwrap Consent Gate Box */
+      .consent-box { background: #f8f9fa; border: 1px solid #d6dde6; border-radius: 10px; padding: 14px; margin-bottom: 18px; text-align: start; display: flex; flex-direction: column; gap: 12px; }
+      .consent-item { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 0.88rem; line-height: 1.45; color: #222; }
+      .consent-item input[type="checkbox"] { margin-top: 3px; transform: scale(1.25); flex-shrink: 0; cursor: pointer; accent-color: var(--primary-blue); }
+      .consent-link { color: var(--primary-blue); text-decoration: underline; font-weight: 700; cursor: pointer; }
+      .consent-link:hover { color: #0056b3; }
+
+      /* Scrollable Legal Agreement Modal */
+      .legal-modal-card { background: #ffffff; border-radius: 14px; max-width: 560px; width: 92%; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 10px 35px rgba(0,0,0,0.3); overflow: hidden; text-align: left; }
+      .legal-modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; background: var(--primary-dark); color: #ffffff; flex-shrink: 0; }
+      .legal-modal-header h3 { margin: 0; font-size: 1.02rem; line-height: 1.3; font-weight: 700; color: #ffffff; }
+      .legal-modal-x { background: transparent; border: none; color: #ffffff; font-size: 1.7rem; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+      .legal-modal-x:hover { background: rgba(255,255,255,0.15); }
+      .legal-modal-body { padding: 18px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; font-size: 0.86rem; line-height: 1.55; color: #1c2430; background: #ffffff; }
+      .legal-text-verbatim { white-space: pre-wrap; word-wrap: break-word; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+      .legal-modal-footer { padding: 12px 20px; background: #f4f7f6; border-top: 1px solid #e0e0e0; flex-shrink: 0; }
+      .legal-close-btn { width: 100%; padding: 13px; background: var(--primary-blue); color: #ffffff; border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+      .legal-close-btn:hover { background: #0056b3; }
+
       .step { display: none; animation: fadeIn 0.4s ease-in-out; position: relative; }
       .step.active { display: block; }
 
@@ -365,13 +384,27 @@
           </div>
         </div>
 
-        <!-- Step 14: Final Save & Activate -->
+        <!-- Step 14: Final Save & Activate + Clickwrap Consent Gate -->
         <div class="step" id="step-14">
           <h1 data-i18n="step14Title">All Set!</h1>
-          <p style="margin-bottom: 24px; font-size: 1.1rem; color: #444;" data-i18n="step14Hint">You've completed all the steps. Click below to securely save and activate this Project Compass profile.</p>
+          <p style="margin-bottom: 18px; font-size: 1.05rem; color: #444;" data-i18n="step14Hint">You've completed all the steps. Click below to securely save and activate this Project Compass profile.</p>
+
+          <div class="consent-box">
+            <label class="consent-item">
+              <input type="checkbox" id="chkAuthority" onchange="validateStep(14)">
+              <span data-i18n="consentAuthority">Authority &amp; Public Data Consent: I confirm I am at least 18 years old and am the lawful parent, legal guardian, conservator, or authorized representative of the Recipient, and I consent to making this profile publicly viewable when scanned.</span>
+            </label>
+            <label class="consent-item">
+              <input type="checkbox" id="chkOdmTerms" onchange="validateStep(14)">
+              <span>
+                <span data-i18n="consentOdmPre">Contreras Designs LLC ODM Release: I have read and agree to the </span><a href="#" class="consent-link" onclick="openOdmModal(event)" data-i18n="consentOdmLink">Contreras Designs LLC Project Compass ODM Hardware, Software &amp; Liability Release (CD-PC-1.0)</a><span data-i18n="consentOdmPost">, including non-medical/non-911 disclaimers, passive NFC &amp; IP-alert limits, express negligence release, binding arbitration, and class action waiver.</span>
+              </span>
+            </label>
+          </div>
+
           <div class="nav-buttons">
             <button class="back-btn" type="button" onclick="prevStep()" data-i18n="back">Back</button>
-            <button type="button" id="submitBtn" onclick="submitForm()" data-i18n="saveActivate">Save Profile &amp; Activate</button>
+            <button type="button" id="submitBtn" onclick="submitForm()" disabled data-i18n="saveActivate">Save Profile &amp; Activate</button>
           </div>
         </div>
       </form>
@@ -422,6 +455,113 @@
       </div>
     </div>
 
+    <!-- Scrollable ODM Legal Agreement Modal (ENGLISH CONTROLS - ALWAYS LTR) -->
+    <div id="odmModal" class="modal-overlay" dir="ltr" onclick="handleOdmBackdropClick(event)">
+      <div class="legal-modal-card" role="dialog" aria-modal="true" aria-labelledby="odmModalTitle">
+        <div class="legal-modal-header">
+          <h3 id="odmModalTitle">Contreras Designs LLC ODM Release (CD-PC-1.0)</h3>
+          <button type="button" class="legal-modal-x" aria-label="Close" onclick="closeOdmModal()">&times;</button>
+        </div>
+        <div class="legal-modal-body">
+          <div class="legal-text-verbatim">CONTRERAS DESIGNS LLC — PROJECT COMPASS ODM HARDWARE, SOFTWARE &amp; LIABILITY RELEASE
+Effective Date: December 2026 | Version: CD-PC-1.0
+
+IMPORTANT LEGAL NOTICE — READ EVERY SECTION CAREFULLY BEFORE ACTIVATING, TESTING, OR USING THIS HARDWARE OR WEB APPLICATION.
+THIS AGREEMENT CONTAINS:
+- AN ACKNOWLEDGMENT THAT THIS PRODUCT IS NOT A MEDICAL DEVICE, NOT AN EMERGENCY 911 SERVICE, AND NOT HIPAA-COMPLIANT;
+- MANDATORY REPRESENTATIONS OF LEGAL GUARDIANSHIP AND AUTHORITY OVER A MINOR OR DEPENDENT ADULT;
+- EXPLICIT DISCLAIMERS REGARDING PASSIVE NFC, IP-BASED SCAN ALERTS, TRANSLATIONS, AND PUBLIC DATA EXPOSURE;
+- AN EXPRESS ASSUMPTION OF ALL RISKS, INCLUDING WANDERING, INJURY, OR NON-REUNIFICATION;
+- A CONSPICUOUS DISCLAIMER OF ALL WARRANTIES, AN EXPRESS NEGLIGENCE RELEASE, AND A $0.00 LIABILITY CAP; AND
+- A MANDATORY BINDING INDIVIDUAL ARBITRATION CLAUSE, CLASS ACTION WAIVER, AND JURY TRIAL WAIVER.
+
+BY CHECKING THE ACCEPTANCE BOX AND ACTIVATING, CONFIGURING, OR USING THIS TAG OR WEB APPLICATION, YOU ("USER" OR "CAREGIVER") ENTER INTO A LEGALLY BINDING CONTRACT WITH CONTRERAS DESIGNS LLC, A TEXAS LIMITED LIABILITY COMPANY ("CONTRERAS DESIGNS," "ODM," "WE," OR "US"). IF YOU DO NOT AGREE TO EVERY TERM BELOW, DO NOT ACTIVATE, WEAR, ATTACH, OR USE THIS PRODUCT OR SOFTWARE.
+
+1. INDEPENDENT ODM &amp; DEVELOPER STATUS (COMPLETE CORPORATE SEPARATION)
+Contreras Designs LLC is strictly an independent Original Design Manufacturer (ODM), contract hardware engineer, and software developer. [Brand Operator / CareTap] ("Brand Operator") is a completely separate legal entity that serves as the brand owner, marketer, program administrator, focus-group sponsor, and retail seller of record. Contreras Designs LLC is NOT a partner, joint venturer, co-founder, fiduciary, medical provider, care agency, agent, or retail co-seller with the Brand Operator. You expressly acknowledge that you have not relied upon—and Contreras Designs LLC is not bound by or liable for—any advertisements, presentations, verbal assurances, reunification statistics, safety claims, warranties, or refund policies made by the Brand Operator, its officers, or any third party.
+
+2. PROTOTYPE, BETA &amp; COMMERCIAL DEPLOYMENT SCOPE
+If you are accessing Project Compass as part of a focus group, pilot program, evaluation, or beta test, you acknowledge that the hardware and software are experimental, pre-commercial prototypes that may contain bugs, incomplete features, activation lockouts, or unexpected resets, and that test profiles may be wiped or deactivated at any time without notice. Whether used in evaluation or commercial release, all disclaimers, releases, and liability caps in this Agreement apply in full force.
+
+3. NOT A MEDICAL DEVICE, NOT EMERGENCY SERVICES (911), &amp; NOT HIPAA-COMPLIANT
+(a) Not a Medical or Safety Device: This product and web application are NOT medical devices regulated or cleared by the U.S. Food and Drug Administration (FDA). They are not intended to diagnose, treat, cure, mitigate, monitor, or prevent any disease, disability, cognitive impairment, or medical emergency.
+(b) Not a Substitute for 911 or Supervision: This system does NOT contact 911, law enforcement, EMS, medical personnel, or emergency dispatchers. It is NEVER a substitute for active human supervision, physical security measures, door alarms, wander-management systems, professional caregiving, or standard emergency protocols. IN ANY MEDICAL OR MISSING-PERSON EMERGENCY, CALL 911 IMMEDIATELY.
+(c) No HIPAA Coverage: Contreras Designs LLC is NOT a "Covered Entity" or "Business Associate" under the Health Insurance Portability and Accountability Act (HIPAA) or the Texas Medical Records Privacy Act. Any medical conditions, diagnoses, behavioral notes, medications, allergies, or disability details you enter into a profile are VOLUNTARILY submitted by you for PUBLIC emergency display and are NOT protected health information maintained in a HIPAA-compliant medical record. Do NOT enter sensitive medical or personal data that you are unwilling to have publicly visible to any stranger who scans the tag.
+
+4. PASSIVE NFC LIMITATIONS, SCAN ALERTS &amp; IP GEOLOCATION DISCLAIMERS
+(a) No GPS, No Battery, No Active Tracking: Hardware tags utilize passive Near Field Communication (NFC) technology only. Tags contain NO battery, NO GPS receiver, NO cellular radio, NO Bluetooth beacon, and NO active tracking or continuous location-broadcasting capability. Viewing a profile requires a third party ("Finder") to physically notice the tag, know how to scan it, and hold a compatible, unlocked NFC-enabled smartphone within close proximity (typically 1 to 2 inches) while connected to an active cellular or Wi-Fi network. Thick phone cases, metal objects, improper antenna placement, disabled phone NFC settings, or poor signal may completely prevent scanning.
+(b) IP-Based Scan Alert Limitations &amp; Cooldown Throttling: If scan-notification emails are enabled, you expressly acknowledge and accept that:
+  (i) Approximate IP Location Only: Any location estimate derived from a Finder's IP address is inherently imprecise and frequently reflects a cellular carrier gateway, regional hub, VPN exit node, or internet service provider located miles—or entire cities—away from the actual scan site. Never rely on IP-derived location estimates as verified GPS coordinates.
+  (ii) Cooldown &amp; Rate Suppression: To prevent abuse and server overload, scan alerts are subject to automated cooldown intervals (such as a one-minute suppression window) and third-party daily email quotas. Rapid repeat scans or scans exceeding third-party quotas will NOT trigger alerts.
+  (iii) No Guaranteed Delivery: Email notifications depend on third-party scripts, relays, and recipient mail servers. Alerts may be delayed, dropped, bounced, or routed to spam folders without warning. Contreras Designs LLC makes ZERO guarantee that you will receive any scan alert or receive it in time to act.
+(c) Activation Gating &amp; Refresh Behavior: Profile setup, availability gating, and post-submission screen redirection rely on automated state checks. Reloading, closing, or interrupting the browser during setup may result in an incomplete or locked profile. You are solely responsible for physically tapping and verifying the live profile immediately after setup to confirm accuracy and accessibility.
+
+5. MULTILINGUAL SETUP INTERFACE &amp; ENGLISH REVERSION DISCLAIMER
+The setup interface may offer translated prompts in multiple languages (including Spanish, Simplified Chinese, Traditional Chinese, Vietnamese, Arabic, French, Japanese, and Russian) solely as a convenience during initial configuration. Post-activation profiles automatically revert to and display primarily in English (or the exact text you typed). Translations may be machine-assisted and may contain inaccuracies, idioms, or ambiguities.
+(a) English Controls: The English version of this Agreement strictly governs your legal rights and obligations. By checking the acceptance box, you confirm that you either read and understand English or have independently obtained a trusted translation before agreeing.
+(b) No Liability for Translation or Communication Errors: Contreras Designs LLC disclaims all liability for any misunderstanding during setup, inaccurate translation of medical or de-escalation instructions, or inability of a Finder or first responder to read or comprehend the displayed profile language.
+
+6. LEGAL AUTHORITY, GUARDIANSHIP, MINORS (COPPA) &amp; VULNERABLE ADULTS
+By activating a profile for another person ("Recipient"), you represent, warrant, and covenant under penalty of material breach that:
+(a) Adult Status: You are at least eighteen (18) years of age and legally competent to enter into binding contracts. Minors under 18—and specifically children under 13—are strictly prohibited from creating, modifying, or consenting to profiles.
+(b) Lawful Authority: You are the Recipient's lawful parent with legal custody, court-appointed legal guardian, conservator, holder of a valid durable power of attorney, or the Recipient yourself (if a legally competent adult). You have full legal authority to upload the Recipient's photograph, identifying details, address, and behavioral or care notes and to bind yourself to this Agreement.
+(c) No Unauthorized Profiling: You will NOT use this system to track, profile, expose, stalk, harass, or publish information about any individual without lawful authority.
+
+7. PUBLIC PROFILE EXPOSURE, PHOTOS &amp; ADDRESS AUTOFILL RISKS
+(a) Unrestricted Public Access: You expressly understand and consent that activating a profile publishes all submitted fields—including photographs, names, emergency phone numbers, addresses, and care notes—to a publicly accessible web URL viewable WITHOUT login, password, or identity verification by anyone who taps the tag or obtains the URL.
+(b) Personal Safety &amp; Exploitation Risks: Publishing identifying information and photos of a child or vulnerable adult carries inherent real-world risks, including unauthorized photo copying or redistribution, social engineering, phishing, harassment, stalking, or bad-actor exploitation. You are solely responsible for deciding how much or how little information to include (for example, omitting home street addresses or full last names) and you expressly assume 100% of the privacy and safety risks associated with public display.
+(c) Address Autofill &amp; User Verification: Any address autocomplete or autofill feature is provided strictly for typing convenience using third-party mapping data and may populate inaccurate, outdated, or mismatched addresses. You are solely responsible for verifying every character of your submitted data before and after activation.
+(d) Photo Uploads &amp; Cloud Storage: Uploaded photographs are stored on third-party cloud storage infrastructure linked to the profile. Contreras Designs LLC does not guarantee deletion from third-party caches, search engines, or devices belonging to Finders who previously viewed or screenshotted the profile.
+
+8. PHYSICAL HARDWARE SAFETY, WEARABLE HAZARDS &amp; MATERIAL CARE
+(a) Choking, Ingestion &amp; Oral-Motor Hazard: Small parts. Hardware tags, housings, and elastic retention bands present severe choking and ingestion hazards—particularly for young children and for individuals with autism, dementia, Alzheimer's, pica, or oral-motor/chewing behaviors. Keep unattached tags away from children and vulnerable individuals at all times.
+(b) Wearable, Entrapment &amp; Skin-Contact Risks: You are solely responsible for determining whether and how a wearable tag can be safely attached to clothing, footwear, wristbands, bags, or accessories for the specific Recipient. Never attach tags in a manner that creates a strangulation, entanglement, ligature, pinching, or circulation-restriction hazard. Discontinue use immediately if skin irritation, redness, or allergic reaction occurs.
+(c) Mandatory Inspection Duty: You must inspect the tag, enclosure, and attachment mechanism daily and before every outing. Discontinue use immediately if the tag cracks, delaminates, weakens, loosens, or shows any sign of chewing, moisture intrusion, or structural damage.
+(d) Polymer &amp; Environmental Limits: Tag enclosures are precision-manufactured polymer assemblies housing an embedded passive NFC inlay. Exposure to high heat (such as hot vehicles, direct prolonged high temperatures, irons, or clothes dryers), harsh chemicals, severe impact, bending, or chewing can deform the enclosure and permanently destroy NFC functionality.
+
+9. NO GUARANTEE OF REUNIFICATION &amp; EXPRESS ASSUMPTION OF ALL RISKS
+Project Compass is strictly a supplemental, passive identification aid. Neither Contreras Designs LLC nor any related party guarantees that a missing or disoriented individual will be located, recognized as needing help, scanned by a Finder, assisted safely, or reunified within any timeframe—or at all. YOU KNOWINGLY, VOLUNTARILY, AND EXPRESSLY ASSUME ALL RISKS ASSOCIATED WITH WANDERING, ELOPEMENT, DISAPPEARANCE, ABDUCTION, INJURY, MEDICAL CRISIS, DEATH, DELAYED REUNIFICATION, FINDER INACTION, FINDER MISCONDUCT, HARDWARE FAILURE, SCAN FAILURE, ALERT FAILURE, OR RELIANCE ON THIS PRODUCT OR SOFTWARE.
+
+10. THIRD-PARTY CLOUD INFRASTRUCTURE, QUOTAS &amp; RIGHT TO MODIFY OR HAND OFF
+The web application, static front-end hosting, serverless scripts, spreadsheet databases, image storage, address autofill, and email dispatch rely entirely on third-party cloud providers outside Contreras Designs LLC's ownership or operational control. Contreras Designs LLC makes NO promise of continuous uptime, backward compatibility, data integrity, cybersecurity against third-party breaches, or perpetual hosting. Contreras Designs LLC reserves the absolute right at any time, without prior notice or liability to you, to modify, rate-limit, suspend, wipe pilot data, discontinue services, or transfer complete administrative control of the software, code, or database to the Brand Operator or another entity.
+
+11. CONSPICUOUS DISCLAIMER OF ALL WARRANTIES ("AS IS" / "WITH ALL FAULTS")
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ALL HARDWARE, TAGS, WEARABLE ATTACHMENTS, EMBEDDED NFC INLAYS, WEB APPLICATIONS, SCRIPTS, DATABASES, TRANSLATIONS, AND RELATED SERVICES DESIGNED, MANUFACTURED, OR PROVIDED BY CONTRERAS DESIGNS LLC ARE PROVIDED STRICTLY "AS IS," "WHERE IS," AND "AS AVAILABLE," WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY KIND. CONTRERAS DESIGNS LLC EXPRESSLY DISCLAIMS ALL EXPRESS, IMPLIED, AND STATUTORY WARRANTIES, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, SAFETY, RELIABILITY, ACCURACY, TITLE, NON-INFRINGEMENT, QUIET ENJOYMENT, DATA SECURITY, AND UNINTERRUPTED OR ERROR-FREE OPERATION. NO ORAL OR WRITTEN REPRESENTATION BY THE BRAND OPERATOR OR ANY THIRD PARTY SHALL CREATE ANY WARRANTY BY CONTRERAS DESIGNS LLC.
+
+12. CONSPICUOUS RELEASE, EXPRESS NEGLIGENCE WAIVER &amp; LIMITATION OF LIABILITY
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW:
+(a) TOTAL EXCLUSION OF DAMAGES: IN NO EVENT SHALL CONTRERAS DESIGNS LLC, ITS MEMBERS, MANAGERS, OFFICERS, ENGINEERS, CONTRACTORS, LICENSORS, OR SUPPLIERS BE LIABLE TO YOU, ANY RECIPIENT, OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES OF ANY KIND—INCLUDING WITHOUT LIMITATION PERSONAL INJURY, BODILY HARM, WRONGFUL DEATH, WANDERING, ELOPEMENT, ABDUCTION, DELAYED OR FAILED REUNIFICATION, MEDICAL OR EMERGENCY EXPENSES, EMOTIONAL DISTRESS, LOSS OF CONSORTIUM, PRIVACY INVASION, IDENTITY THEFT, UNAUTHORIZED USE OF PUBLIC PROFILE DATA OR PHOTOS, SOFTWARE OR SCRIPT OUTAGES, MISSED OR INACCURATE IP SCAN ALERTS, TRANSLATION ERRORS, OR HARDWARE MALFUNCTION—WHETHER ARISING IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, STATUTE, OR EQUITY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+(b) EXPRESS NEGLIGENCE RELEASE (TEXAS EXPRESS NEGLIGENCE DOCTRINE): TO THE FULLEST EXTENT PERMITTED BY TEXAS LAW, YOU EXPRESSLY RELEASE, WAIVE, AND DISCHARGE CONTRERAS DESIGNS LLC FROM ANY AND ALL CLAIMS, DEMANDS, AND CAUSES OF ACTION ALLEGING ORDINARY NEGLIGENCE, DESIGN NEGLIGENCE, MANUFACTURING TOLERANCE NEGLIGENCE, SOFTWARE OR SCRIPTING NEGLIGENCE, TRANSLATION NEGLIGENCE, OR DATA-HANDLING NEGLIGENCE BY CONTRERAS DESIGNS LLC IN CONNECTION WITH THIS HARDWARE OR SOFTWARE.
+(c) ZERO-DOLLAR MAXIMUM LIABILITY CAP &amp; FALLBACK CEILING: BECAUSE CONTRERAS DESIGNS LLC ACTS SOLELY AS AN INDEPENDENT ODM AND RECEIVES NO DIRECT RETAIL PAYMENT FROM YOU, CONTRERAS DESIGNS LLC'S TOTAL CUMULATIVE LIABILITY FOR ALL CLAIMS COMBINED ARISING OUT OF OR RELATING TO THIS AGREEMENT, THE HARDWARE, OR THE SOFTWARE SHALL BE ZERO DOLLARS ($0.00). IF A COURT OR ARBITRATOR OF COMPETENT JURISDICTION HOLDS THAT A $0.00 CAP IS UNENFORCEABLE, CONTRERAS DESIGNS LLC'S TOTAL AGGREGATE LIABILITY SHALL IN NO EVENT EXCEED THE LESSER OF TEN DOLLARS ($10.00) OR THE WHOLESALE UNIT FEE ACTUALLY RECEIVED BY CONTRERAS DESIGNS LLC FROM THE BRAND OPERATOR FOR THE SINGLE SPECIFIC TAG GIVING RISE TO THE CLAIM.
+
+13. BROAD INDEMNIFICATION, DEFENSE &amp; THIRD-PARTY/FAMILY CLAIMS
+YOU AGREE TO DEFEND, INDEMNIFY, AND HOLD HARMLESS CONTRERAS DESIGNS LLC AND ITS MEMBERS, MANAGERS, OFFICERS, ENGINEERS, CONTRACTORS, AND SUPPLIERS FROM AND AGAINST ANY AND ALL CLAIMS, DEMANDS, LAWSUITS, INVESTIGATIONS, REGULATORY ACTIONS, DAMAGES, SETTLEMENTS, LOSSES, LIABILITIES, AND EXPENSES (INCLUDING REASONABLE ATTORNEYS' FEES AND COURT COSTS) BROUGHT BY ANY PARTY—INCLUDING WITHOUT LIMITATION CLAIMS BROUGHT BY OR ON BEHALF OF THE RECIPIENT, A NON-SIGNING PARENT, SPOUSE, FAMILY MEMBER, GUARDIAN, ESTATE, FINDER, CARE FACILITY, OR GOVERNMENT AGENCY—ARISING OUT OF OR RELATING TO: (a) YOUR MISUSE, MODIFICATION, OR IMPROPER ATTACHMENT OF THE HARDWARE; (b) YOUR FAILURE TO FOLLOW THE SAFETY, CHOKING, WEARABLE, OR INSPECTION WARNINGS IN SECTION 8; (c) YOUR BREACH OF THE LEGAL AUTHORITY OR GUARDIANSHIP WARRANTIES IN SECTION 6; (d) INACCURATE, UNAUTHORIZED, OR SENSITIVE INFORMATION OR PHOTOS YOU UPLOAD; (e) ANY PERSONAL INJURY, WANDERING, OR REUNIFICATION DISPUTE INVOLVING THE RECIPIENT; OR (f) YOUR BREACH OF THIS AGREEMENT.
+
+14. INTELLECTUAL PROPERTY, PATENT PENDING &amp; ANTI-REVERSE-ENGINEERING
+All hardware mechanical designs, multi-layer embedded-NFC enclosures, elastic retention mechanisms, CAD geometries, source code, scripts, database architectures, and workflows created by Contreras Designs LLC are proprietary intellectual property protected by copyright, trade secret, and U.S. Patent Pending rights. You agree not to reverse engineer, decompile, disassemble, scrape, copy, or commercially replicate any Contreras Designs LLC hardware or software without express prior written license from Contreras Designs LLC.
+
+15. MANDATORY BINDING INDIVIDUAL ARBITRATION, CLASS ACTION WAIVER &amp; JURY WAIVER
+PLEASE READ THIS SECTION CAREFULLY — IT SUBSTANTIALLY AFFECTS YOUR LEGAL RIGHTS.
+(a) Binding Arbitration: Except for qualifying individual claims brought in small claims court, any dispute, claim, or controversy between you and Contreras Designs LLC arising out of or relating to this Agreement, the hardware, or the software—including threshold questions of arbitrability—shall be resolved exclusively through final and binding individual arbitration administered by the American Arbitration Association (AAA) under its Consumer Arbitration Rules, governed by the Federal Arbitration Act (9 U.S.C. § 1 et seq.). Arbitration shall be conducted remotely via video/document submission or in Cameron County, Texas.
+(b) Class Action, Representative &amp; Jury Waiver: YOU AND CONTRERAS DESIGNS LLC AGREE THAT ALL CLAIMS MUST BE BROUGHT SOLELY IN EACH PARTY'S INDIVIDUAL CAPACITY AND NOT AS A PLAINTIFF, CLASS REPRESENTATIVE, OR CLASS MEMBER IN ANY PURPORTED CLASS, COLLECTIVE, CONSOLIDATED, OR REPRESENTATIVE PROCEEDING. BOTH PARTIES EXPRESSLY WAIVE ANY CONSTITUTIONAL OR STATUTORY RIGHT TO A TRIAL BY JURY.
+(c) 30-Day Opt-Out Window: You may opt out of this arbitration agreement within thirty (30) days after first activating your tag by emailing [legal@DesignedInTX.com] with the subject line "Project Compass Arbitration Opt-Out" and including your full legal name, tag serial ID, and an unambiguous statement opting out of arbitration. Opting out of arbitration does not affect any other provision of this Agreement.
+
+16. GOVERNING LAW, EXCLUSIVE VENUE, TIME LIMIT &amp; MISCELLANEOUS
+(a) Governing Law &amp; Venue: This Agreement is governed by the laws of the State of Texas, excluding conflict-of-law principles. For any claim not subject to arbitration (or if you timely opt out), you consent to the exclusive personal jurisdiction and venue of the state and federal courts sitting in Cameron County, Texas.
+(b) Two-Year Contractual Limitations Period: To the maximum extent permitted by Texas law (including Tex. Civ. Prac. &amp; Rem. Code § 16.070), any claim or cause of action against Contreras Designs LLC must be commenced within two (2) years after the cause of action accrues, or it is permanently barred.
+(c) Force Majeure: Contreras Designs LLC shall not be liable for any failure or delay resulting from causes beyond its reasonable control, including internet outages, third-party cloud failures, natural disasters, carrier disruptions, or governmental actions.
+(d) Severability, Survival &amp; Entire Agreement: If any clause is held invalid or unenforceable, it shall be narrowed to the minimum extent required to preserve enforceability (or severed if impossible), leaving all other clauses in full force. Sections 1 through 16 survive deactivation, deletion, or discontinuation of the tag or software. This Agreement constitutes the entire contract between you and Contreras Designs LLC regarding Project Compass and supersedes all prior discussions.
+
+Legal Notices Only (Independent ODM — Not Customer or Emergency Support):
+Contreras Designs LLC | Brownsville, Texas | [legal@DesignedInTX.com]
+For program support, account requests, or returns, contact [Brand Operator / CareTap].</div>
+        </div>
+        <div class="legal-modal-footer">
+          <button type="button" id="odmCloseBtn" class="legal-close-btn" onclick="closeOdmModal()">Close</button>
+        </div>
+      </div>
+    </div>
+
     <script>
       const API_URL = "https://script.google.com/macros/s/AKfycbyJJBzMoxpDs_oyEA-GhUyPMsVUVbhUCDejrezV2UCuv_ABSnP4CXGzYgu8YPh_bxEP/exec";
 
@@ -438,6 +578,18 @@
       let currentStep = -1; // -1 = Language Selection Screen
       const totalSteps = 14;
       let selectedLang = 'en';
+
+      const SETUP_LANG_LABELS = {
+        en: 'en (English)',
+        es: 'es (Spanish)',
+        'zh-Hans': 'zh-Hans (Chinese Simplified)',
+        'zh-Hant': 'zh-Hant (Chinese Traditional)',
+        vi: 'vi (Vietnamese)',
+        ar: 'ar (Arabic)',
+        fr: 'fr (French)',
+        ja: 'ja (Japanese)',
+        ru: 'ru (Russian)'
+      };
 
       const TRANSLATIONS = {
         en: {
@@ -518,7 +670,12 @@
           step13Title: 'Backup Caregiver Phone',
           backupPhonePlaceholder: 'Enter backup phone...',
           step14Title: 'All Set!',
-          step14Hint: "You've completed all the steps. Click below to securely save and activate this Project Compass profile.",
+          step14Hint: "You've completed all the steps. Please review and accept both statements below to activate this Project Compass profile.",
+          consentAuthority: 'Authority & Public Data Consent: I confirm I am at least 18 years old and am the lawful parent, legal guardian, conservator, or authorized representative of the Recipient, and I consent to making this profile publicly viewable when scanned.',
+          consentOdmPre: 'Contreras Designs LLC ODM Release: I have read and agree to the ',
+          consentOdmLink: 'Contreras Designs LLC Project Compass ODM Hardware, Software & Liability Release (CD-PC-1.0)',
+          consentOdmPost: ', including non-medical/non-911 disclaimers, passive NFC & IP-alert limits, express negligence release, binding arbitration, and class action waiver.',
+          modalClose: 'Close',
           saveActivate: 'Save Profile & Activate',
           savingProfile: 'Saving Profile...'
         },
@@ -600,7 +757,12 @@
           step13Title: 'Teléfono del cuidador de respaldo',
           backupPhonePlaceholder: 'Ingrese teléfono de respaldo...',
           step14Title: '¡Todo listo!',
-          step14Hint: 'Ha completado todos los pasos. Haga clic abajo para guardar y activar de forma segura este perfil de Project Compass.',
+          step14Hint: 'Ha completado todos los pasos. Revise y acepte ambas declaraciones abajo para activar este perfil de Project Compass.',
+          consentAuthority: 'Autoridad y consentimiento de datos públicos: Confirmo que tengo al menos 18 años y que soy el padre/madre legal, tutor legal, curador o representante autorizado del Destinatario, y doy mi consentimiento para que este perfil sea visible públicamente al escanearse.',
+          consentOdmPre: 'Exención ODM de Contreras Designs LLC: He leído y acepto el ',
+          consentOdmLink: 'Contrato de Exención de Responsabilidad, Hardware y Software ODM de Project Compass de Contreras Designs LLC (CD-PC-1.0)',
+          consentOdmPost: ', incluidos los avisos de no ser un dispositivo médico ni servicio 911, los límites de NFC pasivo y alertas por IP, la exención expresa por negligencia, el arbitraje vinculante y la renuncia a demandas colectivas.',
+          modalClose: 'Cerrar',
           saveActivate: 'Guardar perfil y activar',
           savingProfile: 'Guardando perfil...'
         },
@@ -682,7 +844,12 @@
           step13Title: '备用照护人电话',
           backupPhonePlaceholder: '请输入备用电话号码...',
           step14Title: '全部完成！',
-          step14Hint: '您已完成所有步骤。请点击下方按钮安全保存并激活此 Project Compass 档案。',
+          step14Hint: '您已完成所有步骤。请阅读并勾选以下两项声明以保存并激活此 Project Compass 档案。',
+          consentAuthority: '监护权限与公开数据同意：本人确认年满 18 周岁，是佩戴者的合法父母、法定监护人、财产保护人或合法授权代表，并同意在扫描标签时公开显示此档案信息。',
+          consentOdmPre: 'Contreras Designs LLC ODM 免责声明：本人已阅读并同意 ',
+          consentOdmLink: 'Contreras Designs LLC Project Compass ODM 硬件、软件及责任免除协议 (CD-PC-1.0)',
+          consentOdmPost: '，包括非医疗设备/非 911 服务声明、无源 NFC 及 IP 提醒限制、明确过失免责、具有约束力的个人仲裁以及放弃集体诉讼权利。',
+          modalClose: '关闭',
           saveActivate: '保存档案并激活',
           savingProfile: '正在保存档案...'
         },
@@ -764,7 +931,12 @@
           step13Title: '備用照顧者電話',
           backupPhonePlaceholder: '請輸入備用電話號碼...',
           step14Title: '全部完成！',
-          step14Hint: '您已完成所有步驟。請點擊下方按鈕安全儲存並啟用此 Project Compass 檔案。',
+          step14Hint: '您已完成所有步驟。請閱讀並勾選以下兩項聲明以儲存並啟用此 Project Compass 檔案。',
+          consentAuthority: '監護權限與公開資料同意：本人確認年滿 18 歲，為配戴者的合法父母、法定監護人、輔助人或合法授權代表，並同意在掃描標籤時公開顯示此檔案資訊。',
+          consentOdmPre: 'Contreras Designs LLC ODM 免責聲明：本人已閱讀並同意 ',
+          consentOdmLink: 'Contreras Designs LLC Project Compass ODM 硬體、軟體及責任免除協議 (CD-PC-1.0)',
+          consentOdmPost: '，包含非醫療器材／非 911 服務聲明、被動式 NFC 及 IP 通知限制、明確過失免責、具約束力的個人仲裁以及放棄集體訴訟權利。',
+          modalClose: '關閉',
           saveActivate: '儲存檔案並啟用',
           savingProfile: '正在儲存檔案...'
         },
@@ -846,7 +1018,12 @@
           step13Title: 'Số điện thoại người chăm sóc dự phòng',
           backupPhonePlaceholder: 'Nhập số điện thoại dự phòng...',
           step14Title: 'Hoàn tất!',
-          step14Hint: 'Bạn đã hoàn thành tất cả các bước. Nhấn bên dưới để lưu an toàn và kích hoạt hồ sơ Project Compass này.',
+          step14Hint: 'Bạn đã hoàn thành tất cả các bước. Vui lòng xem và đồng ý với cả hai tuyên bố bên dưới để lưu và kích hoạt hồ sơ Project Compass này.',
+          consentAuthority: 'Thẩm quyền & Đồng ý công khai dữ liệu: Tôi xác nhận tôi từ 18 tuổi trở lên và là cha/mẹ hợp pháp, người giám hộ hợp pháp, người bảo trợ hoặc đại diện được ủy quyền của Người đeo thẻ, và tôi đồng ý cho phép hiển thị công khai hồ sơ này khi thẻ được quét.',
+          consentOdmPre: 'Miễn trừ trách nhiệm ODM của Contreras Designs LLC: Tôi đã đọc và đồng ý với ',
+          consentOdmLink: 'Thỏa thuận Miễn trừ Trách nhiệm Phần cứng, Phần mềm & ODM Project Compass của Contreras Designs LLC (CD-PC-1.0)',
+          consentOdmPost: ', bao gồm tuyên bố không phải thiết bị y tế/không phải dịch vụ 911, giới hạn của NFC thụ động & cảnh báo IP, miễn trừ sơ suất rõ ràng, trọng tài ràng buộc và từ bỏ quyền kiện tập thể.',
+          modalClose: 'Đóng',
           saveActivate: 'Lưu hồ sơ & Kích hoạt',
           savingProfile: 'Đang lưu hồ sơ...'
         },
@@ -928,7 +1105,12 @@
           step13Title: 'هاتف مقدم الرعاية الاحتياطي',
           backupPhonePlaceholder: 'أدخل رقم الهاتف الاحتياطي...',
           step14Title: 'كل شيء جاهز!',
-          step14Hint: 'لقد أكملت جميع الخطوات. انقر أدناه لحفظ وتفعيل ملف Project Compass بأمان.',
+          step14Hint: 'لقد أكملت جميع الخطوات. يرجى مراجعة الإقرارين أدناه والموافقة عليهما لحفظ وتفعيل ملف Project Compass.',
+          consentAuthority: 'الصلاحية القانونية والموافقة على العرض العام للبيانات: أقر بأن عمري 18 عاماً على الأقل وأنني الوالد القانوني أو الوصي القانوني أو القيّم أو الممثل المفوض لحامل البطاقة، وأوافق على جعل هذا الملف مرئياً للعامة عند مسحه.',
+          consentOdmPre: 'إخلاء مسؤولية المصنّع (ODM) لشركة Contreras Designs LLC: لقد قرأت وأوافق على ',
+          consentOdmLink: 'اتفاقية إخلاء المسؤولية للأجهزة والبرمجيات الخاصة بـ Project Compass من Contreras Designs LLC (CD-PC-1.0)',
+          consentOdmPost: '، بما في ذلك إخلاء المسؤولية عن عدم كون المنتج جهازاً طبياً أو خدمة طوارئ 911، وحدود تقنية NFC السلبية وتنبيهات عنوان IP، والإعفاء الصريح من الإهمال، والتحكيم الملزم، والتنازل عن الدعاوى الجماعية.',
+          modalClose: 'إغلاق',
           saveActivate: 'حفظ الملف وتفعيله',
           savingProfile: 'جارٍ حفظ الملف...'
         },
@@ -1010,7 +1192,12 @@
           step13Title: 'Téléphone de l’aidant de secours',
           backupPhonePlaceholder: 'Entrez le téléphone de secours...',
           step14Title: 'Tout est prêt !',
-          step14Hint: 'Vous avez terminé toutes les étapes. Cliquez ci-dessous pour enregistrer et activer ce profil Project Compass en toute sécurité.',
+          step14Hint: 'Vous avez terminé toutes les étapes. Veuillez lire et accepter les deux déclarations ci-dessous pour enregistrer et activer ce profil Project Compass.',
+          consentAuthority: 'Autorité légale et consentement aux données publiques : Je confirme avoir au moins 18 ans et être le parent légal, tuteur légal, curateur ou représentant autorisé du Bénéficiaire, et je consens à ce que ce profil soit publiquement visible lorsqu’il est scanné.',
+          consentOdmPre: 'Décharge ODM de Contreras Designs LLC : J’ai lu et j’accepte la ',
+          consentOdmLink: 'Décharge de responsabilité matérielle, logicielle et ODM Project Compass de Contreras Designs LLC (CD-PC-1.0)',
+          consentOdmPost: ', y compris les avis non médicaux/non-911, les limites du NFC passif et des alertes IP, la décharge expresse de négligence, l’arbitrage obligatoire et la renonciation aux recours collectifs.',
+          modalClose: 'Fermer',
           saveActivate: 'Enregistrer et activer le profil',
           savingProfile: 'Enregistrement du profil...'
         },
@@ -1092,7 +1279,12 @@
           step13Title: '予備の連絡先（電話番号）',
           backupPhonePlaceholder: '予備の電話番号を入力...',
           step14Title: '設定完了！',
-          step14Hint: 'すべてのステップが完了しました。下のボタンを押して Project Compass プロフィールを保存・有効化してください。',
+          step14Hint: 'すべてのステップが完了しました。Project Compass プロフィールを保存・有効化するには、以下の2つの項目をご確認のうえチェックしてください。',
+          consentAuthority: '法的権限および公開データへの同意：私は18歳以上であり、着用者の法定親権者、法定後見人、保佐人、または正当な権限を持つ代理人であることを確認し、スキャン時にこのプロフィールが公開表示されることに同意します。',
+          consentOdmPre: 'Contreras Designs LLC ODM免責同意：私は ',
+          consentOdmLink: 'Contreras Designs LLC Project Compass ODMハードウェア・ソフトウェアおよび責任免除契約 (CD-PC-1.0)',
+          consentOdmPost: '（医療機器・911通報サービスではない旨の免責、パッシブNFCおよびIP通知の制限、明示的過失免責、拘束力のある個別仲裁、集団訴訟放棄を含む）を読み、同意します。',
+          modalClose: '閉じる',
           saveActivate: 'プロフィールを保存して有効化',
           savingProfile: 'プロフィールを保存中...'
         },
@@ -1174,11 +1366,40 @@
           step13Title: 'Телефон запасного опекуна',
           backupPhonePlaceholder: 'Введите запасной номер телефона...',
           step14Title: 'Всё готово!',
-          step14Hint: 'Вы прошли все шаги. Нажмите ниже, чтобы безопасно сохранить и активировать профиль Project Compass.',
+          step14Hint: 'Вы прошли все шаги. Ознакомьтесь и подтвердите оба пункта ниже, чтобы сохранить и активировать профиль Project Compass.',
+          consentAuthority: 'Полномочия и согласие на публикацию данных: Я подтверждаю, что мне исполнилось 18 лет, я являюсь законным родителем, опекуном, попечителем или уполномоченным представителем Получателя и даю согласие на публичное отображение этого профиля при сканировании.',
+          consentOdmPre: 'Освобождение от ответственности ODM Contreras Designs LLC: Я прочитал(а) и принимаю ',
+          consentOdmLink: 'Соглашение об освобождении от ответственности по оборудованию, ПО и ODM Project Compass от Contreras Designs LLC (CD-PC-1.0)',
+          consentOdmPost: ', включая отказ от статуса медицинского устройства/службы 911, ограничения пассивного NFC и IP-уведомлений, прямое освобождение от ответственности за неосторожность, обязательный индивидуальный арбитраж и отказ от коллективных исков.',
+          modalClose: 'Закрыть',
           saveActivate: 'Сохранить профиль и активировать',
           savingProfile: 'Сохранение профиля...'
         }
       };
+
+      function openOdmModal(event) {
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        document.getElementById('odmModal').style.display = 'flex';
+      }
+
+      function closeOdmModal() {
+        document.getElementById('odmModal').style.display = 'none';
+      }
+
+      function handleOdmBackdropClick(event) {
+        if (event.target && event.target.id === 'odmModal') {
+          closeOdmModal();
+        }
+      }
+
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && document.getElementById('odmModal').style.display === 'flex') {
+          closeOdmModal();
+        }
+      });
 
       function showRescanView() {
         document.getElementById('loadingSpinner').style.display = 'none';
@@ -1226,14 +1447,15 @@
 
         wizard.querySelectorAll('[data-i18n]').forEach(el => {
           const key = el.getAttribute('data-i18n');
-          if (dict[key]) el.textContent = dict[key];
+          if (dict[key] !== undefined) el.textContent = dict[key];
         });
 
         wizard.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
           const key = el.getAttribute('data-i18n-placeholder');
-          if (dict[key]) el.placeholder = dict[key];
+          if (dict[key] !== undefined) el.placeholder = dict[key];
         });
 
+        document.getElementById('odmCloseBtn').textContent = dict.modalClose || 'Close';
         document.getElementById('tagIdDisplay').textContent = dict.tagIdLabel + (activeTagId || '');
 
         // Pre-select matching primary language on Step 3
@@ -1431,6 +1653,14 @@
       }
 
       function validateStep(stepIndex) {
+        if (stepIndex === 14) {
+          const authChecked = document.getElementById('chkAuthority').checked;
+          const termsChecked = document.getElementById('chkOdmTerms').checked;
+          const submitBtn = document.getElementById('submitBtn');
+          if (submitBtn) submitBtn.disabled = !(authChecked && termsChecked);
+          return;
+        }
+
         const continueBtn = document.getElementById('btn-continue-' + stepIndex);
         if (!continueBtn) return;
 
@@ -1594,6 +1824,13 @@
       });
 
       async function submitForm() {
+        const authChecked = document.getElementById('chkAuthority').checked;
+        const termsChecked = document.getElementById('chkOdmTerms').checked;
+        if (!authChecked || !termsChecked) {
+          validateStep(14);
+          return;
+        }
+
         const dict = TRANSLATIONS[selectedLang];
         const btn = document.getElementById('submitBtn');
         btn.textContent = dict.savingProfile;
@@ -1620,7 +1857,10 @@
             primaryContactPhone: document.getElementById('primaryContactPhone').value.trim(),
             primaryContactEmail: document.getElementById('primaryContactEmail').value.trim(),
             backupContactName: document.getElementById('backupContactName').value.trim(),
-            backupContactPhone: document.getElementById('backupContactPhone').value.trim()
+            backupContactPhone: document.getElementById('backupContactPhone').value.trim(),
+            authorityConfirmed: true,
+            cdOdmTermsAccepted: true,
+            setupLanguage: SETUP_LANG_LABELS[selectedLang] || selectedLang
           };
 
           const result = await apiRequest(payload);
@@ -1638,12 +1878,12 @@
           } else {
             alert('Error saving data: ' + result.error);
             btn.textContent = dict.saveActivate;
-            btn.disabled = false;
+            validateStep(14);
           }
         } catch (error) {
           alert('Transmission error.');
           btn.textContent = dict.saveActivate;
-          btn.disabled = false;
+          validateStep(14);
         }
       }
 
