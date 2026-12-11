@@ -480,7 +480,8 @@
 
       // Extract Tag ID and rescan flag from URL
       const urlParams = new URLSearchParams(window.location.search);
-      const activeTagId = urlParams.get('id');
+      let activeTagId = (urlParams.get('id') || '').trim();
+      let officialSerialId = "";
       const isRescanRequired = urlParams.get('rescan') === 'true';
 
       let preferredNameCache = "A PROJECT COMPASS WEARER";
@@ -1422,7 +1423,7 @@
         });
 
         document.getElementById('odmCloseBtn').textContent = dict.modalClose || 'Close';
-        document.getElementById('tagIdDisplay').textContent = dict.tagIdLabel + (activeTagId || '');
+        document.getElementById('tagIdDisplay').textContent = dict.tagIdLabel + (officialSerialId || activeTagId || '');
 
         // Pre-select matching primary language on Step 3
         const langSelect = document.getElementById('primaryLanguageSelect');
@@ -1531,6 +1532,34 @@
           const statusResult = await apiRequest({ action: 'checkStatus' });
 
           if (statusResult.success) {
+            if (statusResult.serialId) {
+              officialSerialId = statusResult.serialId;
+            }
+
+            const resolvedToken = (statusResult.publicToken || '').trim();
+            const canonicalId = resolvedToken || activeTagId;
+            const currentHost = window.location.hostname.toLowerCase();
+            const isLegacyHost = currentHost &&
+              currentHost !== 'designedintx.com' &&
+              currentHost !== 'www.designedintx.com' &&
+              currentHost !== 'localhost' &&
+              currentHost !== '127.0.0.1';
+            const usedLegacyId = resolvedToken && activeTagId.toLowerCase() !== resolvedToken.toLowerCase();
+
+            // Redirect older hosts to the canonical DesignedInTX.com URL
+            if (isLegacyHost) {
+              window.location.replace('https://designedintx.com/projectcompass/?id=' + encodeURIComponent(canonicalId));
+              return;
+            }
+
+            // Upgrade legacy Column A URLs to the tokenized URL seamlessly
+            if (usedLegacyId) {
+              activeTagId = resolvedToken;
+              if (statusResult.isEmpty && window.history && window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname + '?id=' + encodeURIComponent(resolvedToken));
+              }
+            }
+
             if (!statusResult.isAvailable) {
               showUnavailableView();
               return;
@@ -1538,7 +1567,7 @@
 
             if (statusResult.isEmpty) {
               document.getElementById('loadingSpinner').style.display = 'none';
-              document.getElementById('tagIdDisplay').textContent = "Tag ID: " + activeTagId;
+              document.getElementById('tagIdDisplay').textContent = "Tag ID: " + (officialSerialId || activeTagId);
               document.getElementById('setupWizard').style.display = 'block';
               showStep(-1);
             } else if (statusResult.canViewProfile) {
@@ -1870,6 +1899,7 @@
 
           if (result.success && result.data) {
             const contact = result.data;
+            if (contact.tagId) officialSerialId = contact.tagId;
             document.getElementById('loadingSpinner').style.display = 'none';
             document.getElementById('profileView').style.display = 'block';
 
@@ -2021,7 +2051,7 @@
         const gpsText = (lat && lng)
           ? " We are currently at: https://maps.google.com/?q=" + lat + "," + lng
           : " Please contact me for our location.";
-        const messageBody = encodeURIComponent("URGENT: I am with " + preferredNameCache + " (Project Compass ID: " + activeTagId + ") and trying to reunite them with their caregiver." + gpsText);
+        const messageBody = encodeURIComponent("URGENT: I am with " + preferredNameCache + " (Project Compass ID: " + (officialSerialId || activeTagId) + ") and trying to reunite them with their caregiver." + gpsText);
         const subjectLine = encodeURIComponent("URGENT: Project Compass Alert for " + preferredNameCache);
 
         if (pendingAction === 'text' && primaryPhoneCache) {
