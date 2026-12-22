@@ -40,7 +40,12 @@
       .lang-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px 18px; background: #f8f9fa; border: 1px solid #dce1e7; border-radius: 10px; cursor: pointer; font-size: 1.08rem; font-weight: 600; color: var(--primary-dark); transition: background-color 0.2s, border-color 0.2s, transform 0.1s; box-sizing: border-box; }
       .lang-btn:hover { background-color: #eef4ff; border-color: var(--primary-blue); }
       .lang-btn:active { transform: scale(0.99); }
+      .lang-btn-left { display: flex; align-items: center; gap: 10px; }
       .lang-sub { font-size: 0.85rem; font-weight: 400; color: #6c757d; }
+
+      /* Inline SVG Flag Styling */
+      .flag-svg { width: 22px; height: 15px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,0.14); flex-shrink: 0; display: inline-block; vertical-align: middle; }
+      .globe-svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--primary-blue); }
 
       /* Mobile-Friendly Photo Upload & Preview */
       .photo-upload-area { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 10px; }
@@ -80,18 +85,33 @@
       .autocomplete-items div:last-child { border-bottom: none; }
       .autocomplete-items div:hover { background-color: #e9e9e9; }
 
-      /* PROFILE VIEW (RESTORED READABILITY + COMPACT BUTTON ROWS) */
-      #profileView { padding: 20px 18px 24px; text-align: center; }
+      /* PROFILE VIEW & TOP-RIGHT LANGUAGE SWITCHER */
+      #profileView { padding: 16px 18px 24px; text-align: center; position: relative; }
+
+      .profile-top-bar { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 10px; position: relative; }
+      .profile-lang-wrap { position: relative; display: inline-block; }
+      .profile-lang-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; background: #f8f9fa; border: 1px solid #d5dce4; border-radius: 999px; cursor: pointer; font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.06); transition: background-color 0.15s, border-color 0.15s; }
+      .profile-lang-toggle:hover { background: #eef4ff; border-color: var(--primary-blue); }
+      .profile-lang-caret { font-size: 0.72rem; color: #555; margin-left: 1px; }
+
+      .profile-lang-menu { display: none; position: absolute; top: calc(100% + 6px); right: 0; width: 248px; max-height: 360px; overflow-y: auto; background: #ffffff; border: 1px solid #d5dce4; border-radius: 12px; box-shadow: 0 10px 28px rgba(10,17,40,0.18); z-index: 250; padding: 6px; box-sizing: border-box; text-align: left; }
+      .profile-lang-menu.open { display: block; animation: fadeIn 0.15s ease-out; }
+      .profile-lang-option { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 10px; border: none; background: transparent; border-radius: 8px; cursor: pointer; font-size: 0.94rem; color: var(--primary-dark); text-align: left; box-sizing: border-box; transition: background-color 0.15s; }
+      .profile-lang-option:hover { background: #eef4ff; }
+      .profile-lang-option.active { background: #e6f0ff; font-weight: 700; color: var(--primary-blue); }
+      .profile-lang-option-left { display: flex; align-items: center; gap: 9px; }
+      .profile-lang-option-sub { font-size: 0.78rem; color: #6c757d; font-weight: 400; }
+
       #profileView h2 { color: #333; margin-top: 0; margin-bottom: 14px; line-height: 1.25; font-size: 1.65rem; font-weight: 700; }
       .profile-pic { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 5px solid var(--primary-blue); margin: 0 auto 12px; display: none; background-color: #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
       #profileView h3 { color: #000000; font-weight: 900; text-transform: uppercase; margin: 0 0 12px 0; font-size: 1.9rem; letter-spacing: 1px; line-height: 1.15; display: none; }
 
-      .info-section { background: #f8f9fa; border-radius: 10px; padding: 12px 15px; margin-bottom: 14px; text-align: left; display: none; border: 1px solid #e9ecef; }
+      .info-section { background: #f8f9fa; border-radius: 10px; padding: 12px 15px; margin-bottom: 14px; text-align: start; display: none; border: 1px solid #e9ecef; }
       .info-item { margin-bottom: 5px; font-size: 1.08rem; color: #333; line-height: 1.3; display: none; }
       .info-item:last-child { margin-bottom: 0; }
       .info-item strong { color: var(--primary-dark); font-weight: 700; }
 
-      .contact-group-label { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); margin: 0 0 7px 2px; text-align: left; display: none; }
+      .contact-group-label { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); margin: 0 0 7px 0; text-align: start; display: none; }
       .btn-row { display: flex; gap: 8px; margin-bottom: 12px; }
       .action-btn { padding: 12px 8px; font-size: 1rem; font-weight: bold; cursor: pointer; border: none; border-radius: 8px; display: none; flex: 1; text-decoration: none; box-sizing: border-box; text-align: center; align-items: center; justify-content: center; gap: 5px; transition: opacity 0.2s, transform 0.1s; }
       .action-btn:active { transform: scale(0.98); }
@@ -149,39 +169,11 @@
       <img src="ProjectCompassLogo.png" alt="Project Compass Logo" class="logo" onerror="this.style.display='none';">
 
       <form id="compassForm" onsubmit="return false;">
-        <!-- Language Picker (Apple-Style First Screen) -->
+        <!-- Language Picker (Apple-Style First Screen with Inline SVG Flags) -->
         <div class="step active" id="step-lang" dir="ltr">
           <h2>Select Setup Language</h2>
           <p class="step-hint">Choose your preferred language to set up this tag.</p>
-          <div class="lang-list">
-            <button type="button" class="lang-btn" onclick="selectLanguage('en')">
-              <span>English</span><span class="lang-sub">United States</span>
-            </button>
-            <button type="button" class="lang-btn" onclick="selectLanguage('es')">
-              <span>Español</span><span class="lang-sub">Spanish</span>
-            </button>
-            <button type="button" class="lang-btn" onclick="selectLanguage('zh-Hans')">
-              <span>中文（简体）</span><span class="lang-sub">Chinese (Simplified)</span>
-            </button>
-            <button type="button" class="lang-btn" onclick="selectLanguage('zh-Hant')">
-              <span>中文（繁體）</span><span class="lang-sub">Chinese (Traditional)</span>
-            </button>
-            <button type="button" class="lang-btn" onclick="selectLanguage('vi')">
-              <span>Tiếng Việt</span><span class="lang-sub">Vietnamese</span>
-            </button>
-            <button type="button" class="lang-btn" onclick="selectLanguage('ar')">
-              <span>العربية</span><span class="lang-sub">Arabic</span>
-            </button>
-            <button type="button" class="lang-btn" onclick="selectLanguage('fr')">
-              <span>Français</span><span class="lang-sub">French</span>
-            </button>
-            <button type="button" class="lang-btn" onclick="selectLanguage('ja')">
-              <span>日本語</span><span class="lang-sub">Japanese</span>
-            </button>
-            <button type="button" class="lang-btn" onclick="selectLanguage('ru')">
-              <span>Русский</span><span class="lang-sub">Russian</span>
-            </button>
-          </div>
+          <div class="lang-list" id="setupLangList"></div>
         </div>
 
         <!-- Step 0: Welcome -->
@@ -412,8 +404,24 @@
       </form>
     </div>
 
-    <!-- 2. ACTIVATED PROFILE FINDER UI (DEFAULT ENGLISH) -->
+    <!-- 2. ACTIVATED PROFILE FINDER UI (DEFAULTS TO ENGLISH, SWITCHABLE VIA TOP-RIGHT GLOBE BUTTON) -->
     <div class="card" id="profileView" dir="ltr" style="display:none;">
+      <div class="profile-top-bar" dir="ltr">
+        <div class="profile-lang-wrap" id="profileLangWrap">
+          <button type="button" id="profileLangBtn" class="profile-lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Change language" onclick="toggleProfileLangMenu(event)">
+            <svg class="globe-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="profileLangCode">EN</span>
+            <span id="profileLangFlag" aria-hidden="true"></span>
+            <span class="profile-lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="profileLangMenu" class="profile-lang-menu" role="menu"></div>
+        </div>
+      </div>
+
       <h2 id="greetingTitle">Please help me reconnect with my caregiver.</h2>
       <img id="profilePhoto" class="profile-pic" alt="Profile Photo" onerror="this.style.display='none';" />
       <h3 id="preferredNameDisplay"></h3>
@@ -447,10 +455,10 @@
       </div>
     </div>
 
-    <!-- Location Request Modal (ALWAYS DEFAULT ENGLISH) -->
+    <!-- Location Request Modal (Matches Active Profile Language) -->
     <div id="locationModal" class="modal-overlay" dir="ltr">
       <div class="modal-card">
-        <h3>Share Location?</h3>
+        <h3 id="modalTitle">Share Location?</h3>
         <p id="modalText">Please allow access to your location to help reunite this person with their caregiver.</p>
         <button id="allowLocationBtn" class="modal-btn btn-allow">Allow Location Access</button>
         <button id="skipLocationBtn" class="modal-btn btn-skip">Skip / Send Without Location</button>
@@ -485,14 +493,45 @@
       const isRescanRequired = urlParams.get('rescan') === 'true';
 
       let preferredNameCache = "A PROJECT COMPASS WEARER";
+      let preferredNameRaw = "";
       let primaryPhoneCache = "";
       let primaryEmailCache = "";
       let backupPhoneCache = "";
+      let profileContactCache = null;
+      let profileTranslationsCache = {};
+      let caregiverSetupLangCode = 'en';
+      let currentProfileLang = 'en';
+
       let pendingAction = null;
       let currentStep = -1; // -1 = Language Selection Screen
       const totalSteps = 14;
       let selectedLang = 'en';
-      const termsCache = {}; // Caches fetched .txt agreements by language code
+      const termsCache = {};
+
+      // Self-contained inline SVG flags (render identically on iOS, Android, macOS, and Windows)
+      const FLAG_SVGS = {
+        en: '<svg class="flag-svg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#fff"/><g fill="#B22234"><rect y="0" width="28" height="1.54"/><rect y="3.08" width="28" height="1.54"/><rect y="6.15" width="28" height="1.54"/><rect y="9.23" width="28" height="1.54"/><rect y="12.31" width="28" height="1.54"/><rect y="15.38" width="28" height="1.54"/><rect y="18.46" width="28" height="1.54"/></g><rect width="12.5" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.2" cy="2" r="0.65"/><circle cx="5.1" cy="2" r="0.65"/><circle cx="8" cy="2" r="0.65"/><circle cx="10.6" cy="2" r="0.65"/><circle cx="3.6" cy="4.2" r="0.65"/><circle cx="6.5" cy="4.2" r="0.65"/><circle cx="9.3" cy="4.2" r="0.65"/><circle cx="2.2" cy="6.4" r="0.65"/><circle cx="5.1" cy="6.4" r="0.65"/><circle cx="8" cy="6.4" r="0.65"/><circle cx="10.6" cy="6.4" r="0.65"/><circle cx="3.6" cy="8.6" r="0.65"/><circle cx="6.5" cy="8.6" r="0.65"/><circle cx="9.3" cy="8.6" r="0.65"/></g></svg>',
+        es: '<svg class="flag-svg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="9.33" height="20" x="0" fill="#006847"/><rect width="9.34" height="20" x="9.33" fill="#fff"/><rect width="9.33" height="20" x="18.67" fill="#CE1126"/><circle cx="14" cy="10" r="2.2" fill="#8B5A2B"/><path d="M12.3 11.4c0.6 0.9 2.8 0.9 3.4 0" stroke="#006847" stroke-width="0.9" fill="none" stroke-linecap="round"/></svg>',
+        'zh-Hans': '<svg class="flag-svg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#DE2910"/><polygon points="5.2,2.5 6.1,5.1 8.8,5.1 6.6,6.7 7.4,9.3 5.2,7.7 3,9.3 3.8,6.7 1.6,5.1 4.3,5.1" fill="#FFDE00"/><circle cx="10.6" cy="3.1" r="0.8" fill="#FFDE00"/><circle cx="12.1" cy="5" r="0.8" fill="#FFDE00"/><circle cx="12.1" cy="7.5" r="0.8" fill="#FFDE00"/><circle cx="10.6" cy="9.4" r="0.8" fill="#FFDE00"/></svg>',
+        'zh-Hant': '<svg class="flag-svg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#FE0000"/><rect width="14" height="10" fill="#000095"/><circle cx="7" cy="5" r="2.3" fill="#fff"/><circle cx="7" cy="5" r="3.4" fill="none" stroke="#fff" stroke-width="0.9" stroke-dasharray="1 0.8"/></svg>',
+        vi: '<svg class="flag-svg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#DA251D"/><polygon points="14,4.2 15.5,8.7 20.2,8.7 16.4,11.5 17.8,16 14,13.2 10.2,16 11.6,11.5 7.8,8.7 12.5,8.7" fill="#FFCD00"/></svg>',
+        ar: '<svg class="flag-svg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#006C35"/><path d="M6.5 7.8h15M8 10.2h12" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M7.5 13.6h13" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path d="M19.5 12.5v2.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>',
+        fr: '<svg class="flag-svg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="9.33" height="20" x="0" fill="#002395"/><rect width="9.34" height="20" x="9.33" fill="#fff"/><rect width="9.33" height="20" x="18.67" fill="#ED2939"/></svg>',
+        ja: '<svg class="flag-svg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#fff"/><circle cx="14" cy="10" r="5.5" fill="#BC002D"/></svg>',
+        ru: '<svg class="flag-svg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="6.67" y="0" fill="#fff"/><rect width="28" height="6.67" y="6.67" fill="#0039A6"/><rect width="28" height="6.67" y="13.33" fill="#D52B1E"/></svg>'
+      };
+
+      const LANGUAGE_LIST = [
+        { code: 'en', shortCode: 'EN', nativeName: 'English', subLabel: 'United States' },
+        { code: 'es', shortCode: 'ES', nativeName: 'Español', subLabel: 'Spanish' },
+        { code: 'zh-Hans', shortCode: '简体', nativeName: '中文（简体）', subLabel: 'Chinese (Simplified)' },
+        { code: 'zh-Hant', shortCode: '繁體', nativeName: '中文（繁體）', subLabel: 'Chinese (Traditional)' },
+        { code: 'vi', shortCode: 'VI', nativeName: 'Tiếng Việt', subLabel: 'Vietnamese' },
+        { code: 'ar', shortCode: 'AR', nativeName: 'العربية', subLabel: 'Arabic' },
+        { code: 'fr', shortCode: 'FR', nativeName: 'Français', subLabel: 'French' },
+        { code: 'ja', shortCode: 'JA', nativeName: '日本語', subLabel: 'Japanese' },
+        { code: 'ru', shortCode: 'RU', nativeName: 'Русский', subLabel: 'Russian' }
+      ];
 
       const SETUP_LANG_LABELS = {
         en: 'en (English)',
@@ -592,7 +631,31 @@
           consentOdmPost: ', including non-medical/non-911 disclaimers, passive NFC & IP-alert limits, express negligence release, binding arbitration, and class action waiver.',
           modalClose: 'Close',
           saveActivate: 'Save Profile & Activate',
-          savingProfile: 'Saving Profile...'
+          savingProfile: 'Saving Profile...',
+          // Activated Profile UI & Bilingual Urgent Alerts
+          greetingTitle: 'Please help me reconnect with my caregiver.',
+          lblPrimaryLanguage: 'Primary Language',
+          lblApproach: 'Approach & Communication',
+          lblCalming: 'Calming Tip',
+          lblMedical: 'Medical Conditions',
+          lblAllergies: 'Allergies & Critical Meds',
+          lblHomeArea: 'Home Area',
+          lblPrimaryCaregiver: 'Primary Caregiver',
+          lblBackupCaregiver: 'Backup Caregiver',
+          lblCaregiverFallback: 'Caregiver',
+          btnCall: 'Call',
+          btnText: 'Text',
+          btnEmail: 'Email',
+          btnEmergency: "Can't Reach Caregiver? Call 911",
+          modalShareTitle: 'Share Location?',
+          modalShareTextTemplate: 'Please allow access to your location to help reunite {name} with their caregiver.',
+          modalShareTextGeneric: 'Please allow access to your location to help reunite this person with their caregiver.',
+          modalAllowBtn: 'Allow Location Access',
+          modalLocating: 'Locating...',
+          modalSkipBtn: 'Skip / Send Without Location',
+          urgentSubjectTemplate: 'URGENT: Project Compass Alert for {name}',
+          urgentBodyGpsTemplate: 'URGENT: I am with {name} (Project Compass ID: {id}) and trying to reunite them with their caregiver. We are currently at: {mapUrl}',
+          urgentBodyNoGpsTemplate: 'URGENT: I am with {name} (Project Compass ID: {id}) and trying to reunite them with their caregiver. Please contact me for our location.'
         },
         es: {
           dir: 'ltr',
@@ -679,7 +742,30 @@
           consentOdmPost: ', incluidos los avisos de no ser un dispositivo médico ni servicio 911, los límites de NFC pasivo y alertas por IP, la exención expresa por negligencia, el arbitraje vinculante y la renuncia a demandas colectivas.',
           modalClose: 'Cerrar',
           saveActivate: 'Guardar perfil y activar',
-          savingProfile: 'Guardando perfil...'
+          savingProfile: 'Guardando perfil...',
+          greetingTitle: 'Por favor ayúdeme a reunirme con mi cuidador.',
+          lblPrimaryLanguage: 'Idioma principal',
+          lblApproach: 'Acercamiento y comunicación',
+          lblCalming: 'Consejo para calmarse',
+          lblMedical: 'Condiciones médicas',
+          lblAllergies: 'Alergias y medicamentos críticos',
+          lblHomeArea: 'Zona de residencia',
+          lblPrimaryCaregiver: 'Cuidador principal',
+          lblBackupCaregiver: 'Cuidador de respaldo',
+          lblCaregiverFallback: 'Cuidador',
+          btnCall: 'Llamar',
+          btnText: 'Texto',
+          btnEmail: 'Correo',
+          btnEmergency: '¿No puede contactar al cuidador? Llame al 911',
+          modalShareTitle: '¿Compartir ubicación?',
+          modalShareTextTemplate: 'Por favor permita el acceso a su ubicación para ayudar a reunir a {name} con su cuidador.',
+          modalShareTextGeneric: 'Por favor permita el acceso a su ubicación para ayudar a reunir a esta persona con su cuidador.',
+          modalAllowBtn: 'Permitir acceso a la ubicación',
+          modalLocating: 'Localizando...',
+          modalSkipBtn: 'Omitir / Enviar sin ubicación',
+          urgentSubjectTemplate: 'URGENTE: Alerta de Project Compass para {name}',
+          urgentBodyGpsTemplate: 'URGENTE: Estoy con {name} (ID de Project Compass: {id}) y estoy tratando de reunirle con su cuidador. Actualmente estamos en: {mapUrl}',
+          urgentBodyNoGpsTemplate: 'URGENTE: Estoy con {name} (ID de Project Compass: {id}) y estoy tratando de reunirle con su cuidador. Por favor contácteme para nuestra ubicación.'
         },
         'zh-Hans': {
           dir: 'ltr',
@@ -766,7 +852,30 @@
           consentOdmPost: '，包括非医疗设备/非 911 服务声明、无源 NFC 及 IP 提醒限制、明确过失免责、具有约束力的个人仲裁以及放弃集体诉讼权利。',
           modalClose: '关闭',
           saveActivate: '保存档案并激活',
-          savingProfile: '正在保存档案...'
+          savingProfile: '正在保存档案...',
+          greetingTitle: '请帮我联系我的照护人。',
+          lblPrimaryLanguage: '主要语言',
+          lblApproach: '接近与沟通方式',
+          lblCalming: '安抚提示',
+          lblMedical: '健康状况',
+          lblAllergies: '过敏史与重要药物',
+          lblHomeArea: '居住地区',
+          lblPrimaryCaregiver: '主要照护人',
+          lblBackupCaregiver: '备用照护人',
+          lblCaregiverFallback: '照护人',
+          btnCall: '致电',
+          btnText: '短信',
+          btnEmail: '邮件',
+          btnEmergency: '无法联系照护人？请拨打 911',
+          modalShareTitle: '共享位置？',
+          modalShareTextTemplate: '请允许访问您的位置，以帮助 {name} 与照护人团聚。',
+          modalShareTextGeneric: '请允许访问您的位置，以帮助此人与照护人团聚。',
+          modalAllowBtn: '允许访问位置',
+          modalLocating: '正在定位...',
+          modalSkipBtn: '跳过 / 不附带位置发送',
+          urgentSubjectTemplate: '紧急：Project Compass 关于 {name} 的通知',
+          urgentBodyGpsTemplate: '紧急：我正与 {name}（Project Compass 编号：{id}）在一起，并试图帮助其与照护人团聚。我们目前的位置：{mapUrl}',
+          urgentBodyNoGpsTemplate: '紧急：我正与 {name}（Project Compass 编号：{id}）在一起，并试图帮助其与照护人团聚。请联系我获取我们的位置。'
         },
         'zh-Hant': {
           dir: 'ltr',
@@ -853,7 +962,30 @@
           consentOdmPost: '，包含非醫療器材／非 911 服務聲明、被動式 NFC 及 IP 通知限制、明確過失免責、具約束力的個人仲裁以及放棄集體訴訟權利。',
           modalClose: '關閉',
           saveActivate: '儲存檔案並啟用',
-          savingProfile: '正在儲存檔案...'
+          savingProfile: '正在儲存檔案...',
+          greetingTitle: '請幫我聯繫我的照顧者。',
+          lblPrimaryLanguage: '主要語言',
+          lblApproach: '接近與溝通方式',
+          lblCalming: '安撫提示',
+          lblMedical: '健康狀況',
+          lblAllergies: '過敏史與重要藥物',
+          lblHomeArea: '居住地區',
+          lblPrimaryCaregiver: '主要照顧者',
+          lblBackupCaregiver: '備用照顧者',
+          lblCaregiverFallback: '照顧者',
+          btnCall: '致電',
+          btnText: '簡訊',
+          btnEmail: '郵件',
+          btnEmergency: '無法聯繫照顧者？請撥打 911',
+          modalShareTitle: '分享位置？',
+          modalShareTextTemplate: '請允許存取您的位置，以協助 {name} 與照顧者團聚。',
+          modalShareTextGeneric: '請允許存取您的位置，以協助此人與照顧者團聚。',
+          modalAllowBtn: '允許存取位置',
+          modalLocating: '正在定位...',
+          modalSkipBtn: '略過 / 不附帶位置傳送',
+          urgentSubjectTemplate: '緊急：Project Compass 關於 {name} 的通知',
+          urgentBodyGpsTemplate: '緊急：我正與 {name}（Project Compass 編號：{id}）在一起，並嘗試協助其與照顧者團聚。我們目前的位置：{mapUrl}',
+          urgentBodyNoGpsTemplate: '緊急：我正與 {name}（Project Compass 編號：{id}）在一起，並嘗試協助其與照顧者團聚。請聯繫我取得我們的位置。'
         },
         vi: {
           dir: 'ltr',
@@ -940,7 +1072,30 @@
           consentOdmPost: ', bao gồm tuyên bố không phải thiết bị y tế/không phải dịch vụ 911, giới hạn của NFC thụ động & cảnh báo IP, miễn trừ sơ suất rõ ràng, trọng tài ràng buộc và từ bỏ quyền kiện tập thể.',
           modalClose: 'Đóng',
           saveActivate: 'Lưu hồ sơ & Kích hoạt',
-          savingProfile: 'Đang lưu hồ sơ...'
+          savingProfile: 'Đang lưu hồ sơ...',
+          greetingTitle: 'Xin hãy giúp tôi liên lạc lại với người chăm sóc của tôi.',
+          lblPrimaryLanguage: 'Ngôn ngữ chính',
+          lblApproach: 'Cách tiếp cận & giao tiếp',
+          lblCalming: 'Mẹo giúp bình tĩnh',
+          lblMedical: 'Tình trạng sức khỏe',
+          lblAllergies: 'Dị ứng & thuốc thiết yếu',
+          lblHomeArea: 'Khu vực sinh sống',
+          lblPrimaryCaregiver: 'Người chăm sóc chính',
+          lblBackupCaregiver: 'Người chăm sóc dự phòng',
+          lblCaregiverFallback: 'Người chăm sóc',
+          btnCall: 'Gọi',
+          btnText: 'Nhắn tin',
+          btnEmail: 'Email',
+          btnEmergency: 'Không liên lạc được với người chăm sóc? Gọi 911',
+          modalShareTitle: 'Chia sẻ vị trí?',
+          modalShareTextTemplate: 'Vui lòng cho phép truy cập vị trí của bạn để giúp {name} đoàn tụ với người chăm sóc.',
+          modalShareTextGeneric: 'Vui lòng cho phép truy cập vị trí của bạn để giúp người này đoàn tụ với người chăm sóc.',
+          modalAllowBtn: 'Cho phép truy cập vị trí',
+          modalLocating: 'Đang định vị...',
+          modalSkipBtn: 'Bỏ qua / Gửi không kèm vị trí',
+          urgentSubjectTemplate: 'KHẨN CẤP: Thông báo Project Compass về {name}',
+          urgentBodyGpsTemplate: 'KHẨN CẤP: Tôi đang ở cùng {name} (Mã Project Compass: {id}) và đang cố gắng giúp họ đoàn tụ với người chăm sóc. Vị trí hiện tại của chúng tôi: {mapUrl}',
+          urgentBodyNoGpsTemplate: 'KHẨN CẤP: Tôi đang ở cùng {name} (Mã Project Compass: {id}) và đang cố gắng giúp họ đoàn tụ với người chăm sóc. Vui lòng liên hệ với tôi để biết vị trí của chúng tôi.'
         },
         ar: {
           dir: 'rtl',
@@ -1027,7 +1182,30 @@
           consentOdmPost: '، بما في ذلك إخلاء المسؤولية عن عدم كون المنتج جهازاً طبياً أو خدمة طوارئ 911، وحدود تقنية NFC السلبية وتنبيهات عنوان IP، والإعفاء الصريح من الإهمال، والتحكيم الملزم، والتنازل عن الدعاوى الجماعية.',
           modalClose: 'إغلاق',
           saveActivate: 'حفظ الملف وتفعيله',
-          savingProfile: 'جارٍ حفظ الملف...'
+          savingProfile: 'جارٍ حفظ الملف...',
+          greetingTitle: 'يرجى مساعدتي في التواصل مع مقدم الرعاية الخاص بي.',
+          lblPrimaryLanguage: 'اللغة الأساسية',
+          lblApproach: 'طريقة الاقتراب والتواصل',
+          lblCalming: 'نصيحة للتهدئة',
+          lblMedical: 'الحالات الطبية',
+          lblAllergies: 'الحساسية والأدوية الحرجة',
+          lblHomeArea: 'منطقة السكن',
+          lblPrimaryCaregiver: 'مقدم الرعاية الأساسي',
+          lblBackupCaregiver: 'مقدم الرعاية الاحتياطي',
+          lblCaregiverFallback: 'مقدم الرعاية',
+          btnCall: 'اتصال',
+          btnText: 'رسالة',
+          btnEmail: 'بريد',
+          btnEmergency: 'تعذر الوصول لمقدم الرعاية؟ اتصل بـ 911',
+          modalShareTitle: 'مشاركة الموقع؟',
+          modalShareTextTemplate: 'يرجى السماح بالوصول إلى موقعك للمساعدة في لمّ شمل {name} مع مقدم الرعاية.',
+          modalShareTextGeneric: 'يرجى السماح بالوصول إلى موقعك للمساعدة في لمّ شمل هذا الشخص مع مقدم الرعاية.',
+          modalAllowBtn: 'السماح بالوصول إلى الموقع',
+          modalLocating: 'جارٍ تحديد الموقع...',
+          modalSkipBtn: 'تخطي / إرسال بدون موقع',
+          urgentSubjectTemplate: 'عاجل: تنبيه Project Compass بخصوص {name}',
+          urgentBodyGpsTemplate: 'عاجل: أنا مع {name} (رقم بطاقة Project Compass: {id}) وأحاول إيصاله بمقدم الرعاية. موقعنا الحالي هو: {mapUrl}',
+          urgentBodyNoGpsTemplate: 'عاجل: أنا مع {name} (رقم بطاقة Project Compass: {id}) وأحاول إيصاله بمقدم الرعاية. يرجى التواصل معي لمعرفة موقعنا.'
         },
         fr: {
           dir: 'ltr',
@@ -1114,7 +1292,30 @@
           consentOdmPost: ', y compris les avis non médicaux/non-911, les limites du NFC passif et des alertes IP, la décharge expresse de négligence, l’arbitrage obligatoire et la renonciation aux recours collectifs.',
           modalClose: 'Fermer',
           saveActivate: 'Enregistrer et activer le profil',
-          savingProfile: 'Enregistrement du profil...'
+          savingProfile: 'Enregistrement du profil...',
+          greetingTitle: 'Veuillez m’aider à retrouver mon aidant.',
+          lblPrimaryLanguage: 'Langue principale',
+          lblApproach: 'Approche et communication',
+          lblCalming: 'Conseil pour apaiser',
+          lblMedical: 'Conditions médicales',
+          lblAllergies: 'Allergies et médicaments critiques',
+          lblHomeArea: 'Secteur de résidence',
+          lblPrimaryCaregiver: 'Aidant principal',
+          lblBackupCaregiver: 'Aidant de secours',
+          lblCaregiverFallback: 'Aidant',
+          btnCall: 'Appeler',
+          btnText: 'SMS',
+          btnEmail: 'E-mail',
+          btnEmergency: 'Impossible de joindre l’aidant ? Appelez le 911',
+          modalShareTitle: 'Partager la position ?',
+          modalShareTextTemplate: 'Veuillez autoriser l’accès à votre position pour aider {name} à retrouver son aidant.',
+          modalShareTextGeneric: 'Veuillez autoriser l’accès à votre position pour aider cette personne à retrouver son aidant.',
+          modalAllowBtn: 'Autoriser la localisation',
+          modalLocating: 'Localisation...',
+          modalSkipBtn: 'Ignorer / Envoyer sans position',
+          urgentSubjectTemplate: 'URGENT : Alerte Project Compass pour {name}',
+          urgentBodyGpsTemplate: 'URGENT : Je suis avec {name} (ID Project Compass : {id}) et j’essaie de le/la réunir avec son aidant. Nous sommes actuellement ici : {mapUrl}',
+          urgentBodyNoGpsTemplate: 'URGENT : Je suis avec {name} (ID Project Compass : {id}) et j’essaie de le/la réunir avec son aidant. Veuillez me contacter pour connaître notre position.'
         },
         ja: {
           dir: 'ltr',
@@ -1201,7 +1402,30 @@
           consentOdmPost: '（医療機器・911通報サービスではない旨の免責、パッシブNFCおよびIP通知の制限、明示的過失免責、拘束力のある個別仲裁、集団訴訟放棄を含む）を読み、同意します。',
           modalClose: '閉じる',
           saveActivate: 'プロフィールを保存して有効化',
-          savingProfile: 'プロフィールを保存中...'
+          savingProfile: 'プロフィールを保存中...',
+          greetingTitle: '保護者・介護者への連絡を手伝ってください。',
+          lblPrimaryLanguage: '主な使用言語',
+          lblApproach: '接し方・コミュニケーション',
+          lblCalming: '安心させるヒント',
+          lblMedical: '持病・医療情報',
+          lblAllergies: 'アレルギー・重要な薬',
+          lblHomeArea: '居住エリア',
+          lblPrimaryCaregiver: '主たる保護者・介護者',
+          lblBackupCaregiver: '予備の連絡先',
+          lblCaregiverFallback: '保護者・介護者',
+          btnCall: '電話',
+          btnText: 'SMS',
+          btnEmail: 'メール',
+          btnEmergency: '連絡がつかない場合は 911 に通報',
+          modalShareTitle: '位置情報を共有しますか？',
+          modalShareTextTemplate: '{name} さんが保護者と再会できるよう、現在地の共有を許可してください。',
+          modalShareTextGeneric: 'ご本人が保護者と再会できるよう、現在地の共有を許可してください。',
+          modalAllowBtn: '位置情報の共有を許可',
+          modalLocating: '位置情報を取得中...',
+          modalSkipBtn: 'スキップして送信',
+          urgentSubjectTemplate: '緊急：{name} さんの Project Compass 通知',
+          urgentBodyGpsTemplate: '緊急：{name} さん（Project Compass ID：{id}）と一緒に保護しています。現在地：{mapUrl}',
+          urgentBodyNoGpsTemplate: '緊急：{name} さん（Project Compass ID：{id}）と一緒に保護しています。現在地をお伝えしますのでご連絡ください。'
         },
         ru: {
           dir: 'ltr',
@@ -1288,9 +1512,84 @@
           consentOdmPost: ', включая отказ от статуса медицинского устройства/службы 911, ограничения пассивного NFC и IP-уведомлений, прямое освобождение от ответственности за неосторожность, обязательный индивидуальный арбитраж и отказ от коллективных исков.',
           modalClose: 'Закрыть',
           saveActivate: 'Сохранить профиль и активировать',
-          savingProfile: 'Сохранение профиля...'
+          savingProfile: 'Сохранение профиля...',
+          greetingTitle: 'Пожалуйста, помогите мне связаться с моим опекуном.',
+          lblPrimaryLanguage: 'Основной язык',
+          lblApproach: 'Подход и общение',
+          lblCalming: 'Как успокоить',
+          lblMedical: 'Медицинские состояния',
+          lblAllergies: 'Аллергии и важные лекарства',
+          lblHomeArea: 'Район проживания',
+          lblPrimaryCaregiver: 'Основной опекун',
+          lblBackupCaregiver: 'Запасной опекун',
+          lblCaregiverFallback: 'Опекун',
+          btnCall: 'Позвонить',
+          btnText: 'SMS',
+          btnEmail: 'Почта',
+          btnEmergency: 'Не удаётся связаться с опекуном? Звоните 911',
+          modalShareTitle: 'Поделиться геолокацией?',
+          modalShareTextTemplate: 'Пожалуйста, разрешите доступ к вашему местоположению, чтобы помочь {name} воссоединиться с опекуном.',
+          modalShareTextGeneric: 'Пожалуйста, разрешите доступ к вашему местоположению, чтобы помочь этому человеку воссоединиться с опекуном.',
+          modalAllowBtn: 'Разрешить доступ к геолокации',
+          modalLocating: 'Определение местоположения...',
+          modalSkipBtn: 'Пропустить / Отправить без геолокации',
+          urgentSubjectTemplate: 'СРОЧНО: Уведомление Project Compass для {name}',
+          urgentBodyGpsTemplate: 'СРОЧНО: Я нахожусь рядом с {name} (ID Project Compass: {id}) и пытаюсь помочь связаться с опекуном. Мы сейчас здесь: {mapUrl}',
+          urgentBodyNoGpsTemplate: 'СРОЧНО: Я нахожусь рядом с {name} (ID Project Compass: {id}) и пытаюсь помочь связаться с опекуном. Пожалуйста, свяжитесь со мной, чтобы узнать наше местоположение.'
         }
       };
+
+      function buildLanguageSelectors() {
+        // Populate Setup Wizard Language Picker with Inline SVG Flags
+        const setupList = document.getElementById('setupLangList');
+        if (setupList) {
+          setupList.innerHTML = LANGUAGE_LIST.map((lang) => `
+            <button type="button" class="lang-btn" onclick="selectLanguage('${lang.code}')">
+              <span class="lang-btn-left">${FLAG_SVGS[lang.code] || ''}<span>${escapeHtml(lang.nativeName)}</span></span>
+              <span class="lang-sub">${escapeHtml(lang.subLabel)}</span>
+            </button>
+          `).join('');
+        }
+
+        // Populate Activated Profile Top-Right Language Dropdown
+        const profileMenu = document.getElementById('profileLangMenu');
+        if (profileMenu) {
+          profileMenu.innerHTML = LANGUAGE_LIST.map((lang) => `
+            <button type="button" class="profile-lang-option" data-lang="${lang.code}" role="menuitem" onclick="selectProfileLanguage('${lang.code}')">
+              <span class="profile-lang-option-left">${FLAG_SVGS[lang.code] || ''}<span>${escapeHtml(lang.nativeName)}</span></span>
+              <span class="profile-lang-option-sub">${escapeHtml(lang.subLabel)}</span>
+            </button>
+          `).join('');
+        }
+      }
+
+      function parseSetupLangCode(rawVal) {
+        const str = String(rawVal || '').trim();
+        if (!str) return 'en';
+        const token = str.split(/\s+/)[0];
+        if (TRANSLATIONS[token]) return token;
+        return 'en';
+      }
+
+      function toggleProfileLangMenu(event) {
+        if (event) event.stopPropagation();
+        const menu = document.getElementById('profileLangMenu');
+        const btn = document.getElementById('profileLangBtn');
+        const isOpen = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+
+      function closeProfileLangMenu() {
+        const menu = document.getElementById('profileLangMenu');
+        const btn = document.getElementById('profileLangBtn');
+        if (menu) menu.classList.remove('open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+
+      function selectProfileLanguage(langCode) {
+        closeProfileLangMenu();
+        renderProfileLanguage(langCode);
+      }
 
       async function loadOdmTerms() {
         const bodyEl = document.getElementById('odmModalBody');
@@ -1298,7 +1597,6 @@
         const statusEl = document.getElementById('odmModalStatus');
         bodyEl.scrollTop = 0;
 
-        // Serve immediately from memory cache if already loaded for this language
         if (termsCache[selectedLang]) {
           statusEl.style.display = 'none';
           bodyEl.setAttribute('dir', termsCache[selectedLang].dir);
@@ -1320,7 +1618,6 @@
           let response = await fetch(primaryFile);
           let resolvedDir = TRANSLATIONS[requestedLang] ? TRANSLATIONS[requestedLang].dir : 'ltr';
 
-          // Automatically fall back to English .txt if this language file isn't in the repo yet
           if (!response.ok && requestedLang !== 'en') {
             response = await fetch(fallbackFile);
             resolvedDir = 'ltr';
@@ -1363,8 +1660,11 @@
       }
 
       document.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape' && document.getElementById('odmModal').style.display === 'flex') {
-          closeOdmModal();
+        if (event.key === 'Escape') {
+          if (document.getElementById('odmModal').style.display === 'flex') {
+            closeOdmModal();
+          }
+          closeProfileLangMenu();
         }
       });
 
@@ -1425,7 +1725,6 @@
         document.getElementById('odmCloseBtn').textContent = dict.modalClose || 'Close';
         document.getElementById('tagIdDisplay').textContent = dict.tagIdLabel + (officialSerialId || activeTagId || '');
 
-        // Pre-select matching primary language on Step 3
         const langSelect = document.getElementById('primaryLanguageSelect');
         if (dict.defaultPrimaryLang) {
           langSelect.value = dict.defaultPrimaryLang;
@@ -1474,7 +1773,6 @@
         return await response.json();
       }
 
-      // Silent IP-based approximate location & IP lookup + scan alert trigger
       async function sendSilentScanAlert() {
         let location = {};
         try {
@@ -1517,6 +1815,8 @@
       }
 
       window.onload = async function() {
+        buildLanguageSelectors();
+
         if (isRescanRequired) {
           showRescanView();
           return;
@@ -1546,13 +1846,11 @@
               currentHost !== '127.0.0.1';
             const usedLegacyId = resolvedToken && activeTagId.toLowerCase() !== resolvedToken.toLowerCase();
 
-            // Redirect older hosts to the canonical DesignedInTX.com URL
             if (isLegacyHost) {
               window.location.replace('https://designedintx.com/projectcompass/?id=' + encodeURIComponent(canonicalId));
               return;
             }
 
-            // Upgrade legacy Column A URLs to the tokenized URL seamlessly
             if (usedLegacyId) {
               activeTagId = resolvedToken;
               if (statusResult.isEmpty && window.history && window.history.replaceState) {
@@ -1816,6 +2114,10 @@
 
       document.addEventListener("click", function(e) {
         closeAllLists(e.target);
+        const langWrap = document.getElementById('profileLangWrap');
+        if (langWrap && !langWrap.contains(e.target)) {
+          closeProfileLangMenu();
+        }
       });
 
       async function submitForm() {
@@ -1882,7 +2184,87 @@
         }
       }
 
-      // --- 2. ACTIVATED PROFILE LOGIC (DEFAULT ENGLISH) ---
+      // --- 2. ACTIVATED PROFILE LOGIC (DEFAULTS TO ENGLISH, INSTANT LANGUAGE SWITCHING) ---
+      function renderProfileLanguage(langCode) {
+        currentProfileLang = TRANSLATIONS[langCode] ? langCode : 'en';
+        const dict = TRANSLATIONS[currentProfileLang];
+        const langMeta = LANGUAGE_LIST.find((l) => l.code === currentProfileLang) || LANGUAGE_LIST[0];
+        const contact = profileContactCache || {};
+        const trans = (profileTranslationsCache && profileTranslationsCache[currentProfileLang]) || {};
+
+        // Update top-right switcher pill & active option highlight
+        document.getElementById('profileLangCode').textContent = langMeta.shortCode;
+        document.getElementById('profileLangFlag').innerHTML = FLAG_SVGS[currentProfileLang] || '';
+        document.querySelectorAll('#profileLangMenu .profile-lang-option').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === currentProfileLang);
+        });
+
+        // Apply reading direction to profile view & GPS modal
+        document.getElementById('profileView').setAttribute('dir', dict.dir);
+        document.getElementById('locationModal').setAttribute('dir', dict.dir);
+
+        // Greeting header
+        document.getElementById('greetingTitle').textContent = dict.greetingTitle;
+
+        // Profile info fields (prefer pre-saved static translation, fall back to MasterDB value)
+        const pickVal = (field) => {
+          const tVal = (trans[field] !== null && trans[field] !== undefined) ? String(trans[field]).trim() : '';
+          if (tVal !== '') return tVal;
+          const rawVal = (contact[field] !== null && contact[field] !== undefined) ? String(contact[field]).trim() : '';
+          return rawVal;
+        };
+
+        let hasExtraInfo = false;
+        const setInfoField = (id, label, value) => {
+          const el = document.getElementById(id);
+          if (value !== '') {
+            el.innerHTML = '<strong>' + escapeHtml(label) + ':</strong> ' + escapeHtml(value);
+            el.style.display = 'block';
+            hasExtraInfo = true;
+          } else {
+            el.style.display = 'none';
+          }
+        };
+
+        setInfoField('infoLanguage', dict.lblPrimaryLanguage, pickVal('primaryLanguage'));
+        setInfoField('infoApproach', dict.lblApproach, pickVal('approach'));
+        setInfoField('infoCalming', dict.lblCalming, pickVal('calmingTip'));
+        setInfoField('infoMedical', dict.lblMedical, pickVal('medicalConditions'));
+        setInfoField('infoAllergies', dict.lblAllergies, pickVal('allergiesMeds'));
+        setInfoField('infoCityState', dict.lblHomeArea, pickVal('cityState'));
+        document.getElementById('infoSection').style.display = hasExtraInfo ? 'block' : 'none';
+
+        // Caregiver labels & action buttons
+        const primaryName = pickVal('primaryContactName') || dict.lblCaregiverFallback;
+        const primaryLabelEl = document.getElementById('primaryContactLabel');
+        if (primaryPhoneCache || primaryEmailCache) {
+          primaryLabelEl.textContent = dict.lblPrimaryCaregiver + ': ' + primaryName;
+          primaryLabelEl.style.display = 'block';
+        }
+
+        const backupName = pickVal('backupContactName') || dict.lblBackupCaregiver;
+        const backupLabelEl = document.getElementById('backupDivider');
+        if (backupPhoneCache) {
+          backupLabelEl.textContent = dict.lblBackupCaregiver + ': ' + backupName;
+          backupLabelEl.style.display = 'block';
+        }
+
+        document.getElementById('callBtn').textContent = '📞 ' + dict.btnCall;
+        document.getElementById('textBtn').textContent = '💬 ' + dict.btnText;
+        document.getElementById('emailBtn').textContent = '✉️ ' + dict.btnEmail;
+        document.getElementById('backupCallBtn').textContent = '📞 ' + dict.btnCall;
+        document.getElementById('backupTextBtn').textContent = '💬 ' + dict.btnText;
+        document.getElementById('emergencyBtn').textContent = dict.btnEmergency;
+
+        // Location modal labels
+        document.getElementById('modalTitle').textContent = dict.modalShareTitle;
+        document.getElementById('modalText').textContent = preferredNameRaw
+          ? dict.modalShareTextTemplate.replace('{name}', preferredNameRaw)
+          : dict.modalShareTextGeneric;
+        document.getElementById('allowLocationBtn').textContent = dict.modalAllowBtn;
+        document.getElementById('skipLocationBtn').textContent = dict.modalSkipBtn;
+      }
+
       async function loadAndShowProfile(skipScanAlert) {
         try {
           const result = await apiRequest({ action: 'getProfile' });
@@ -1899,6 +2281,10 @@
 
           if (result.success && result.data) {
             const contact = result.data;
+            profileContactCache = contact;
+            profileTranslationsCache = result.translations || {};
+            caregiverSetupLangCode = parseSetupLangCode(contact.setupLanguage);
+
             if (contact.tagId) officialSerialId = contact.tagId;
             document.getElementById('loadingSpinner').style.display = 'none';
             document.getElementById('profileView').style.display = 'block';
@@ -1915,10 +2301,10 @@
             }
 
             if (contact.preferredName) {
-              preferredNameCache = String(contact.preferredName).toUpperCase();
+              preferredNameRaw = String(contact.preferredName).trim();
+              preferredNameCache = preferredNameRaw.toUpperCase();
               document.getElementById('preferredNameDisplay').textContent = preferredNameCache;
               document.getElementById('preferredNameDisplay').style.display = "block";
-              document.getElementById('modalText').textContent = "Please allow access to your location to help reunite " + contact.preferredName + " with their caregiver.";
             }
 
             if (contact.photoUrl && String(contact.photoUrl).trim() !== "") {
@@ -1931,30 +2317,7 @@
               photoEl.style.display = "block";
             }
 
-            let hasExtraInfo = false;
-            const appendInfo = (id, label, value) => {
-              const strVal = (value !== null && value !== undefined) ? String(value).trim() : "";
-              if (strVal !== "") {
-                const el = document.getElementById(id);
-                el.innerHTML = "<strong>" + label + ":</strong> " + escapeHtml(strVal);
-                el.style.display = "block";
-                hasExtraInfo = true;
-              }
-            };
-
-            appendInfo('infoLanguage', 'Primary Language', contact.primaryLanguage);
-            appendInfo('infoApproach', 'Approach & Communication', contact.approach);
-            appendInfo('infoCalming', 'Calming Tip', contact.calmingTip);
-            appendInfo('infoMedical', 'Medical Conditions', contact.medicalConditions);
-            appendInfo('infoAllergies', 'Allergies & Critical Meds', contact.allergiesMeds);
-            appendInfo('infoCityState', 'Home Area', contact.cityState);
-            if (hasExtraInfo) document.getElementById('infoSection').style.display = "block";
-
-            // Primary Caregiver Row
-            const primaryLabel = (contact.primaryContactName && String(contact.primaryContactName).trim() !== "")
-              ? contact.primaryContactName
-              : "Caregiver";
-
+            // Primary Caregiver Buttons
             let hasPrimaryContact = false;
             if (contact.primaryContactPhone && String(contact.primaryContactPhone).trim() !== "") {
               primaryPhoneCache = String(contact.primaryContactPhone).trim();
@@ -1962,44 +2325,34 @@
               callBtn.href = "tel:" + primaryPhoneCache;
               callBtn.style.display = "flex";
 
-              const textBtn = document.getElementById('textBtn');
-              textBtn.style.display = "flex";
+              document.getElementById('textBtn').style.display = "flex";
               hasPrimaryContact = true;
             }
 
             if (contact.primaryContactEmail && String(contact.primaryContactEmail).trim() !== "") {
               primaryEmailCache = String(contact.primaryContactEmail).trim();
-              const emailBtn = document.getElementById('emailBtn');
-              emailBtn.style.display = "flex";
+              document.getElementById('emailBtn').style.display = "flex";
               hasPrimaryContact = true;
             }
 
             if (hasPrimaryContact) {
-              const pLabelEl = document.getElementById('primaryContactLabel');
-              pLabelEl.textContent = "Primary Caregiver: " + primaryLabel;
-              pLabelEl.style.display = "block";
               document.getElementById('primaryBtnRow').style.display = "flex";
             }
 
-            // Backup Caregiver Row
+            // Backup Caregiver Buttons
             if (contact.backupContactPhone && String(contact.backupContactPhone).trim() !== "") {
               backupPhoneCache = String(contact.backupContactPhone).trim();
-              const backupLabel = (contact.backupContactName && String(contact.backupContactName).trim() !== "")
-                ? contact.backupContactName
-                : "Backup Caregiver";
-
-              const bDivider = document.getElementById('backupDivider');
-              bDivider.textContent = "Backup Caregiver: " + backupLabel;
-              bDivider.style.display = "block";
               document.getElementById('backupBtnRow').style.display = "flex";
 
               const bCallBtn = document.getElementById('backupCallBtn');
               bCallBtn.href = "tel:" + backupPhoneCache;
               bCallBtn.style.display = "flex";
 
-              const bTextBtn = document.getElementById('backupTextBtn');
-              bTextBtn.style.display = "flex";
+              document.getElementById('backupTextBtn').style.display = "flex";
             }
+
+            // Always render activated profile in English by default
+            renderProfileLanguage('en');
           }
         } catch (error) {
           document.getElementById('loadingText').innerHTML = "Error loading profile data.";
@@ -2022,22 +2375,24 @@
       });
 
       document.getElementById('allowLocationBtn').addEventListener('click', function() {
-        this.innerHTML = "Locating...";
+        const dict = TRANSLATIONS[currentProfileLang] || TRANSLATIONS.en;
+        this.textContent = dict.modalLocating;
         if (navigator.geolocation) {
           navigator.geolocation.getCurrentPosition(
             function(position) {
               document.getElementById('locationModal').style.display = 'none';
-              document.getElementById('allowLocationBtn').innerHTML = "Allow Location Access";
+              document.getElementById('allowLocationBtn').textContent = dict.modalAllowBtn;
               triggerCommunication(position.coords.latitude, position.coords.longitude);
             },
             function(error) {
               document.getElementById('locationModal').style.display = 'none';
-              document.getElementById('allowLocationBtn').innerHTML = "Allow Location Access";
+              document.getElementById('allowLocationBtn').textContent = dict.modalAllowBtn;
               triggerCommunication(null, null);
             }
           );
         } else {
           document.getElementById('locationModal').style.display = 'none';
+          this.textContent = dict.modalAllowBtn;
           triggerCommunication(null, null);
         }
       });
@@ -2047,12 +2402,39 @@
         triggerCommunication(null, null);
       });
 
+      function buildUrgentTextForLang(langCode, lat, lng) {
+        const dict = TRANSLATIONS[langCode] || TRANSLATIONS.en;
+        const idVal = officialSerialId || activeTagId;
+        if (lat && lng) {
+          const mapUrl = "https://maps.google.com/?q=" + lat + "," + lng;
+          return dict.urgentBodyGpsTemplate
+            .replace('{name}', preferredNameCache)
+            .replace('{id}', idVal)
+            .replace('{mapUrl}', mapUrl);
+        }
+        return dict.urgentBodyNoGpsTemplate
+          .replace('{name}', preferredNameCache)
+          .replace('{id}', idVal);
+      }
+
       function triggerCommunication(lat, lng) {
-        const gpsText = (lat && lng)
-          ? " We are currently at: https://maps.google.com/?q=" + lat + "," + lng
-          : " Please contact me for our location.";
-        const messageBody = encodeURIComponent("URGENT: I am with " + preferredNameCache + " (Project Compass ID: " + (officialSerialId || activeTagId) + ") and trying to reunite them with their caregiver." + gpsText);
-        const subjectLine = encodeURIComponent("URGENT: Project Compass Alert for " + preferredNameCache);
+        // Default English message first
+        let fullMessage = buildUrgentTextForLang('en', lat, lng);
+        let fullSubject = TRANSLATIONS.en.urgentSubjectTemplate.replace('{name}', preferredNameCache);
+
+        // Append secondary language below English:
+        // Uses the currently selected profile language, or falls back to the caregiver's setup language if left on English
+        const secondaryLang = (currentProfileLang !== 'en')
+          ? currentProfileLang
+          : (caregiverSetupLangCode && caregiverSetupLangCode !== 'en' ? caregiverSetupLangCode : null);
+
+        if (secondaryLang && TRANSLATIONS[secondaryLang]) {
+          fullMessage += "\n\n" + buildUrgentTextForLang(secondaryLang, lat, lng);
+          fullSubject += " / " + TRANSLATIONS[secondaryLang].urgentSubjectTemplate.replace('{name}', preferredNameCache);
+        }
+
+        const messageBody = encodeURIComponent(fullMessage);
+        const subjectLine = encodeURIComponent(fullSubject);
 
         if (pendingAction === 'text' && primaryPhoneCache) {
           window.location.href = "sms:" + primaryPhoneCache + "?body=" + messageBody;
