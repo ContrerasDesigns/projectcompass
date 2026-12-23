@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Compass — Profile Reset</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --success-border: #22c55e;
+      --error-bg: rgba(239, 68, 68, 0.14);
+      --error-border: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .refresh-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .refresh-btn:hover { text-decoration: underline; }
+
+    .id-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .id-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 4px;
+      font-size: 0.92rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+    }
+
+    .id-list li:last-child { border-bottom: none; }
+
+    .tag-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+
+    .tag-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .reset-btn:hover:not(:disabled) { background: var(--danger-hover); }
+    .reset-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .banner {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .banner.success {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .banner.error {
+      display: block;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+    }
+
+    .banner-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Project Compass Reset</h1>
+    <p class="subtitle">
+      Clears profile data (columns C–O, Q–U, and W) for all IDs checked as
+      <strong>Resetable</strong> so they can be activated again.
+    </p>
+
+    <div class="section-header">
+      <span>Checked for Reset</span>
+      <button type="button" class="refresh-btn" id="refreshBtn">Refresh list</button>
+    </div>
+
+    <ul class="id-list" id="idList">
+      <li><span class="tag-status">Loading checked entries...</span></li>
+    </ul>
+
+    <button type="button" class="reset-btn" id="resetBtn" disabled>
+      Reset Checked Profiles
+    </button>
+
+    <div class="banner" id="banner" role="status" aria-live="polite">
+      <div class="banner-title" id="bannerTitle"></div>
+      <div id="bannerBody"></div>
+    </div>
+  </main>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxW6NFpLUfW1xPENTO-GCMNwbPpEj6dHiw50kNhwfMcCFaHHupFP77ccLvrO0FLD6gR/exec';
+
+    const idListEl = document.getElementById('idList');
+    const resetBtn = document.getElementById('resetBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const bannerEl = document.getElementById('banner');
+    const bannerTitleEl = document.getElementById('bannerTitle');
+    const bannerBodyEl = document.getElementById('bannerBody');
+
+    function showBanner(type, title, body) {
+      bannerEl.className = `banner ${type}`;
+      bannerTitleEl.textContent = title;
+      bannerBodyEl.textContent = body;
+    }
+
+    function clearBanner() {
+      bannerEl.className = 'banner';
+      bannerTitleEl.textContent = '';
+      bannerBodyEl.textContent = '';
+    }
+
+    function renderList(items) {
+      idListEl.innerHTML = '';
+
+      if (!items.length) {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.className = 'tag-status';
+        span.textContent = 'No rows are currently checked as Resetable.';
+        li.appendChild(span);
+        idListEl.appendChild(li);
+        resetBtn.disabled = true;
+        return;
+      }
+
+      items.forEach(item => {
+        const li = document.createElement('li');
+
+        const idSpan = document.createElement('span');
+        idSpan.className = 'tag-id';
+        idSpan.textContent = item.id;
+
+        const statusSpan = document.createElement('span');
+        statusSpan.className = 'tag-status';
+        if (!item.found) {
+          statusSpan.textContent = 'Not found in MasterDB';
+        } else if (item.preferredName) {
+          statusSpan.textContent = `Active (${item.preferredName})`;
+        } else {
+          statusSpan.textContent = 'Empty / Ready';
+        }
+
+        li.appendChild(idSpan);
+        li.appendChild(statusSpan);
+        idListEl.appendChild(li);
+      });
+
+      resetBtn.disabled = false;
+    }
+
+    async function loadCheckedIds() {
+      resetBtn.disabled = true;
+      idListEl.innerHTML = '<li><span class="tag-status">Loading checked entries...</span></li>';
+
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Failed to load entries.');
+        renderList(data.queued || []);
+      } catch (err) {
+        idListEl.innerHTML = '<li><span class="tag-status">Could not load entries.</span></li>';
+        showBanner('error', 'Connection Error', err.message);
+      }
+    }
+
+    async function runReset() {
+      clearBanner();
+      resetBtn.disabled = true;
+      resetBtn.textContent = 'Resetting...';
+
+      try {
+        // text/plain avoids a CORS preflight request to Google Apps Script
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'reset' })
+        });
+
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Reset failed.');
+
+        if (!data.resetIds || data.resetIds.length === 0) {
+          showBanner('error', 'Nothing Reset', data.message || 'No matching Resetable rows were found.');
+        } else {
+          const timeText = new Date(data.timestamp).toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+          showBanner(
+            'success',
+            `Reset Complete (${data.resetIds.length} profile${data.resetIds.length === 1 ? '' : 's'})`,
+            `${data.resetIds.join(', ')} cleared at ${timeText} and ready to be activated again.`
+          );
+        }
+
+        await loadCheckedIds();
+      } catch (err) {
+        showBanner('error', 'Reset Failed', err.message);
+        resetBtn.disabled = false;
+      } finally {
+        resetBtn.textContent = 'Reset Checked Profiles';
+      }
+    }
+
+    refreshBtn.addEventListener('click', () => {
+      clearBanner();
+      loadCheckedIds();
+    });
+
+    resetBtn.addEventListener('click', runReset);
+    loadCheckedIds();
+  </script>
+</body>
+</html>
