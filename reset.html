@@ -12,8 +12,11 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --active: #fbbf24;
       --danger: #ef4444;
       --danger-hover: #dc2626;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --danger-soft-hover: rgba(239, 68, 68, 0.28);
       --success-bg: rgba(34, 197, 94, 0.14);
       --success-border: #22c55e;
       --error-bg: rgba(239, 68, 68, 0.14);
@@ -69,16 +72,17 @@
       padding: 2px 4px;
     }
 
-    .refresh-btn:hover { text-decoration: underline; }
+    .refresh-btn:hover:not(:disabled) { text-decoration: underline; }
+    .refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .id-list {
       list-style: none;
       margin: 0 0 22px;
-      padding: 12px;
+      padding: 8px 12px;
       background: rgba(15, 23, 42, 0.65);
       border: 1px solid var(--border);
       border-radius: 10px;
-      max-height: 220px;
+      max-height: 320px;
       overflow-y: auto;
     }
 
@@ -86,21 +90,59 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 4px;
-      font-size: 0.92rem;
+      gap: 12px;
+      padding: 10px 4px;
       border-bottom: 1px solid rgba(51, 65, 85, 0.55);
     }
 
     .id-list li:last-child { border-bottom: none; }
 
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
     .tag-id {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.94rem;
       font-weight: 600;
     }
 
     .tag-status {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tag-status.is-active {
+      color: var(--active);
+    }
+
+    .item-reset-btn {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 8px;
+      background: var(--danger-soft);
+      color: #fecaca;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .item-reset-btn:hover:not(:disabled) {
+      background: var(--danger-soft-hover);
+      color: #fff;
+    }
+
+    .item-reset-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .reset-btn {
@@ -159,8 +201,8 @@
       <li><span class="tag-status">Loading checked entries...</span></li>
     </ul>
 
-    <button type="button" class="reset-btn" id="resetBtn" disabled>
-      Reset Checked Profiles
+    <button type="button" class="reset-btn" id="resetAllBtn" disabled>
+      Reset All Checked Profiles
     </button>
 
     <div class="banner" id="banner" role="status" aria-live="polite">
@@ -173,7 +215,7 @@
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxW6NFpLUfW1xPENTO-GCMNwbPpEj6dHiw50kNhwfMcCFaHHupFP77ccLvrO0FLD6gR/exec';
 
     const idListEl = document.getElementById('idList');
-    const resetBtn = document.getElementById('resetBtn');
+    const resetAllBtn = document.getElementById('resetAllBtn');
     const refreshBtn = document.getElementById('refreshBtn');
     const bannerEl = document.getElementById('banner');
     const bannerTitleEl = document.getElementById('bannerTitle');
@@ -191,6 +233,18 @@
       bannerBodyEl.textContent = '';
     }
 
+    function setControlsDisabled(disabled) {
+      refreshBtn.disabled = disabled;
+      resetAllBtn.disabled = disabled;
+      idListEl.querySelectorAll('.item-reset-btn').forEach(btn => {
+        if (disabled) {
+          btn.disabled = true;
+        } else {
+          btn.disabled = btn.dataset.found !== 'true';
+        }
+      });
+    }
+
     function renderList(items) {
       idListEl.innerHTML = '';
 
@@ -201,12 +255,18 @@
         span.textContent = 'No rows are currently checked as Resetable.';
         li.appendChild(span);
         idListEl.appendChild(li);
-        resetBtn.disabled = true;
+        resetAllBtn.disabled = true;
+        refreshBtn.disabled = false;
         return;
       }
 
+      let hasResettableMatch = false;
+
       items.forEach(item => {
         const li = document.createElement('li');
+
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'item-info';
 
         const idSpan = document.createElement('span');
         idSpan.className = 'tag-id';
@@ -218,20 +278,38 @@
           statusSpan.textContent = 'Not found in MasterDB';
         } else if (item.preferredName) {
           statusSpan.textContent = `Active (${item.preferredName})`;
+          statusSpan.classList.add('is-active');
         } else {
           statusSpan.textContent = 'Empty / Ready';
         }
 
-        li.appendChild(idSpan);
-        li.appendChild(statusSpan);
+        infoDiv.appendChild(idSpan);
+        infoDiv.appendChild(statusSpan);
+
+        const singleBtn = document.createElement('button');
+        singleBtn.type = 'button';
+        singleBtn.className = 'item-reset-btn';
+        singleBtn.textContent = 'Reset';
+        singleBtn.dataset.found = String(Boolean(item.found));
+        singleBtn.disabled = !item.found;
+
+        if (item.found) {
+          hasResettableMatch = true;
+          singleBtn.addEventListener('click', () => runReset(item.id, singleBtn));
+        }
+
+        li.appendChild(infoDiv);
+        li.appendChild(singleBtn);
         idListEl.appendChild(li);
       });
 
-      resetBtn.disabled = false;
+      resetAllBtn.disabled = !hasResettableMatch;
+      refreshBtn.disabled = false;
     }
 
     async function loadCheckedIds() {
-      resetBtn.disabled = true;
+      resetAllBtn.disabled = true;
+      refreshBtn.disabled = true;
       idListEl.innerHTML = '<li><span class="tag-status">Loading checked entries...</span></li>';
 
       try {
@@ -242,20 +320,23 @@
       } catch (err) {
         idListEl.innerHTML = '<li><span class="tag-status">Could not load entries.</span></li>';
         showBanner('error', 'Connection Error', err.message);
+        refreshBtn.disabled = false;
       }
     }
 
-    async function runReset() {
+    async function runReset(targetId, triggerBtn) {
       clearBanner();
-      resetBtn.disabled = true;
-      resetBtn.textContent = 'Resetting...';
+      const originalLabel = triggerBtn.textContent;
+      setControlsDisabled(true);
+      triggerBtn.textContent = 'Resetting...';
+
+      const payload = targetId ? { action: 'reset', id: targetId } : { action: 'resetAll' };
 
       try {
-        // text/plain avoids a CORS preflight request to Google Apps Script
         const res = await fetch(SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'reset' })
+          body: JSON.stringify(payload)
         });
 
         const data = await res.json();
@@ -276,12 +357,12 @@
           );
         }
 
+        resetAllBtn.textContent = 'Reset All Checked Profiles';
         await loadCheckedIds();
       } catch (err) {
         showBanner('error', 'Reset Failed', err.message);
-        resetBtn.disabled = false;
-      } finally {
-        resetBtn.textContent = 'Reset Checked Profiles';
+        triggerBtn.textContent = originalLabel;
+        setControlsDisabled(false);
       }
     }
 
@@ -290,7 +371,7 @@
       loadCheckedIds();
     });
 
-    resetBtn.addEventListener('click', runReset);
+    resetAllBtn.addEventListener('click', () => runReset(null, resetAllBtn));
     loadCheckedIds();
   </script>
 </body>
